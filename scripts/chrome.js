@@ -32,13 +32,21 @@ export async function launchChrome() {
   const profile = mkdtempSync(join(tmpdir(), 'devpath-chrome-'));
   const child = spawn(binary, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run',
-    '--no-default-browser-check', '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank',
-  ], { stdio: 'ignore' });
+    '--no-default-browser-check', '--hide-scrollbars', '--force-color-profile=srgb',
+    // The virtual machines of GitHub Actions do not allow the sandbox of Chrome.
+    ...(process.env.CI ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), 'about:blank',
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let messages = '';
+  child.stderr.on('data', (chunk) => { messages = (messages + chunk).slice(-2000); });
 
   const portFile = join(profile, 'DevToolsActivePort');
-  for (let attempt = 0; attempt < 100 && !existsSync(portFile); attempt += 1) await sleep(100);
-  await sleep(100);
-  const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
+  let address = [];
+  for (let attempt = 0; address.length < 2; attempt += 1) {
+    if (attempt === 200) throw new Error(`Chrome did not start.\n${messages}`);
+    await sleep(100);
+    if (existsSync(portFile)) address = readFileSync(portFile, 'utf8').trim().split('\n');
+  }
+  const [port, path] = address;
   const socket = new WebSocket(`ws://127.0.0.1:${port}${path}`);
   await new Promise((resolve, reject) => {
     socket.onopen = resolve;
