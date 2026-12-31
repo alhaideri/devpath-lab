@@ -114,10 +114,9 @@ const features = {
 
   async 'terminal: every mission can be completed by typing'(page) {
     await page.goto(address('terminal/'));
-    for (const { id, solution } of content.missions) {
+    for (const { id, title, solution } of content.missions) {
       await page.click(`[data-mission="${id}"] > summary`);
-      await page.waitFor((mission) => document.querySelector('.terminal-screen').textContent.includes('Mission started')
-        && document.querySelector(`[data-mission="${mission}"]`).open, id);
+      await page.waitFor((name) => document.querySelector('.terminal-screen').textContent.includes(`Mission started: ${name}`), title);
       await page.click('.terminal-line input');
       for (const line of solution.join('\n').split('\n')) {
         await page.type(line);
