@@ -1,0 +1,208 @@
+{
+  "objectives": [
+    "Pick the right type of list",
+    "Build a table with headers and a caption",
+    "Know when a table is the wrong tool"
+  ],
+  "sections": [
+    {
+      "title": "Three types of list",
+      "body": [
+        "Use `<ul>` when the order does not matter and `<ol>` when it does. A useful test: would the meaning change if you shuffled the items?",
+        "",
+        "A description list, `<dl>`, pairs terms with details. It suits glossaries, product specifications and contact information."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "Ordered, unordered and description lists",
+        "source": [
+          "<ol>",
+          "  <li>Clone the repository</li>",
+          "  <li>Start the server</li>",
+          "</ol>",
+          "",
+          "<ul>",
+          "  <li>HTML</li>",
+          "  <li>CSS</li>",
+          "</ul>",
+          "",
+          "<dl>",
+          "  <dt>Server</dt>",
+          "  <dd>A computer that answers requests.</dd>",
+          "  <dt>Client</dt>",
+          "  <dd>The program that sends them, often a browser.</dd>",
+          "</dl>"
+        ]
+      }
+    },
+    {
+      "title": "Nested lists",
+      "body": "A list inside a list belongs **inside an item** of the outer list, not between two items. Navigation menus and file trees use this pattern.",
+      "code": {
+        "lang": "html",
+        "title": "A nested list",
+        "source": [
+          "<ul>",
+          "  <li>",
+          "    Front end",
+          "    <ul>",
+          "      <li>HTML</li>",
+          "      <li>CSS</li>",
+          "    </ul>",
+          "  </li>",
+          "  <li>Back end</li>",
+          "</ul>"
+        ]
+      }
+    },
+    {
+      "title": "Tables for data",
+      "body": [
+        "Use a table when information has both rows **and** columns. A `<caption>` names the table. Header cells use `<th>`, and `scope` says whether a header belongs to its column or its row. A screen reader can then read \"HTML, completed, 7\" instead of only \"7\".",
+        "",
+        "Do not use tables to position things on a page. That is the job of CSS Grid and Flexbox."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "An accessible data table",
+        "source": [
+          "<table>",
+          "  <caption>Lessons completed this month</caption>",
+          "  <thead>",
+          "    <tr>",
+          "      <th scope=\"col\">Path</th>",
+          "      <th scope=\"col\">Completed</th>",
+          "    </tr>",
+          "  </thead>",
+          "  <tbody>",
+          "    <tr>",
+          "      <th scope=\"row\">HTML</th>",
+          "      <td>7</td>",
+          "    </tr>",
+          "    <tr>",
+          "      <th scope=\"row\">CSS</th>",
+          "      <td>4</td>",
+          "    </tr>",
+          "  </tbody>",
+          "</table>"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Putting other elements directly in a list",
+      "lang": "html",
+      "wrong": [
+        "<ul>",
+        "  <p>Milk</p>",
+        "  <p>Bread</p>",
+        "</ul>"
+      ],
+      "right": [
+        "<ul>",
+        "  <li>Milk</li>",
+        "  <li>Bread</li>",
+        "</ul>"
+      ],
+      "why": "Only `li` elements may be direct children of `ul` and `ol`. Other content goes inside an item."
+    },
+    {
+      "title": "Styling a data cell to look like a header",
+      "lang": "html",
+      "wrong": "<td><strong>Price</strong></td>",
+      "right": "<th scope=\"col\">Price</th>",
+      "why": "Bold text looks like a header but is not connected to the cells below it."
+    }
+  ],
+  "exercise": {
+    "title": "Publish a timetable",
+    "brief": "Turn a plain-text timetable into a table that is easy to read and to navigate.",
+    "steps": [
+      "Create a table with the caption \"Course timetable\".",
+      "Add column headers for Day, Topic and Room.",
+      "Make each day a row header.",
+      "Below the table, list three things to bring as an unordered list."
+    ],
+    "hint": "Each data row has one `<th scope=\"row\">` for the day, followed by two `<td>` cells.",
+    "starter": {
+      "html": [
+        "Course timetable",
+        "",
+        "Monday - HTML forms - Room 2",
+        "Wednesday - CSS Grid - Room 4",
+        "",
+        "Bring: laptop, charger, notebook"
+      ]
+    },
+    "solution": {
+      "lang": "html",
+      "source": [
+        "<table>",
+        "  <caption>Course timetable</caption>",
+        "  <thead>",
+        "    <tr>",
+        "      <th scope=\"col\">Day</th>",
+        "      <th scope=\"col\">Topic</th>",
+        "      <th scope=\"col\">Room</th>",
+        "    </tr>",
+        "  </thead>",
+        "  <tbody>",
+        "    <tr>",
+        "      <th scope=\"row\">Monday</th>",
+        "      <td>HTML forms</td>",
+        "      <td>Room 2</td>",
+        "    </tr>",
+        "    <tr>",
+        "      <th scope=\"row\">Wednesday</th>",
+        "      <td>CSS Grid</td>",
+        "      <td>Room 4</td>",
+        "    </tr>",
+        "  </tbody>",
+        "</table>",
+        "",
+        "<h2>What to bring</h2>",
+        "<ul>",
+        "  <li>Laptop</li>",
+        "  <li>Charger</li>",
+        "  <li>Notebook</li>",
+        "</ul>"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "Which element suits the steps of a recipe?",
+      "options": [
+        "<ul>",
+        "<dl>",
+        "<ol>",
+        "<table>"
+      ],
+      "answer": 2,
+      "why": "The order of the steps matters, so an ordered list is the right choice."
+    },
+    {
+      "question": "What does `scope=\"row\"` on a header cell mean?",
+      "options": [
+        "The cell spans the whole row",
+        "The header describes the other cells in its row",
+        "The row stays visible while scrolling",
+        "The row can be sorted"
+      ],
+      "answer": 1,
+      "why": "`scope` connects a header with the cells it describes. It has no visual effect."
+    },
+    {
+      "question": "Where does a nested list belong?",
+      "options": [
+        "Inside an li element",
+        "Between two li elements",
+        "After the closing ul tag",
+        "Inside a p element"
+      ],
+      "answer": 0,
+      "why": "The nested list is part of the item it explains."
+    }
+  ]
+}

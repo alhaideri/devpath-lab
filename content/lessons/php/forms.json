@@ -1,0 +1,232 @@
+{
+  "objectives": [
+    "Read form input safely",
+    "Validate and report every problem at once",
+    "Redirect after a successful post"
+  ],
+  "sections": [
+    {
+      "title": "Reading input",
+      "body": [
+        "PHP puts the values of a POST form in `$_POST` and the values from the URL in `$_GET`. Both contain whatever the visitor sent. A field can be missing, empty, far too long or even an array.",
+        "",
+        "Start by turning each field into a value you can trust the **type** of. Then check its content."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "Reading a text field",
+        "source": [
+          "<?php",
+          "",
+          "// Simulates a submitted form",
+          "$_POST = ['name' => '  Ada Lovelace ', 'tags' => ['a', 'b']];",
+          "",
+          "function text(string $field): string",
+          "{",
+          "    $value = $_POST[$field] ?? '';",
+          "",
+          "    return is_string($value) ? trim($value) : '';",
+          "}",
+          "",
+          "var_dump(text('name'));",
+          "var_dump(text('tags'));",
+          "var_dump(text('missing'));"
+        ],
+        "output": [
+          "string(12) \"Ada Lovelace\"",
+          "string(0) \"\"",
+          "string(0) \"\"",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Validation",
+      "body": [
+        "Collect errors in an array with the field name as the key. People then see all problems at once, and you can show each message next to its field.",
+        "",
+        "`filter_var()` has ready-made checks for email addresses, URLs and numbers. Use `mb_strlen()` for lengths, because `strlen()` counts bytes and \"é\" has two of them."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "validate.php",
+        "source": [
+          "<?php",
+          "",
+          "function validate(string $name, string $email): array",
+          "{",
+          "    $errors = [];",
+          "",
+          "    if (mb_strlen($name) < 2) {",
+          "        $errors['name'] = 'Enter at least 2 characters.';",
+          "    }",
+          "    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {",
+          "        $errors['email'] = 'Enter a valid email address.';",
+          "    }",
+          "",
+          "    return $errors;",
+          "}",
+          "",
+          "print_r(validate('Ada', 'ada@example'));"
+        ],
+        "output": [
+          "Array",
+          "(",
+          "    [email] => Enter a valid email address.",
+          ")",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Showing the form again",
+      "body": [
+        "When something is wrong, show the same form with the values that were entered and a message for each error. Nobody likes to type everything twice.",
+        "",
+        "Every value you print in HTML must go through `htmlspecialchars()`. Without it, a visitor can put their own HTML and scripts into your page."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "form.php",
+        "source": [
+          "<?php $errors = ['email' => 'Enter a valid email address.']; ?>",
+          "<?php $email = '\"><script>alert(1)</script>'; ?>",
+          "<label for=\"email\">Email address</label>",
+          "<input type=\"email\" id=\"email\" name=\"email\"",
+          "       value=\"<?= htmlspecialchars($email) ?>\"",
+          "       aria-describedby=\"email-error\">",
+          "<?php if (isset($errors['email'])): ?>",
+          "    <p id=\"email-error\"><?= htmlspecialchars($errors['email']) ?></p>",
+          "<?php endif; ?>"
+        ]
+      }
+    },
+    {
+      "title": "Post, redirect, get",
+      "body": [
+        "After a successful POST, send the browser to another page with a redirect. If you print the result directly, a refresh sends the form again and the visitor may order twice.",
+        "",
+        "Always stop the script with `exit` after a redirect. The `Location` header is only an instruction to the browser, and PHP would happily continue."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "Handling the request",
+        "source": [
+          "<?php",
+          "",
+          "if ($_SERVER['REQUEST_METHOD'] === 'POST') {",
+          "    $errors = validate(text('name'), text('email'));",
+          "",
+          "    if ($errors === []) {",
+          "        saveSubscriber(text('name'), text('email'));",
+          "",
+          "        header('Location: /thank-you', response_code: 303);",
+          "        exit;",
+          "    }",
+          "}",
+          "",
+          "require 'form.php';"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Printing input without escaping",
+      "lang": "php",
+      "wrong": "<p>Hello <?= $_GET['name'] ?></p>",
+      "right": "<p>Hello <?= htmlspecialchars($_GET['name'] ?? 'visitor') ?></p>",
+      "why": "A link with a script in the `name` parameter would run in the browser of everyone who opens it."
+    },
+    {
+      "title": "Trusting a hidden field",
+      "lang": "php",
+      "wrong": "$price = (int) $_POST['price'];",
+      "right": "$price = findProduct((int) $_POST['product_id'])->price;",
+      "why": "Hidden fields can be changed in the developer tools. Look up everything that matters on the server."
+    }
+  ],
+  "exercise": {
+    "title": "Validate a registration",
+    "brief": "Write a function that checks the fields of a registration form.",
+    "steps": [
+      "Write `validateRegistration(array $input): array`, which returns an array of errors.",
+      "The username must have 3 to 20 characters and may contain only letters and digits.",
+      "The age must be a whole number from 16 to 120.",
+      "Test it with valid input and with several kinds of invalid input."
+    ],
+    "hint": "`filter_var()` accepts a range: `filter_var($age, FILTER_VALIDATE_INT, ['options' => ['min_range' => 16, 'max_range' => 120]])`.",
+    "solution": {
+      "lang": "php",
+      "source": [
+        "<?php",
+        "",
+        "declare(strict_types=1);",
+        "",
+        "function validateRegistration(array $input): array",
+        "{",
+        "    $errors = [];",
+        "",
+        "    $username = $input['username'] ?? '';",
+        "    if (!is_string($username) || !preg_match('/^[a-z0-9]{3,20}$/i', $username)) {",
+        "        $errors['username'] = 'Use 3 to 20 letters and digits.';",
+        "    }",
+        "",
+        "    $age = filter_var($input['age'] ?? '', FILTER_VALIDATE_INT, [",
+        "        'options' => ['min_range' => 16, 'max_range' => 120],",
+        "    ]);",
+        "    if ($age === false) {",
+        "        $errors['age'] = 'Enter an age from 16 to 120.';",
+        "    }",
+        "",
+        "    return $errors;",
+        "}",
+        "",
+        "echo count(validateRegistration(['username' => 'ada99', 'age' => '36'])), \"\\n\";",
+        "echo count(validateRegistration(['username' => 'a!', 'age' => '15'])), \"\\n\";",
+        "echo count(validateRegistration([])), \"\\n\";"
+      ],
+      "output": [
+        "0",
+        "2",
+        "2",
+        ""
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "Why do you redirect after a successful POST?",
+      "options": [
+        "It is faster",
+        "A refresh would otherwise send the form again",
+        "PHP requires it",
+        "It hides the form fields"
+      ],
+      "answer": 1,
+      "why": "After the redirect, the last request is a GET, which is safe to repeat."
+    },
+    {
+      "question": "When should you call `htmlspecialchars()`?",
+      "options": [
+        "When you print a value in HTML",
+        "When you save input",
+        "When you validate input",
+        "Only for passwords"
+      ],
+      "answer": 0,
+      "why": "Store the original and escape it for the place where it is used."
+    },
+    {
+      "question": "The email field has `type=\"email\"` and `required`. What can arrive in `$_POST['email']`?",
+      "options": [
+        "Only a valid address",
+        "An address or an empty string",
+        "Nothing without JavaScript",
+        "Anything at all"
+      ],
+      "answer": 3,
+      "why": "A request can be sent without your form, so none of its rules apply."
+    }
+  ]
+}

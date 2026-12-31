@@ -1,0 +1,365 @@
+{
+  "quotes": {
+    "title": "Single or double quotes?",
+    "topic": "Variables",
+    "lesson": "php/variables-and-types",
+    "goal": "Print `Hello Ada, you have 3 messages.`",
+    "code": [
+      "<?php",
+      "",
+      "$name = 'Ada';",
+      "$count = 3;",
+      "",
+      "echo {{greeting}};",
+      "echo {{messages}};"
+    ],
+    "slots": {
+      "greeting": [
+        "'Hello $name, '",
+        "\"Hello $name, \"",
+        "\"Hello name, \""
+      ],
+      "messages": [
+        "'you have $count messages.'",
+        "'you have ' . $count . ' messages.'"
+      ]
+    },
+    "answer": "1,1",
+    "explanation": "Double quotes replace variables with their values, and the dot joins strings.",
+    "results": {
+      "0,0": "Hello $name, you have $count messages.",
+      "0,1": "Hello $name, you have 3 messages.",
+      "1,0": "Hello Ada, you have $count messages.",
+      "1,1": "Hello Ada, you have 3 messages.",
+      "2,0": "Hello name, you have $count messages.",
+      "2,1": "Hello name, you have 3 messages."
+    }
+  },
+  "comparison": {
+    "title": "Loose or strict?",
+    "topic": "Conditions",
+    "lesson": "php/variables-and-types",
+    "goal": "The text contains \"PHP\" at position 0 and does not contain \"Java\". Print `PHP: found` and `Java: missing`.",
+    "code": [
+      "<?php",
+      "",
+      "foreach (['PHP', 'Java'] as $word) {",
+      "    $position = strpos('PHP is fun', $word);",
+      "",
+      "    if ($position {{operator}} {{value}}) {",
+      "        echo \"$word: found\\n\";",
+      "    } else {",
+      "        echo \"$word: missing\\n\";",
+      "    }",
+      "}"
+    ],
+    "slots": {
+      "operator": [
+        "!=",
+        "!==",
+        "==="
+      ],
+      "value": [
+        "false",
+        "null",
+        "1"
+      ]
+    },
+    "answer": "1,0",
+    "explanation": "`strpos` returns `false` when nothing is found, but the position can also be 0. Only a strict comparison tells the two apart.",
+    "results": {
+      "0,0": "PHP: missing\nJava: missing\n",
+      "0,1": "PHP: missing\nJava: missing\n",
+      "0,2": "PHP: found\nJava: found\n",
+      "1,0": "PHP: found\nJava: missing\n",
+      "1,1": "PHP: found\nJava: found\n",
+      "1,2": "PHP: found\nJava: found\n",
+      "2,0": "PHP: missing\nJava: found\n",
+      "2,1": "PHP: missing\nJava: missing\n",
+      "2,2": "PHP: missing\nJava: missing\n"
+    }
+  },
+  "loop": {
+    "title": "Count down",
+    "topic": "Loops",
+    "lesson": "php/conditions-and-loops",
+    "goal": "Print `5 4 3 2 1 Launch!`",
+    "code": [
+      "<?php",
+      "",
+      "for ($i = {{start}}; $i {{condition}}; {{step}}) {",
+      "    echo $i, ' ';",
+      "}",
+      "",
+      "echo 'Launch!';"
+    ],
+    "slots": {
+      "start": [
+        "1",
+        "5",
+        "6"
+      ],
+      "condition": [
+        "> 0",
+        ">= 0",
+        "> 1"
+      ],
+      "step": [
+        "$i--",
+        "$i -= 2"
+      ]
+    },
+    "answer": "1,0,0",
+    "explanation": "The loop starts at 5, continues while the number is above 0 and takes away one each time.",
+    "results": {
+      "0,0,0": "1 Launch!",
+      "0,0,1": "1 Launch!",
+      "0,1,0": "1 0 Launch!",
+      "0,1,1": "1 Launch!",
+      "0,2,0": "Launch!",
+      "0,2,1": "Launch!",
+      "1,0,0": "5 4 3 2 1 Launch!",
+      "1,0,1": "5 3 1 Launch!",
+      "1,1,0": "5 4 3 2 1 0 Launch!",
+      "1,1,1": "5 3 1 Launch!",
+      "1,2,0": "5 4 3 2 Launch!",
+      "1,2,1": "5 3 Launch!",
+      "2,0,0": "6 5 4 3 2 1 Launch!",
+      "2,0,1": "6 4 2 Launch!",
+      "2,1,0": "6 5 4 3 2 1 0 Launch!",
+      "2,1,1": "6 4 2 0 Launch!",
+      "2,2,0": "6 5 4 3 2 Launch!",
+      "2,2,1": "6 4 2 Launch!"
+    }
+  },
+  "match": {
+    "title": "Shipping costs",
+    "topic": "Conditions",
+    "lesson": "php/conditions-and-loops",
+    "goal": "An order of 50 euros ships for free. Print `Shipping: 0 EUR`.",
+    "code": [
+      "<?php",
+      "",
+      "$order = 50;",
+      "",
+      "$shipping = match ({{subject}}) {",
+      "    $order {{limit}} => 0,",
+      "    $order >= 20 => 3,",
+      "    default => 6,",
+      "};",
+      "",
+      "echo \"Shipping: $shipping EUR\";"
+    ],
+    "slots": {
+      "subject": [
+        "$order",
+        "true",
+        "'free'"
+      ],
+      "limit": [
+        "> 50",
+        ">= 50"
+      ]
+    },
+    "answer": "1,1",
+    "explanation": "With `match (true)`, PHP uses the first arm whose condition is true. The limit itself must be included.",
+    "results": {
+      "0,0": "Shipping: 6 EUR",
+      "0,1": "Shipping: 6 EUR",
+      "1,0": "Shipping: 3 EUR",
+      "1,1": "Shipping: 0 EUR",
+      "2,0": "Shipping: 6 EUR",
+      "2,1": "Shipping: 6 EUR"
+    }
+  },
+  "arrays": {
+    "title": "Transform a list",
+    "topic": "Arrays",
+    "lesson": "php/arrays-and-functions",
+    "goal": "Print the names in capital letters and in alphabetical order: `ADA, GRACE, LINUS`",
+    "code": [
+      "<?php",
+      "",
+      "$names = ['Linus', 'Ada', 'Grace'];",
+      "",
+      "{{sort}}($names);",
+      "$names = array_map({{function}}, $names);",
+      "",
+      "echo implode({{separator}}, $names);"
+    ],
+    "slots": {
+      "sort": [
+        "rsort",
+        "sort",
+        "array_unique"
+      ],
+      "function": [
+        "'strtoupper'",
+        "'strlen'",
+        "'ucfirst'"
+      ],
+      "separator": [
+        "' '",
+        "', '"
+      ]
+    },
+    "answer": "1,0,1",
+    "explanation": "`sort` changes the array itself, while `array_map` returns a new one. That is why only the second result is assigned.",
+    "results": {
+      "0,0,0": "LINUS GRACE ADA",
+      "0,0,1": "LINUS, GRACE, ADA",
+      "0,1,0": "5 5 3",
+      "0,1,1": "5, 5, 3",
+      "0,2,0": "Linus Grace Ada",
+      "0,2,1": "Linus, Grace, Ada",
+      "1,0,0": "ADA GRACE LINUS",
+      "1,0,1": "ADA, GRACE, LINUS",
+      "1,1,0": "3 5 5",
+      "1,1,1": "3, 5, 5",
+      "1,2,0": "Ada Grace Linus",
+      "1,2,1": "Ada, Grace, Linus",
+      "2,0,0": "LINUS ADA GRACE",
+      "2,0,1": "LINUS, ADA, GRACE",
+      "2,1,0": "5 3 5",
+      "2,1,1": "5, 3, 5",
+      "2,2,0": "Linus Ada Grace",
+      "2,2,1": "Linus, Ada, Grace"
+    }
+  },
+  "objects": {
+    "title": "Protect the state",
+    "topic": "Object-oriented PHP",
+    "lesson": "php/object-oriented-php",
+    "goal": "The counter must count two visits and refuse a change from outside. Print `Visits: 2, protected`.",
+    "code": [
+      "<?php",
+      "",
+      "class Counter",
+      "{",
+      "    {{visibility}} int $visits = 0;",
+      "",
+      "    public function add(): void",
+      "    {",
+      "        {{change}};",
+      "    }",
+      "",
+      "    public function total(): int",
+      "    {",
+      "        return $this->visits;",
+      "    }",
+      "}",
+      "",
+      "$counter = new Counter();",
+      "$counter->add();",
+      "$counter->add();",
+      "",
+      "try {",
+      "    $counter->visits = 100;",
+      "    $status = 'not protected';",
+      "} catch (Error) {",
+      "    $status = 'protected';",
+      "}",
+      "",
+      "echo 'Visits: ', $counter->total(), ', ', $status;"
+    ],
+    "slots": {
+      "visibility": [
+        "public",
+        "private"
+      ],
+      "change": [
+        "$visits++",
+        "$this->visits++",
+        "$this->visits = 1"
+      ]
+    },
+    "answer": "1,1",
+    "explanation": "`private` blocks access from outside. Inside a method you reach the property through `$this`. Without it, you create a new local variable.",
+    "results": {
+      "0,0": "Warning: Undefined variable $visits on line 9\n\nWarning: Undefined variable $visits on line 9\nVisits: 100, not protected",
+      "0,1": "Visits: 100, not protected",
+      "0,2": "Visits: 100, not protected",
+      "1,0": "Warning: Undefined variable $visits on line 9\n\nWarning: Undefined variable $visits on line 9\nVisits: 0, protected",
+      "1,1": "Visits: 2, protected",
+      "1,2": "Visits: 1, protected"
+    }
+  },
+  "null-safe": {
+    "title": "Handle missing input",
+    "topic": "Forms",
+    "lesson": "php/forms",
+    "goal": "The form was sent without a city. Print `[Ada] [unknown]` without any warnings.",
+    "code": [
+      "<?php",
+      "",
+      "$input = ['name' => '  Ada '];",
+      "",
+      "$name = {{clean}}($input['name']);",
+      "$city = $input['city'] {{operator}} 'unknown';",
+      "",
+      "echo \"[$name] [$city]\";"
+    ],
+    "slots": {
+      "clean": [
+        "strtolower",
+        "trim",
+        "ltrim"
+      ],
+      "operator": [
+        "??",
+        ".",
+        "?:"
+      ]
+    },
+    "answer": "1,0",
+    "explanation": "`trim` removes spaces on both sides. `??` checks whether the key exists, while `?:` reads it anyway and causes a warning.",
+    "results": {
+      "0,0": "[  ada ] [unknown]",
+      "0,1": "Warning: Undefined array key \"city\" on line 6\n[  ada ] [unknown]",
+      "0,2": "Warning: Undefined array key \"city\" on line 6\n[  ada ] [unknown]",
+      "1,0": "[Ada] [unknown]",
+      "1,1": "Warning: Undefined array key \"city\" on line 6\n[Ada] [unknown]",
+      "1,2": "Warning: Undefined array key \"city\" on line 6\n[Ada] [unknown]",
+      "2,0": "[Ada ] [unknown]",
+      "2,1": "Warning: Undefined array key \"city\" on line 6\n[Ada ] [unknown]",
+      "2,2": "Warning: Undefined array key \"city\" on line 6\n[Ada ] [unknown]"
+    }
+  },
+  "passwords": {
+    "title": "Check a password",
+    "topic": "Security",
+    "lesson": "php/security-fundamentals",
+    "goal": "Hash the password when it is stored and verify it at sign-in. Print `Stored safely, welcome!`",
+    "code": [
+      "<?php",
+      "",
+      "$password = 'correct horse battery';",
+      "",
+      "$stored = {{store}};",
+      "echo str_starts_with($stored, '$') ? 'Stored safely, ' : 'Stored badly, ';",
+      "",
+      "echo {{check}} ? 'welcome!' : 'access denied.';"
+    ],
+    "slots": {
+      "store": [
+        "$password",
+        "md5($password)",
+        "password_hash($password, PASSWORD_DEFAULT)"
+      ],
+      "check": [
+        "$password === $stored",
+        "password_verify($password, $stored)"
+      ]
+    },
+    "answer": "2,1",
+    "explanation": "A salted hash is different every time, so you cannot compare it with `===`. `password_verify` reads the salt from the hash and repeats the calculation.",
+    "results": {
+      "0,0": "Stored badly, welcome!",
+      "0,1": "Stored badly, access denied.",
+      "1,0": "Stored badly, access denied.",
+      "1,1": "Stored badly, access denied.",
+      "2,0": "Stored safely, access denied.",
+      "2,1": "Stored safely, welcome!"
+    }
+  }
+}

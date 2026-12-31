@@ -1,0 +1,274 @@
+{
+  "objectives": [
+    "Define and reuse design tokens",
+    "Support light and dark themes",
+    "Control the cascade with layers"
+  ],
+  "sections": [
+    {
+      "title": "Values with a name",
+      "body": [
+        "A custom property starts with two dashes and is read with `var()`. Defined on `:root`, it is available everywhere. Named values for colours, spacing and type are often called **design tokens**.",
+        "",
+        "Name tokens by their role, not their look. `--accent` still makes sense after a redesign, but `--blue` does not when the accent turns green."
+      ],
+      "code": {
+        "lang": "css",
+        "title": "Tokens in use",
+        "source": [
+          ":root {",
+          "  --accent: #6746bd;",
+          "  --space: 8px;",
+          "}",
+          "",
+          ".notice {",
+          "  padding: calc(var(--space) * 2);",
+          "  border: 2px solid var(--accent);",
+          "}",
+          "",
+          ".notice strong {",
+          "  color: var(--accent);",
+          "}"
+        ],
+        "markup": "<p class=\"notice\"><strong>Tip:</strong> change the accent colour in one place.</p>"
+      }
+    },
+    {
+      "title": "They follow the cascade",
+      "body": [
+        "Unlike variables in a preprocessor, custom properties exist in the browser. They inherit, and you can redefine them for a part of the page. A component can therefore offer a small set of settings without knowing where they come from.",
+        "",
+        "The second argument of `var()` is a fallback for when the property is not set."
+      ],
+      "code": {
+        "lang": "css",
+        "title": "One component, several variants",
+        "source": [
+          ".badge {",
+          "  padding: 4px 12px;",
+          "  color: white;",
+          "  background: var(--badge-colour, #565e63);",
+          "  border-radius: 4px;",
+          "}",
+          "",
+          ".badge.success { --badge-colour: #1a7446; }",
+          ".badge.danger  { --badge-colour: #b02318; }"
+        ],
+        "markup": [
+          "<span class=\"badge\">Draft</span>",
+          "<span class=\"badge success\">Published</span>",
+          "<span class=\"badge danger\">Rejected</span>"
+        ]
+      }
+    },
+    {
+      "title": "Dark mode",
+      "body": [
+        "If your colours are tokens, a dark theme is a second set of values. `prefers-color-scheme` reads the system setting. Set `color-scheme` as well, so that form fields and scrollbars change too.",
+        "",
+        "Dark mode is not an inverted light mode. Use a dark grey instead of black, and choose lighter versions of your accent colours so the contrast stays high."
+      ],
+      "code": {
+        "lang": "css",
+        "title": "A theme that follows the system",
+        "source": [
+          ":root {",
+          "  color-scheme: light dark;",
+          "  --ground: #ffffff;",
+          "  --ink: #15181a;",
+          "  --accent: #1763c0;",
+          "}",
+          "",
+          "@media (prefers-color-scheme: dark) {",
+          "  :root {",
+          "    --ground: #141618;",
+          "    --ink: #eceeed;",
+          "    --accent: #78b4ff;",
+          "  }",
+          "}",
+          "",
+          "body {",
+          "  color: var(--ink);",
+          "  background: var(--ground);",
+          "}",
+          "",
+          "a {",
+          "  color: var(--accent);",
+          "}"
+        ],
+        "markup": "<p>This text follows your <a href=\"#\">system theme</a>.</p>"
+      }
+    },
+    {
+      "title": "Layers keep large stylesheets calm",
+      "body": "`@layer` groups rules and gives the groups an order. A rule in a later layer beats every rule in an earlier one, whatever their specificity. Your resets can then never win against a component by accident.",
+      "code": {
+        "lang": "css",
+        "title": "The order of layers decides",
+        "source": [
+          "@layer base, components;",
+          "",
+          "@layer components {",
+          "  .link {",
+          "    color: #1a7446; /* Wins */",
+          "  }",
+          "}",
+          "",
+          "@layer base {",
+          "  #content a.link {",
+          "    color: #c23b14;",
+          "  }",
+          "}"
+        ],
+        "markup": [
+          "<main id=\"content\">",
+          "  <a class=\"link\" href=\"#\">I am green</a>",
+          "</main>"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Using a custom property in a media query",
+      "lang": "css",
+      "wrong": [
+        "@media (min-width: var(--tablet)) {",
+        "  /* Never applies */",
+        "}"
+      ],
+      "right": [
+        "@media (min-width: 48rem) {",
+        "  /* Works */",
+        "}"
+      ],
+      "why": "Custom properties belong to elements, and a media query is not attached to an element."
+    },
+    {
+      "title": "Hard-coding one colour in a component",
+      "lang": "css",
+      "wrong": [
+        ".card {",
+        "  color: var(--ink);",
+        "  background: white;",
+        "}"
+      ],
+      "right": [
+        ".card {",
+        "  color: var(--ink);",
+        "  background: var(--ground);",
+        "}"
+      ],
+      "why": "In dark mode this card shows light text on a white background. Text and background must come from the same theme."
+    }
+  ],
+  "exercise": {
+    "title": "Add a theme to a card",
+    "brief": "Replace the fixed colours with tokens and add a dark theme that people can switch on with a checkbox.",
+    "steps": [
+      "Define `--ground`, `--ink` and `--accent` on `:root`.",
+      "Use the tokens for the page and the card.",
+      "Redefine them for `:root:has(#dark:checked)`.",
+      "Check that the button text is readable in both themes."
+    ],
+    "hint": "You should not need any new rules for the card in dark mode. Only the values of the tokens change.",
+    "starter": {
+      "html": [
+        "<label><input type=\"checkbox\" id=\"dark\"> Dark theme</label>",
+        "<article class=\"card\">",
+        "  <h2>Custom properties</h2>",
+        "  <p>One set of rules, two themes.</p>",
+        "  <button>Continue</button>",
+        "</article>"
+      ],
+      "css": [
+        "body {",
+        "  color: #15181a;",
+        "  background: #ffffff;",
+        "}",
+        "",
+        ".card {",
+        "  padding: 24px;",
+        "  border: 1px solid #15181a;",
+        "}",
+        "",
+        "button {",
+        "  padding: 8px 16px;",
+        "  color: #ffffff;",
+        "  background: #1763c0;",
+        "  border: 0;",
+        "}",
+        ""
+      ]
+    },
+    "solution": {
+      "lang": "css",
+      "source": [
+        ":root {",
+        "  --ground: #ffffff;",
+        "  --ink: #15181a;",
+        "  --accent: #1763c0;",
+        "}",
+        "",
+        ":root:has(#dark:checked) {",
+        "  color-scheme: dark;",
+        "  --ground: #141618;",
+        "  --ink: #eceeed;",
+        "  --accent: #78b4ff;",
+        "}",
+        "",
+        "body {",
+        "  color: var(--ink);",
+        "  background: var(--ground);",
+        "}",
+        "",
+        ".card {",
+        "  padding: 24px;",
+        "  border: 1px solid var(--ink);",
+        "}",
+        "",
+        "button {",
+        "  padding: 8px 16px;",
+        "  color: var(--ground);",
+        "  background: var(--accent);",
+        "  border: 0;",
+        "}"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "Which token name will survive a redesign?",
+      "options": [
+        "--blue",
+        "--light-grey",
+        "--accent",
+        "--size-17px"
+      ],
+      "answer": 2,
+      "why": "A name that describes the role stays correct when the value changes."
+    },
+    {
+      "question": "What does `var(--gap, 16px)` return when `--gap` is not defined?",
+      "options": [
+        "0",
+        "16px",
+        "An error",
+        "The text \"--gap\""
+      ],
+      "answer": 1,
+      "why": "The second argument is the fallback value."
+    },
+    {
+      "question": "A rule in the last layer uses a class. A rule in an earlier layer uses an id. Which one wins?",
+      "options": [
+        "The id",
+        "The one that comes last in the file",
+        "The class",
+        "Neither of them"
+      ],
+      "answer": 2,
+      "why": "The order of layers is checked before specificity."
+    }
+  ]
+}

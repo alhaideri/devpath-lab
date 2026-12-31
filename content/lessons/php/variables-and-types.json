@@ -1,0 +1,218 @@
+{
+  "objectives": [
+    "Create variables and build strings",
+    "Recognise the main data types",
+    "Compare values without surprises"
+  ],
+  "sections": [
+    {
+      "title": "Variables and strings",
+      "body": [
+        "PHP code lives between `<?php` and an optional `?>`. A variable starts with a dollar sign and is created when you assign a value to it.",
+        "",
+        "In **double quotes**, PHP replaces variables with their values. In **single quotes**, text stays exactly as you typed it. The dot joins two strings."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "strings.php",
+        "source": [
+          "<?php",
+          "",
+          "$course = 'PHP';",
+          "$lessons = 9;",
+          "",
+          "echo \"The $course path has $lessons lessons.\\n\";",
+          "echo 'The $course path is not replaced here.' . \"\\n\";",
+          "echo 'Join with a dot: ' . $course . \"\\n\";"
+        ],
+        "output": [
+          "The PHP path has 9 lessons.",
+          "The $course path is not replaced here.",
+          "Join with a dot: PHP",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "The types you will use most",
+      "body": [
+        "Every value has a type, and `var_dump()` shows it together with the value. That makes it the most useful function while you are learning.",
+        "",
+        "- `string` holds text",
+        "- `int` holds whole numbers and `float` holds decimal numbers",
+        "- `bool` is `true` or `false`",
+        "- `array` holds several values",
+        "- `null` means that there is no value"
+      ],
+      "code": {
+        "lang": "php",
+        "title": "types.php",
+        "source": [
+          "<?php",
+          "",
+          "var_dump('42');",
+          "var_dump(42);",
+          "var_dump(4.2);",
+          "var_dump(true);",
+          "var_dump(null);"
+        ],
+        "output": [
+          "string(2) \"42\"",
+          "int(42)",
+          "float(4.2)",
+          "bool(true)",
+          "NULL",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Comparing values",
+      "body": [
+        "`==` converts both values to the same type before it compares them. `===` also requires the types to be equal. Use `===` unless you have a reason not to.",
+        "",
+        "`??` returns its left side when that exists and is not null, and its right side otherwise. It is ideal for input that may be missing."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "compare.php",
+        "source": [
+          "<?php",
+          "",
+          "var_dump('5' == 5);",
+          "var_dump('5' === 5);",
+          "var_dump('0' == false);",
+          "",
+          "$settings = ['theme' => 'dark'];",
+          "echo $settings['language'] ?? 'en', \"\\n\";"
+        ],
+        "output": [
+          "bool(true)",
+          "bool(false)",
+          "bool(true)",
+          "en",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Strict types",
+      "body": [
+        "Put `declare(strict_types=1);` on the first line of a file and PHP no longer converts arguments silently when your code calls a function. A wrong type becomes a clear error at the place where the mistake is.",
+        "",
+        "When you do want to convert, say so with a cast such as `(int) $value`."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "strict.php",
+        "source": [
+          "<?php",
+          "",
+          "declare(strict_types=1);",
+          "",
+          "function double(int $number): int",
+          "{",
+          "    return $number * 2;",
+          "}",
+          "",
+          "echo double(21), \"\\n\";",
+          "echo double((int) '8 apples'), \"\\n\";",
+          "",
+          "try {",
+          "    echo double('21');",
+          "} catch (TypeError) {",
+          "    echo \"Text is not a number\\n\";",
+          "}"
+        ],
+        "output": [
+          "42",
+          "16",
+          "Text is not a number",
+          ""
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Comparing decimal numbers with ===",
+      "lang": "php",
+      "wrong": "if (0.1 + 0.2 === 0.3) { /* never runs */ }",
+      "right": "if (abs((0.1 + 0.2) - 0.3) < 0.00001) { /* runs */ }",
+      "why": "Computers cannot store most decimal fractions exactly. Compare with a small margin, and store money as a whole number of cents."
+    },
+    {
+      "title": "Assigning instead of comparing",
+      "lang": "php",
+      "wrong": "if ($role = 'admin') { /* always runs */ }",
+      "right": "if ($role === 'admin') { /* runs for admins */ }",
+      "why": "One equals sign assigns a value. The result is the text \"admin\", which counts as true, so everybody becomes an administrator."
+    }
+  ],
+  "exercise": {
+    "title": "Predict, then check",
+    "brief": "Write down what this script prints before you run it. Then change it so that the total is correct.",
+    "steps": [
+      "Create variables for a product name, a price in cents and a quantity.",
+      "Calculate the total in cents.",
+      "Print a sentence such as \"3 x Notebook: 7.50 EUR\" with `number_format()`.",
+      "Inspect every variable with `var_dump()`."
+    ],
+    "hint": "Divide the cents by 100 only when you print the amount: `number_format($total / 100, 2)`.",
+    "solution": {
+      "lang": "php",
+      "source": [
+        "<?php",
+        "",
+        "declare(strict_types=1);",
+        "",
+        "$product = 'Notebook';",
+        "$priceInCents = 250;",
+        "$quantity = 3;",
+        "",
+        "$total = $priceInCents * $quantity;",
+        "",
+        "echo $quantity . ' x ' . $product . ': ' . number_format($total / 100, 2) . \" EUR\\n\";"
+      ],
+      "output": [
+        "3 x Notebook: 7.50 EUR",
+        ""
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "What does `echo 'Hi $name';` print when `$name` is \"Ada\"?",
+      "options": [
+        "Hi $name",
+        "Hi Ada",
+        "Hi",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "Variables are not replaced inside single quotes."
+    },
+    {
+      "question": "What is the result of `'7' === 7`?",
+      "options": [
+        "true",
+        "null",
+        "7",
+        "false"
+      ],
+      "answer": 3,
+      "why": "The values look equal, but a string and an integer have different types."
+    },
+    {
+      "question": "What does `$_GET['page'] ?? 1` do?",
+      "options": [
+        "Always returns 1",
+        "Checks whether the page equals 1",
+        "Returns the page, or 1 if it is missing",
+        "Sets the page to 1"
+      ],
+      "answer": 2,
+      "why": "The null coalescing operator supplies a default for a missing or null value."
+    }
+  ]
+}

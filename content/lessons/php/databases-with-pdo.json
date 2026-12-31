@@ -1,0 +1,260 @@
+{
+  "objectives": [
+    "Open a connection with sensible options",
+    "Use prepared statements for every value",
+    "Protect related changes with a transaction"
+  ],
+  "sections": [
+    {
+      "title": "Connecting",
+      "body": [
+        "PDO is a common interface for many databases. This lesson uses SQLite, which stores a whole database in one file and needs no server. For MySQL you change the connection string, and most of the code stays the same.",
+        "",
+        "Two options are worth setting every time: exceptions for errors, and associative arrays as results. The special name `:memory:` creates a temporary database, which is ideal for experiments and tests."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "connect.php",
+        "source": [
+          "<?php",
+          "",
+          "$db = new PDO('sqlite::memory:', options: [",
+          "    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,",
+          "    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,",
+          "]);",
+          "",
+          "$db->exec('CREATE TABLE lessons (",
+          "    id INTEGER PRIMARY KEY,",
+          "    title TEXT NOT NULL,",
+          "    minutes INTEGER NOT NULL",
+          ")');",
+          "",
+          "echo $db->getAttribute(PDO::ATTR_DRIVER_NAME), \"\\n\";"
+        ],
+        "output": [
+          "sqlite",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Prepared statements",
+      "body": [
+        "Never put a variable into an SQL string. Write a placeholder instead and pass the value separately. The database then knows what is a command and what is data, so input can never change the query. This prevents **SQL injection**.",
+        "",
+        "- `fetch()` returns the next row, or `false` when there is none",
+        "- `fetchAll()` returns all rows",
+        "- `fetchColumn()` returns a single value"
+      ],
+      "code": {
+        "lang": "php",
+        "title": "query.php",
+        "source": [
+          "<?php",
+          "",
+          "$db = new PDO('sqlite::memory:');",
+          "$db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);",
+          "$db->exec('CREATE TABLE lessons (title TEXT, minutes INTEGER)');",
+          "",
+          "$insert = $db->prepare('INSERT INTO lessons (title, minutes) VALUES (:title, :minutes)');",
+          "$insert->execute(['title' => 'Forms', 'minutes' => 25]);",
+          "$insert->execute(['title' => \"Ada's notes\", 'minutes' => 10]);",
+          "",
+          "$select = $db->prepare('SELECT title FROM lessons WHERE minutes < :limit');",
+          "$select->bindValue('limit', 20, PDO::PARAM_INT);",
+          "$select->execute();",
+          "",
+          "foreach ($select->fetchAll() as $row) {",
+          "    echo $row['title'], \"\\n\";",
+          "}"
+        ],
+        "output": [
+          "Ada's notes",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Transactions",
+      "body": [
+        "Some changes belong together. When money moves between two accounts, either both updates happen or neither does. A transaction guarantees this: `commit()` saves everything and `rollBack()` undoes everything.",
+        "",
+        "Many inserts in one transaction are also much faster, because the database writes to disk once instead of every time."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "transfer.php",
+        "source": [
+          "<?php",
+          "",
+          "$db = new PDO('sqlite::memory:');",
+          "$db->exec('CREATE TABLE accounts (name TEXT, balance INTEGER CHECK (balance >= 0))');",
+          "$db->exec(\"INSERT INTO accounts VALUES ('Ada', 100), ('Sam', 0)\");",
+          "",
+          "$change = $db->prepare('UPDATE accounts SET balance = balance + ? WHERE name = ?');",
+          "",
+          "$db->beginTransaction();",
+          "try {",
+          "    $change->execute([500, 'Sam']);",
+          "    $change->execute([-500, 'Ada']); // Not allowed: below zero",
+          "    $db->commit();",
+          "} catch (PDOException) {",
+          "    $db->rollBack();",
+          "    echo \"Transfer cancelled\\n\";",
+          "}",
+          "",
+          "echo $db->query(\"SELECT balance FROM accounts WHERE name = 'Sam'\")->fetchColumn(), \"\\n\";"
+        ],
+        "output": [
+          "Transfer cancelled",
+          "0",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Relations and joins",
+      "body": [
+        "Store each fact once. A lesson refers to its course by id, which is called a **foreign key**, and a `JOIN` brings the two together in a query. `LEFT JOIN` also keeps rows without a match.",
+        "",
+        "In SQLite, you must switch on foreign key checks for each connection with `PRAGMA foreign_keys = ON`."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "join.php",
+        "source": [
+          "<?php",
+          "",
+          "$db = new PDO('sqlite::memory:');",
+          "$db->exec('PRAGMA foreign_keys = ON');",
+          "$db->exec('CREATE TABLE courses (id INTEGER PRIMARY KEY, name TEXT)');",
+          "$db->exec('CREATE TABLE lessons (",
+          "    title TEXT,",
+          "    course_id INTEGER REFERENCES courses (id) ON DELETE CASCADE",
+          ")');",
+          "$db->exec(\"INSERT INTO courses VALUES (1, 'PHP'), (2, 'SQL')\");",
+          "$db->exec(\"INSERT INTO lessons VALUES ('Arrays', 1), ('Forms', 1)\");",
+          "",
+          "$rows = $db->query(",
+          "    'SELECT courses.name, COUNT(lessons.title) AS total",
+          "     FROM courses",
+          "     LEFT JOIN lessons ON lessons.course_id = courses.id",
+          "     GROUP BY courses.id'",
+          ");",
+          "",
+          "foreach ($rows as $row) {",
+          "    echo $row['name'], ': ', $row['total'], \"\\n\";",
+          "}"
+        ],
+        "output": [
+          "PHP: 2",
+          "SQL: 0",
+          ""
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Building SQL from input",
+      "lang": "php",
+      "wrong": "$db->query(\"SELECT * FROM users WHERE email = '$email'\");",
+      "right": [
+        "$statement = $db->prepare('SELECT * FROM users WHERE email = ?');",
+        "$statement->execute([$email]);"
+      ],
+      "why": "With the input `' OR 1=1 --` the first query returns every user."
+    },
+    {
+      "title": "Running a query inside a loop",
+      "lang": "php",
+      "wrong": [
+        "foreach ($courses as $course) {",
+        "    $lessons = findLessons($course['id']); // One query per course",
+        "}"
+      ],
+      "right": "$rows = $db->query('SELECT * FROM courses JOIN lessons ON lessons.course_id = courses.id');",
+      "why": "A hundred courses cause a hundred and one queries. This is known as the N+1 problem, and a join solves it."
+    }
+  ],
+  "exercise": {
+    "title": "Store and search notes",
+    "brief": "Create a small notes database in memory.",
+    "steps": [
+      "Create a table `notes` with an id, a title and a body.",
+      "Insert three notes in one transaction with a prepared statement.",
+      "Write `searchNotes(PDO $db, string $term): array`, which searches the titles.",
+      "Test it with a term that contains a quote, such as \"it's\"."
+    ],
+    "hint": "The percent signs of a LIKE search belong in the value, not in the SQL: `execute([\"%$term%\"])`.",
+    "solution": {
+      "lang": "php",
+      "source": [
+        "<?php",
+        "",
+        "declare(strict_types=1);",
+        "",
+        "$db = new PDO('sqlite::memory:');",
+        "$db->exec('CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL)');",
+        "",
+        "$db->beginTransaction();",
+        "$insert = $db->prepare('INSERT INTO notes (title, body) VALUES (?, ?)');",
+        "$insert->execute(['Shopping', 'Milk and bread']);",
+        "$insert->execute([\"It's a plan\", 'Learn PDO']);",
+        "$insert->execute(['PDO tips', 'Always prepare']);",
+        "$db->commit();",
+        "",
+        "function searchNotes(PDO $db, string $term): array",
+        "{",
+        "    $statement = $db->prepare('SELECT title FROM notes WHERE title LIKE ? ORDER BY title');",
+        "    $statement->execute([\"%$term%\"]);",
+        "",
+        "    return $statement->fetchAll(PDO::FETCH_COLUMN);",
+        "}",
+        "",
+        "echo implode(', ', searchNotes($db, 'pdo')), \"\\n\";",
+        "echo implode(', ', searchNotes($db, \"it's\")), \"\\n\";"
+      ],
+      "output": [
+        "PDO tips",
+        "It's a plan",
+        ""
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "Why are prepared statements safe against SQL injection?",
+      "options": [
+        "They remove quotes from the input",
+        "They encrypt the query",
+        "The value is sent separately from the command",
+        "They limit the length of the input"
+      ],
+      "answer": 2,
+      "why": "The database has already read the command when the value arrives, so the value cannot change it."
+    },
+    {
+      "question": "What does `fetch()` return when there are no more rows?",
+      "options": [
+        "null",
+        "false",
+        "An empty array",
+        "An exception"
+      ],
+      "answer": 1,
+      "why": "This is why you often see `while ($row = $statement->fetch())`."
+    },
+    {
+      "question": "The second of two updates in a transaction fails and you call `rollBack()`. What is saved?",
+      "options": [
+        "The first update",
+        "The second update",
+        "Both updates",
+        "Neither update"
+      ],
+      "answer": 3,
+      "why": "A transaction is saved completely or not at all."
+    }
+  ]
+}

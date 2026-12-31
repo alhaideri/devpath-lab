@@ -1,0 +1,185 @@
+{
+  "objectives": [
+    "Create a disclosure with details",
+    "Open a modal dialog the right way",
+    "Use popovers for menus and hints"
+  ],
+  "sections": [
+    {
+      "title": "Show and hide with details",
+      "body": [
+        "`<details>` hides its content until someone opens it. `<summary>` is the visible control. It works with the keyboard, announces its state and needs no JavaScript.",
+        "",
+        "Give several `<details>` elements the same `name` and only one of them can be open at a time. That is an accordion in pure HTML."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "An accordion without JavaScript",
+        "source": [
+          "<details name=\"faq\" open>",
+          "  <summary>Do I need experience?</summary>",
+          "  <p>No. The first lesson starts from zero.</p>",
+          "</details>",
+          "",
+          "<details name=\"faq\">",
+          "  <summary>Is the course free?</summary>",
+          "  <p>Yes, all lessons are free.</p>",
+          "</details>"
+        ]
+      }
+    },
+    {
+      "title": "Modal dialogs",
+      "body": [
+        "A modal dialog must trap the focus, close with Escape and make the rest of the page inactive. The `<dialog>` element does all of this when you open it with `showModal()`.",
+        "",
+        "A form with `method=\"dialog\"` closes the dialog without sending anything, and `returnValue` holds the value of the button that was used."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "A confirmation dialog",
+        "playground": false,
+        "source": [
+          "<button type=\"button\" id=\"open\">Delete project</button>",
+          "",
+          "<dialog id=\"confirm\" aria-labelledby=\"confirm-title\">",
+          "  <h2 id=\"confirm-title\">Delete this project?</h2>",
+          "  <p>You cannot undo this.</p>",
+          "  <form method=\"dialog\">",
+          "    <button value=\"cancel\">Keep project</button>",
+          "    <button value=\"delete\">Delete project</button>",
+          "  </form>",
+          "</dialog>",
+          "",
+          "<script>",
+          "  const dialog = document.querySelector('#confirm');",
+          "  document.querySelector('#open')",
+          "    .addEventListener('click', () => dialog.showModal());",
+          "</script>"
+        ]
+      }
+    },
+    {
+      "title": "Popovers",
+      "body": [
+        "A popover appears above the page but does not block it. That suits menus, hints and small panels. Add the `popover` attribute to any element and point a button to it with `popovertarget`.",
+        "",
+        "The browser places it in the top layer, so `z-index` problems disappear. It closes with Escape or a click outside. The navigation of this website works exactly like this on small screens."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "A menu with a popover",
+        "source": [
+          "<button type=\"button\" popovertarget=\"menu\">Menu</button>",
+          "",
+          "<nav id=\"menu\" popover aria-label=\"Account\">",
+          "  <a href=\"/profile\">Profile</a>",
+          "  <a href=\"/settings\">Settings</a>",
+          "</nav>"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Opening a modal with the open attribute",
+      "lang": "html",
+      "wrong": "<dialog open>Delete this file?</dialog>",
+      "right": [
+        "<dialog id=\"confirm\">Delete this file?</dialog>",
+        "<!-- In your script: confirm.showModal() -->"
+      ],
+      "why": "The attribute shows the dialog without a backdrop, focus handling or Escape support."
+    },
+    {
+      "title": "Hiding essential content in details",
+      "lang": "html",
+      "wrong": [
+        "<details>",
+        "  <summary>More</summary>",
+        "  <p>The price is 40 euros per month.</p>",
+        "</details>"
+      ],
+      "right": "<p>The price is 40 euros per month.</p>",
+      "why": "Many people never open a disclosure. Hide only what most visitors can do without."
+    }
+  ],
+  "exercise": {
+    "title": "Build a help section",
+    "brief": "Create a small help page that uses native elements only. The playground does not run scripts, so everything must work without JavaScript.",
+    "steps": [
+      "Create three questions with `details` and `summary`.",
+      "Make sure that only one answer is open at a time.",
+      "Add a button that opens a popover with contact details.",
+      "Try everything with the keyboard."
+    ],
+    "hint": "All `details` elements in the group need the same `name`. The value of `popovertarget` is the id of the popover.",
+    "starter": {
+      "html": [
+        "<h1>Help</h1>",
+        "<!-- Three questions -->",
+        "",
+        "<!-- A button and a popover -->"
+      ]
+    },
+    "solution": {
+      "lang": "html",
+      "source": [
+        "<h1>Help</h1>",
+        "",
+        "<details name=\"help\">",
+        "  <summary>How do I reset my password?</summary>",
+        "  <p>Open your account page and choose \"Reset password\".</p>",
+        "</details>",
+        "<details name=\"help\">",
+        "  <summary>Can I study offline?</summary>",
+        "  <p>Yes. Download a lesson first.</p>",
+        "</details>",
+        "<details name=\"help\">",
+        "  <summary>How do I cancel?</summary>",
+        "  <p>You can cancel at any time in your settings.</p>",
+        "</details>",
+        "",
+        "<button type=\"button\" popovertarget=\"contact\">Contact us</button>",
+        "<div id=\"contact\" popover>",
+        "  <p>Email: help@example.com</p>",
+        "</div>"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "How do you make an accordion in which one item is open at a time?",
+      "options": [
+        "Give each details element the same name",
+        "Give each details element the same id",
+        "Nest them inside each other",
+        "This always needs JavaScript"
+      ],
+      "answer": 0,
+      "why": "Details elements that share a name form an exclusive group."
+    },
+    {
+      "question": "What does `showModal()` do that the `open` attribute does not?",
+      "options": [
+        "It loads the content",
+        "It makes the rest of the page inactive",
+        "It adds an animation",
+        "It submits the form"
+      ],
+      "answer": 1,
+      "why": "Only a dialog opened with `showModal()` is modal: focus stays inside and Escape closes it."
+    },
+    {
+      "question": "Which element fits a small menu that should not block the page?",
+      "options": [
+        "An element with the popover attribute",
+        "An iframe",
+        "A modal dialog",
+        "A table"
+      ],
+      "answer": 0,
+      "why": "A popover sits above the page while the rest stays usable."
+    }
+  ]
+}

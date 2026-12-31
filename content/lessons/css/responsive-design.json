@@ -1,0 +1,268 @@
+{
+  "objectives": [
+    "Write mobile-first media queries",
+    "Size text and space fluidly",
+    "Use container queries for components"
+  ],
+  "sections": [
+    {
+      "title": "Start small",
+      "body": [
+        "A page without any CSS is already responsive: blocks stack and text wraps. Mobile-first means that you keep this simple layout as the basis and add columns when there is room.",
+        "",
+        "In practice you write base styles without a media query and use `min-width` queries for larger screens. Do not aim for specific devices. Widen the window until the layout looks wrong, and put a breakpoint there."
+      ],
+      "code": {
+        "lang": "css",
+        "title": "One column first, two later",
+        "source": [
+          ".layout {",
+          "  display: grid;",
+          "  gap: 24px;",
+          "}",
+          "",
+          "@media (min-width: 45rem) {",
+          "  .layout {",
+          "    grid-template-columns: 2fr 1fr;",
+          "  }",
+          "}",
+          "",
+          ".layout > * {",
+          "  padding: 16px;",
+          "  background: #dfeafa;",
+          "}"
+        ],
+        "markup": [
+          "<div class=\"layout\">",
+          "  <main>Article</main>",
+          "  <aside>Related lessons</aside>",
+          "</div>"
+        ]
+      }
+    },
+    {
+      "title": "Fluid sizes",
+      "body": [
+        "`clamp(minimum, preferred, maximum)` returns the preferred value but never goes outside the limits. A heading can then grow with the screen without a single breakpoint.",
+        "",
+        "Include a `rem` part in the preferred value. Text that is sized only in `vw` does not react when people zoom in or choose a larger font."
+      ],
+      "code": {
+        "lang": "css",
+        "title": "Fluid type and readable lines",
+        "source": [
+          "h1 {",
+          "  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);",
+          "  line-height: 1.1;",
+          "}",
+          "",
+          ".prose {",
+          "  max-width: 65ch; /* About 65 characters per line */",
+          "  padding-inline: clamp(1rem, 4vw, 3rem);",
+          "}"
+        ],
+        "markup": [
+          "<article class=\"prose\">",
+          "  <h1>Designing for every screen</h1>",
+          "  <p>Lines of 45 to 75 characters are comfortable to read. Longer lines make it hard to find the start of the next one.</p>",
+          "</article>"
+        ]
+      }
+    },
+    {
+      "title": "Components that know their own width",
+      "body": "A media query looks at the window. A **container query** looks at the space a component really has. The same card can then be wide in the main column and compact in a sidebar.",
+      "code": {
+        "lang": "css",
+        "title": "A card with a container query",
+        "source": [
+          ".slot {",
+          "  container-type: inline-size;",
+          "}",
+          "",
+          ".card {",
+          "  display: grid;",
+          "  gap: 12px;",
+          "  padding: 16px;",
+          "  background: #dfeafa;",
+          "}",
+          "",
+          "@container (min-width: 24rem) {",
+          "  .card {",
+          "    grid-template-columns: 96px 1fr;",
+          "  }",
+          "}"
+        ],
+        "markup": [
+          "<div class=\"slot\">",
+          "  <article class=\"card\">",
+          "    <strong>Grid</strong>",
+          "    <p>Resize the preview to change my layout.</p>",
+          "  </article>",
+          "</div>"
+        ]
+      }
+    },
+    {
+      "title": "Images and overflow",
+      "body": "One element that is too wide makes the whole page scroll sideways. Limit media to the width of their container, and give wide content such as tables its own scrolling area.",
+      "code": {
+        "lang": "css",
+        "title": "Two rules that prevent sideways scrolling",
+        "source": [
+          "img,",
+          "video {",
+          "  max-width: 100%;",
+          "  height: auto;",
+          "}",
+          "",
+          ".table-wrapper {",
+          "  overflow-x: auto;",
+          "}"
+        ],
+        "markup": [
+          "<div class=\"table-wrapper\">",
+          "  <table>",
+          "    <tr><td>A</td><td>wide</td><td>table</td><td>can</td><td>scroll</td></tr>",
+          "  </table>",
+          "</div>"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Forgetting the viewport element",
+      "lang": "html",
+      "wrong": [
+        "<head>",
+        "  <title>Portfolio</title>",
+        "</head>"
+      ],
+      "right": [
+        "<head>",
+        "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "  <title>Portfolio</title>",
+        "</head>"
+      ],
+      "why": "Without it, phones report a width of about 980 pixels and your small-screen styles never apply."
+    },
+    {
+      "title": "Giving layout parts a fixed width",
+      "lang": "css",
+      "wrong": [
+        ".container {",
+        "  width: 1200px;",
+        "}"
+      ],
+      "right": [
+        ".container {",
+        "  max-width: 75rem;",
+        "  margin-inline: auto;",
+        "}"
+      ],
+      "why": "A maximum width allows the container to shrink on smaller screens."
+    }
+  ],
+  "exercise": {
+    "title": "Make a landing section responsive",
+    "brief": "The starter layout only works on a wide screen. Rebuild it from the small screen up.",
+    "steps": [
+      "Show the text and the picture below each other by default.",
+      "Place them side by side from 40rem.",
+      "Give the heading a fluid size between 1.75rem and 3rem.",
+      "Make sure that nothing scrolls sideways at 320 pixels."
+    ],
+    "hint": "Remove the fixed width first. Then move the columns into a `min-width` query.",
+    "starter": {
+      "html": [
+        "<section class=\"hero\">",
+        "  <div>",
+        "    <h1>Learn web development</h1>",
+        "    <p>Short lessons with real projects.</p>",
+        "  </div>",
+        "  <div class=\"picture\"></div>",
+        "</section>"
+      ],
+      "css": [
+        ".hero {",
+        "  width: 900px;",
+        "  display: grid;",
+        "  grid-template-columns: 1fr 1fr;",
+        "}",
+        "",
+        "h1 {",
+        "  font-size: 48px;",
+        "}",
+        "",
+        ".picture {",
+        "  min-height: 160px;",
+        "  background: #1763c0;",
+        "}",
+        ""
+      ]
+    },
+    "solution": {
+      "lang": "css",
+      "source": [
+        ".hero {",
+        "  display: grid;",
+        "  gap: 24px;",
+        "  max-width: 56rem;",
+        "  margin-inline: auto;",
+        "}",
+        "",
+        "h1 {",
+        "  font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3rem);",
+        "  line-height: 1.1;",
+        "}",
+        "",
+        ".picture {",
+        "  min-height: 160px;",
+        "  background: #1763c0;",
+        "}",
+        "",
+        "@media (min-width: 40rem) {",
+        "  .hero {",
+        "    grid-template-columns: 1fr 1fr;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "What characterises a mobile-first stylesheet?",
+      "options": [
+        "The base styles suit small screens and min-width queries add to them",
+        "It uses max-width queries for phones",
+        "It has a separate file for phones",
+        "It only supports phones"
+      ],
+      "answer": 0,
+      "why": "The simplest layout is the default, and larger screens add to it."
+    },
+    {
+      "question": "What is the result of `clamp(1rem, 5vw, 2rem)` when 5vw equals 3rem?",
+      "options": [
+        "1rem",
+        "5vw",
+        "3rem",
+        "2rem"
+      ],
+      "answer": 3,
+      "why": "The preferred value is above the maximum, so the maximum of 2rem is used."
+    },
+    {
+      "question": "A card must change its layout when its sidebar is narrow. What do you need?",
+      "options": [
+        "A media query",
+        "A viewport unit",
+        "A container query",
+        "JavaScript"
+      ],
+      "answer": 2,
+      "why": "Only a container query looks at the width of the element around the card."
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "objectives": [
+    "Define columns with the fr unit",
+    "Build a grid that adapts by itself",
+    "Name areas for a page layout"
+  ],
+  "sections": [
+    {
+      "title": "Rows and columns together",
+      "body": [
+        "Flexbox works along one axis. Grid controls **rows and columns at the same time**, which makes it the better tool for page layouts and galleries.",
+        "",
+        "`grid-template-columns` defines the columns. The `fr` unit is a share of the space that is left after fixed sizes and gaps are taken off."
+      ],
+      "code": {
+        "lang": "css",
+        "title": "A sidebar layout",
+        "source": [
+          ".layout {",
+          "  display: grid;",
+          "  grid-template-columns: 160px 1fr;",
+          "  gap: 24px;",
+          "}",
+          "",
+          ".layout > * {",
+          "  padding: 16px;",
+          "  background: #dfeafa;",
+          "}"
+        ],
+        "markup": [
+          "<div class=\"layout\">",
+          "  <aside>Navigation</aside>",
+          "  <main>Content</main>",
+          "</div>"
+        ]
+      }
+    },
+    {
+      "title": "Responsive without a media query",
+      "body": [
+        "This line is worth remembering: `repeat(auto-fill, minmax(200px, 1fr))`. It creates as many columns as fit. Each is at least 200 pixels wide, and all of them share the remaining space.",
+        "",
+        "`auto-fit` is almost the same, but it stretches the items when there are too few to fill the row."
+      ],
+      "code": {
+        "lang": "css",
+        "title": "A flexible gallery",
+        "source": [
+          ".gallery {",
+          "  display: grid;",
+          "  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));",
+          "  gap: 16px;",
+          "}",
+          "",
+          ".gallery > * {",
+          "  aspect-ratio: 4 / 3;",
+          "  background: #1763c0;",
+          "}"
+        ],
+        "markup": [
+          "<div class=\"gallery\">",
+          "  <div></div><div></div><div></div>",
+          "  <div></div><div></div><div></div>",
+          "</div>"
+        ]
+      }
+    },
+    {
+      "title": "Named areas",
+      "body": [
+        "With `grid-template-areas` you draw the layout as text. Each string is a row and each word is a cell. Repeating a name makes that area span several cells, and a dot leaves a cell empty.",
+        "",
+        "To change the layout on a small screen, you only need to redraw the map."
+      ],
+      "code": {
+        "lang": "css",
+        "title": "A page drawn as a map",
+        "source": [
+          ".page {",
+          "  display: grid;",
+          "  grid-template-columns: 140px 1fr;",
+          "  grid-template-areas:",
+          "    \"header header\"",
+          "    \"menu   content\"",
+          "    \"footer footer\";",
+          "  gap: 8px;",
+          "}",
+          "",
+          ".page header { grid-area: header; }",
+          ".page nav    { grid-area: menu; }",
+          ".page main   { grid-area: content; }",
+          ".page footer { grid-area: footer; }",
+          "",
+          ".page > * {",
+          "  padding: 16px;",
+          "  background: #dfeafa;",
+          "}"
+        ],
+        "markup": [
+          "<div class=\"page\">",
+          "  <header>Header</header>",
+          "  <nav>Menu</nav>",
+          "  <main>Content</main>",
+          "  <footer>Footer</footer>",
+          "</div>"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Using percentages with a gap",
+      "lang": "css",
+      "wrong": [
+        ".grid {",
+        "  grid-template-columns: 50% 50%;",
+        "  gap: 24px;",
+        "}"
+      ],
+      "right": [
+        ".grid {",
+        "  grid-template-columns: 1fr 1fr;",
+        "  gap: 24px;",
+        "}"
+      ],
+      "why": "Two times 50 percent plus the gap is more than 100 percent, so the grid overflows. `fr` takes the gap into account."
+    },
+    {
+      "title": "Changing the reading order with grid placement",
+      "lang": "css",
+      "wrong": ".step-1 { order: 3; }",
+      "right": "/* Put the steps in the right order in the HTML */",
+      "why": "Keyboard focus and screen readers follow the HTML order. A different visual order confuses people."
+    }
+  ],
+  "exercise": {
+    "title": "Design a course overview",
+    "brief": "Show six courses in a grid that adapts to the screen, with one featured course.",
+    "steps": [
+      "Create a grid with as many columns of at least 160 pixels as fit.",
+      "Add a gap of 16 pixels.",
+      "Let the featured course span two columns.",
+      "Make the preview narrower and watch the number of columns change."
+    ],
+    "hint": "An item spans two columns with `grid-column: span 2`.",
+    "starter": {
+      "html": [
+        "<div class=\"courses\">",
+        "  <article class=\"featured\">Full-stack project</article>",
+        "  <article>HTML</article>",
+        "  <article>CSS</article>",
+        "  <article>PHP</article>",
+        "  <article>Linux</article>",
+        "  <article>Bash</article>",
+        "</div>"
+      ],
+      "css": [
+        "article {",
+        "  padding: 24px;",
+        "  color: white;",
+        "  background: #1763c0;",
+        "}",
+        "",
+        ".featured {",
+        "  background: #15181a;",
+        "}",
+        "",
+        ".courses {",
+        "  ",
+        "}",
+        ""
+      ]
+    },
+    "solution": {
+      "lang": "css",
+      "source": [
+        ".courses {",
+        "  display: grid;",
+        "  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));",
+        "  gap: 16px;",
+        "}",
+        "",
+        ".featured {",
+        "  grid-column: span 2;",
+        "}"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "A grid is 620px wide with `grid-template-columns: 200px 1fr 1fr` and `gap: 10px`. How wide is each `1fr` column?",
+      "options": [
+        "205px",
+        "200px",
+        "210px",
+        "310px"
+      ],
+      "answer": 1,
+      "why": "620 minus 200 minus two gaps of 10 leaves 400 pixels, shared by two columns."
+    },
+    {
+      "question": "What does `repeat(auto-fill, minmax(200px, 1fr))` do?",
+      "options": [
+        "Creates as many columns of at least 200px as fit",
+        "Creates exactly 200 columns",
+        "Creates one column of 200px",
+        "Repeats the content of the grid"
+      ],
+      "answer": 0,
+      "why": "The number of columns follows from the available width."
+    },
+    {
+      "question": "When is Flexbox the simpler choice?",
+      "options": [
+        "For a complete page layout",
+        "For a photo gallery",
+        "For a calendar",
+        "For a row of buttons in a toolbar"
+      ],
+      "answer": 3,
+      "why": "A toolbar has one axis. The other examples need rows and columns together."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "objectives": [
+    "Send output to a file",
+    "Separate errors from results",
+    "Build a pipeline step by step"
+  ],
+  "sections": [
+    {
+      "title": "Three streams",
+      "body": [
+        "Every command has one input and two outputs: standard input (0), standard output (1) and standard error (2). Normally both outputs appear on the screen, but you can send each of them somewhere else.",
+        "",
+        "- `>` writes output to a file and **replaces** its content",
+        "- `>>` adds output to the end of a file",
+        "- `2>` redirects error messages",
+        "- `<` reads input from a file"
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Saving output",
+        "source": [
+          "$ echo \"First line\" > log.txt",
+          "$ echo \"Second line\" >> log.txt",
+          "$ cat log.txt",
+          "First line",
+          "Second line",
+          "$ cat missing.txt 2> errors.txt",
+          "$ cat errors.txt",
+          "cat: missing.txt: No such file or directory"
+        ]
+      }
+    },
+    {
+      "title": "Pipes",
+      "body": [
+        "A pipe, `|`, connects the output of one command to the input of the next. This is the great idea of Unix: small programs that each do one job well, joined into something powerful.",
+        "",
+        "Build a pipeline one step at a time. Run the first command, look at the result, then add the next."
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Which addresses visit most often?",
+        "source": [
+          "$ cut -d ' ' -f 1 logs/access.log | sort | uniq -c | sort -rn",
+          "      6 203.0.113.5",
+          "      4 198.51.100.7",
+          "      2 192.0.2.44"
+        ]
+      }
+    },
+    {
+      "title": "A toolbox for text",
+      "body": [
+        "- `sort` sorts lines. Use `-n` for numbers and `-r` for reverse order",
+        "- `uniq` removes repeated lines that follow each other, so sort first. `-c` counts them",
+        "- `cut` picks columns: `-d` sets the separator and `-f` the number of the column",
+        "- `tr` replaces or deletes characters",
+        "- `sed 's/old/new/g'` replaces text",
+        "- `tee` writes to a file and passes the text on at the same time"
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Small transformations",
+        "source": [
+          "$ echo \"HTML CSS PHP\" | tr ' ' '\\n' | sort",
+          "CSS",
+          "HTML",
+          "PHP",
+          "$ echo \"version 1.0\" | sed 's/1.0/2.0/'",
+          "version 2.0"
+        ]
+      }
+    },
+    {
+      "title": "Success and failure",
+      "body": [
+        "Each command ends with an exit code. Zero means success, and any other number means that something went wrong. The variable `$?` holds the last one.",
+        "",
+        "- `a && b` runs `b` only when `a` succeeded",
+        "- `a || b` runs `b` only when `a` failed",
+        "- `a ; b` always runs both"
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Chaining commands",
+        "source": [
+          "$ mkdir build && echo \"Created\"",
+          "Created",
+          "$ cat missing.txt 2> /dev/null || echo \"File not found\"",
+          "File not found"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Reading and writing the same file",
+      "lang": "bash",
+      "wrong": "sort names.txt > names.txt",
+      "right": "sort names.txt > sorted.txt && mv sorted.txt names.txt",
+      "why": "The shell empties the file before `sort` starts, so all names are lost."
+    },
+    {
+      "title": "Using uniq without sort",
+      "lang": "bash",
+      "wrong": "cut -d , -f 2 orders.csv | uniq",
+      "right": "cut -d , -f 2 orders.csv | sort | uniq",
+      "why": "`uniq` only compares neighbouring lines. Equal lines that are apart remain."
+    }
+  ],
+  "exercise": {
+    "title": "Create a report",
+    "brief": "Turn the web server log into a short report with a pipeline.",
+    "steps": [
+      "Take the last column of `logs/access.log`, which is the status code.",
+      "Count how often each code occurs, with the most frequent one first.",
+      "Save the result in `report.txt`.",
+      "Add a last line that says \"Report finished\", but only if the pipeline succeeded."
+    ],
+    "hint": "The columns are separated by spaces and the status is column 4.",
+    "solution": {
+      "lang": "bash",
+      "source": [
+        "cut -d ' ' -f 4 logs/access.log | sort | uniq -c | sort -rn > report.txt && echo \"Report finished\" >> report.txt",
+        "cat report.txt"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "What is the difference between `>` and `>>`?",
+      "options": [
+        "`>` replaces the file, `>>` adds to it",
+        "There is none",
+        "`>` adds to the file, `>>` replaces it",
+        "`>>` is for errors"
+      ],
+      "answer": 0,
+      "why": "One arrow starts the file again. Two arrows continue at the end."
+    },
+    {
+      "question": "When does `b` run in `a || b`?",
+      "options": [
+        "Always",
+        "When a succeeds",
+        "Never",
+        "When a fails"
+      ],
+      "answer": 3,
+      "why": "It is an \"or\": the second command is the alternative."
+    },
+    {
+      "question": "What does `2> /dev/null` do?",
+      "options": [
+        "It runs the command twice",
+        "It deletes the output file",
+        "It hides error messages",
+        "It saves the errors"
+      ],
+      "answer": 2,
+      "why": "Stream 2 carries the errors, and `/dev/null` throws away everything it receives."
+    }
+  ]
+}

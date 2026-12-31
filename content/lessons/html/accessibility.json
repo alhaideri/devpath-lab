@@ -1,0 +1,178 @@
+{
+  "objectives": [
+    "Test a page with the keyboard",
+    "Give every control an accessible name",
+    "Apply ARIA without making things worse"
+  ],
+  "sections": [
+    {
+      "title": "What accessible means in practice",
+      "body": [
+        "An accessible page can be used by people who cannot see it, cannot hear it, cannot use a mouse or need more time. The international standard is WCAG, and many countries require level AA by law.",
+        "",
+        "Good HTML covers a large part of it. A quick first check needs no tools:",
+        "",
+        "- Unplug the mouse. Can you reach and use everything with Tab, Enter, Space and the arrow keys?",
+        "- Can you always see where the focus is?",
+        "- Zoom to 200 percent. Is anything cut off?",
+        "- Does any information depend on colour alone?"
+      ],
+      "code": {
+        "lang": "html",
+        "title": "A skip link lets keyboard users pass the navigation",
+        "source": [
+          "<body>",
+          "  <a class=\"skip-link\" href=\"#content\">Skip to content</a>",
+          "  <nav aria-label=\"Main\">",
+          "    <a href=\"/\">Home</a>",
+          "    <a href=\"/courses\">Courses</a>",
+          "  </nav>",
+          "  <main id=\"content\" tabindex=\"-1\">",
+          "    <h1>Courses</h1>",
+          "  </main>",
+          "</body>"
+        ]
+      }
+    },
+    {
+      "title": "Every control needs a name",
+      "body": [
+        "Assistive technology announces a control by its role and its **accessible name**. A button gets its name from its text, a field from its label and an image from its `alt` text.",
+        "",
+        "An icon button has no text, so you must provide the name. Text that is hidden visually works everywhere, and `aria-label` is a good alternative."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "Naming icon buttons",
+        "source": [
+          "<button type=\"button\" aria-label=\"Close menu\">",
+          "  <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\">",
+          "    <path d=\"M2 2l12 12M14 2L2 14\" stroke=\"currentColor\"/>",
+          "  </svg>",
+          "</button>"
+        ]
+      }
+    },
+    {
+      "title": "ARIA: use it last",
+      "body": [
+        "ARIA attributes change what assistive technology **announces**. They never add behaviour. A `<div role=\"button\">` sounds like a button but does not react to the keyboard until you program it.",
+        "",
+        "The first rule of ARIA is therefore not to use it when an HTML element can do the job. It is useful for state that HTML cannot express, such as `aria-expanded` on a menu button, and for announcing changes with a live region."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "State and live updates",
+        "source": [
+          "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"filters\">",
+          "  Filters",
+          "</button>",
+          "<div id=\"filters\" hidden>Filter options go here</div>",
+          "",
+          "<!-- Text that a script puts here is read aloud -->",
+          "<p role=\"status\"></p>"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Removing the focus outline",
+      "lang": "css",
+      "wrong": [
+        ":focus {",
+        "  outline: none;",
+        "}"
+      ],
+      "right": [
+        ":focus-visible {",
+        "  outline: 3px solid #1763c0;",
+        "  outline-offset: 2px;",
+        "}"
+      ],
+      "why": "Without an outline, keyboard users cannot see where they are. `:focus-visible` shows it when it is needed."
+    },
+    {
+      "title": "Adding a role that is already there",
+      "lang": "html",
+      "wrong": "<nav role=\"navigation\">...</nav>",
+      "right": "<nav aria-label=\"Main\">...</nav>",
+      "why": "A `nav` element already has that role. A label is more helpful, because it tells several navigation areas apart."
+    }
+  ],
+  "exercise": {
+    "title": "Fix an inaccessible card",
+    "brief": "The starter card looks fine but fails several basic checks. Repair it without changing how it looks.",
+    "steps": [
+      "Replace the clickable `div` with a real `button`.",
+      "Give the image an alternative text.",
+      "Give the heart button an accessible name.",
+      "Say in words that the course is full, not only with a colour."
+    ],
+    "hint": "Try to use the card with the keyboard only. Everything you cannot reach needs a different element.",
+    "starter": {
+      "html": [
+        "<div class=\"card\">",
+        "  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='100'%3E%3Crect width='240' height='100' fill='%231a7446'/%3E%3C/svg%3E\">",
+        "  <h2>Linux basics <span class=\"dot\"></span></h2>",
+        "  <div class=\"btn\">Join the waiting list</div>",
+        "  <button>&#9829;</button>",
+        "</div>"
+      ],
+      "css": [
+        ".card { width: 240px; padding: 16px; border: 1px solid #ccc; }",
+        ".dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: crimson; }",
+        ".btn { padding: 8px 12px; color: white; background: #15181a; border: 0; font: inherit; }"
+      ]
+    },
+    "solution": {
+      "lang": "html",
+      "source": [
+        "<article class=\"card\">",
+        "  <img src=\"linux.svg\" alt=\"Green cover of the Linux course\">",
+        "  <h2>Linux basics <span class=\"dot\" aria-hidden=\"true\"></span></h2>",
+        "  <p>This course is full.</p>",
+        "  <button type=\"button\" class=\"btn\">Join the waiting list</button>",
+        "  <button type=\"button\" aria-label=\"Save Linux basics to favourites\">",
+        "    <span aria-hidden=\"true\">&#9829;</span>",
+        "  </button>",
+        "</article>"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "What does `role=\"button\"` add to a div?",
+      "options": [
+        "Keyboard support",
+        "Only the way it is announced",
+        "Click handling",
+        "A default style"
+      ],
+      "answer": 1,
+      "why": "ARIA changes what is announced, never the behaviour. Use a real button instead."
+    },
+    {
+      "question": "Which contrast ratio does WCAG AA require for normal text?",
+      "options": [
+        "2:1",
+        "3:1",
+        "4.5:1",
+        "10:1"
+      ],
+      "answer": 2,
+      "why": "Normal text needs 4.5:1. Large text and interface parts need 3:1."
+    },
+    {
+      "question": "A form marks invalid fields with a red border only. What is the problem?",
+      "options": [
+        "Red is not allowed",
+        "People who cannot see the colour get no information",
+        "Borders are not accessible",
+        "There is no problem"
+      ],
+      "answer": 1,
+      "why": "Add a text message, because colour must never be the only signal."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "objectives": [
+    "Check a connection layer by layer",
+    "Inspect HTTP with curl",
+    "Log in to a server with SSH"
+  ],
+  "sections": [
+    {
+      "title": "From cable to website",
+      "body": [
+        "When a website does not load, test one layer at a time. The first step that fails shows you where the problem is.",
+        "",
+        "- Do I have an address? `ip addr`",
+        "- Can I reach the other computer? `ping -c 3 example.com`",
+        "- Is the name translated correctly? `dig +short example.com`",
+        "- Does the web server answer? `curl -I https://example.com`",
+        "",
+        "Some servers ignore `ping` on purpose, so a missing reply alone does not prove that a server is down."
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Name and connection",
+        "source": [
+          "$ dig +short example.com",
+          "192.0.2.10",
+          "$ ping -c 2 example.com",
+          "PING example.com (192.0.2.10) 56 data bytes",
+          "64 bytes from 192.0.2.10: icmp_seq=1 ttl=56 time=11.8 ms",
+          "64 bytes from 192.0.2.10: icmp_seq=2 ttl=56 time=12.1 ms"
+        ]
+      }
+    },
+    {
+      "title": "Talking HTTP with curl",
+      "body": [
+        "`curl` sends a request and prints the response. It shows exactly what the server sends, without a browser in between.",
+        "",
+        "- `-I` asks for the headers only",
+        "- `-L` follows redirects",
+        "- `-o file` saves the response",
+        "- `-d` sends form data with POST",
+        "- `-v` shows every detail of the connection"
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Headers of a page",
+        "source": [
+          "$ curl -I https://example.com",
+          "HTTP/2 200",
+          "content-type: text/html; charset=utf-8",
+          "cache-control: max-age=3600"
+        ]
+      }
+    },
+    {
+      "title": "Ports",
+      "body": [
+        "A port is a numbered door of a computer. Web servers listen on 80 and 443, SSH on 22 and MySQL on 3306. `ss -tlnp` lists all TCP ports on which a program is listening.",
+        "",
+        "Look at the address in front of the port. `127.0.0.1:3306` can only be reached from the machine itself. `0.0.0.0:3306` can be reached from the whole network, which is rarely right for a database."
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Who is listening?",
+        "source": [
+          "$ ss -tln",
+          "State   Local Address:Port",
+          "LISTEN  0.0.0.0:22",
+          "LISTEN  0.0.0.0:80",
+          "LISTEN  127.0.0.1:3306"
+        ]
+      }
+    },
+    {
+      "title": "Working on a server with SSH",
+      "body": [
+        "`ssh` opens a shell on another computer over an encrypted connection. Sign in with a key pair instead of a password: the **private** key stays on your computer and the **public** key goes to the server.",
+        "",
+        "`scp` copies single files over the same connection, and `rsync` only transfers what has changed."
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "From key to deployment",
+        "source": [
+          "ssh-keygen -t ed25519",
+          "ssh-copy-id deploy@server.example.com",
+          "ssh deploy@server.example.com",
+          "rsync -av --delete ./dist/ deploy@server.example.com:/var/www/site/"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Ignoring certificate errors",
+      "lang": "bash",
+      "wrong": "curl -k https://api.example.com/login",
+      "right": "curl -v https://api.example.com/login",
+      "why": "`-k` switches off the check that you are talking to the right server. Use `-v` to find out what is wrong with the certificate."
+    },
+    {
+      "title": "Copying the private key to a server",
+      "lang": "bash",
+      "wrong": "scp ~/.ssh/id_ed25519 deploy@server.example.com:",
+      "right": "ssh-copy-id deploy@server.example.com",
+      "why": "Whoever has the private key can sign in as you. Only the public key, which ends in `.pub`, may leave your computer."
+    }
+  ],
+  "exercise": {
+    "title": "Diagnose a website",
+    "brief": "The simulator answers for the fictional hosts `example.com`, `shop.example.com` and `old.example.com`. Find out which one has a problem and on which layer.",
+    "steps": [
+      "Look up the address of each host.",
+      "Send a `ping` to each host.",
+      "Request the headers of each website.",
+      "Write your conclusion in the file `diagnosis.txt`."
+    ],
+    "hint": "A host can answer a ping and still have a broken web server. Look at the status codes.",
+    "solution": {
+      "lang": "bash",
+      "source": [
+        "dig +short shop.example.com",
+        "ping -c 2 shop.example.com",
+        "curl -I https://shop.example.com",
+        "dig +short old.example.com",
+        "echo \"shop answers with status 503, old has no address\" > diagnosis.txt"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "`ping` works, but `curl` reports \"connection refused\". What is the likely cause?",
+      "options": [
+        "The cable is unplugged",
+        "The name cannot be resolved",
+        "No program is listening on that port",
+        "The browser is out of date"
+      ],
+      "answer": 2,
+      "why": "The computer can be reached, but nothing accepts the connection. Check the web server."
+    },
+    {
+      "question": "A database listens on `127.0.0.1:3306`. Who can connect?",
+      "options": [
+        "Everyone",
+        "Only programs on the same machine",
+        "The local network",
+        "Nobody"
+      ],
+      "answer": 1,
+      "why": "127.0.0.1 is the loopback address, which never leaves the computer."
+    },
+    {
+      "question": "Which file may you put on a server?",
+      "options": [
+        "id_ed25519.pub",
+        "id_ed25519",
+        "Both files",
+        "Neither file"
+      ],
+      "answer": 0,
+      "why": "The public key only allows the server to recognise you."
+    }
+  ]
+}

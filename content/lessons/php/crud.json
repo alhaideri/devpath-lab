@@ -1,0 +1,264 @@
+{
+  "objectives": [
+    "Put database code in a repository",
+    "Map each action to a route",
+    "Check ownership before every change"
+  ],
+  "sections": [
+    {
+      "title": "Four operations",
+      "body": [
+        "Most business applications are built around four operations: **create, read, update and delete**. Each has an SQL statement and a natural HTTP request.",
+        "",
+        "- Create: `INSERT`, with `POST /tasks`",
+        "- Read: `SELECT`, with `GET /tasks` or `GET /tasks/5`",
+        "- Update: `UPDATE`, with `POST /tasks/5`",
+        "- Delete: `DELETE`, with `POST /tasks/5/delete`",
+        "",
+        "HTML forms only support GET and POST. An API would use `PUT` or `PATCH` and `DELETE` for the last two."
+      ]
+    },
+    {
+      "title": "A repository class",
+      "body": "A repository keeps all SQL for one table in one place. The rest of the application calls methods with clear names and does not need to know how the data is stored.",
+      "code": {
+        "lang": "php",
+        "title": "TaskRepository.php",
+        "source": [
+          "<?php",
+          "",
+          "declare(strict_types=1);",
+          "",
+          "final class TaskRepository",
+          "{",
+          "    public function __construct(private readonly PDO $db)",
+          "    {",
+          "    }",
+          "",
+          "    public function create(string $title): int",
+          "    {",
+          "        $this->db->prepare('INSERT INTO tasks (title) VALUES (?)')->execute([$title]);",
+          "",
+          "        return (int) $this->db->lastInsertId();",
+          "    }",
+          "",
+          "    public function all(): array",
+          "    {",
+          "        return $this->db->query('SELECT * FROM tasks ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);",
+          "    }",
+          "",
+          "    public function rename(int $id, string $title): bool",
+          "    {",
+          "        $statement = $this->db->prepare('UPDATE tasks SET title = ? WHERE id = ?');",
+          "        $statement->execute([$title, $id]);",
+          "",
+          "        return $statement->rowCount() === 1;",
+          "    }",
+          "",
+          "    public function delete(int $id): bool",
+          "    {",
+          "        $statement = $this->db->prepare('DELETE FROM tasks WHERE id = ?');",
+          "        $statement->execute([$id]);",
+          "",
+          "        return $statement->rowCount() === 1;",
+          "    }",
+          "}",
+          "",
+          "$db = new PDO('sqlite::memory:');",
+          "$db->exec('CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL)');",
+          "",
+          "$tasks = new TaskRepository($db);",
+          "$first = $tasks->create('Learn PDO');",
+          "$tasks->create('Build a project');",
+          "$tasks->rename($first, 'Master PDO');",
+          "var_dump($tasks->delete(99));",
+          "",
+          "foreach ($tasks->all() as $task) {",
+          "    echo $task['id'], '. ', $task['title'], \"\\n\";",
+          "}"
+        ],
+        "output": [
+          "bool(false)",
+          "1. Master PDO",
+          "2. Build a project",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "From request to repository",
+      "body": "A controller connects HTTP with your repository. It reads the input, validates it, calls the repository and sends a response. Each step can stop the request with a suitable status code, such as 404 for a record that does not exist or 422 for invalid input.",
+      "code": {
+        "lang": "php",
+        "title": "update-task.php",
+        "source": [
+          "<?php",
+          "",
+          "$id = (int) $params['id'];",
+          "$title = trim($_POST['title'] ?? '');",
+          "",
+          "if ($title === '' || mb_strlen($title) > 120) {",
+          "    http_response_code(422);",
+          "    render('tasks/edit', ['error' => 'Enter a title of at most 120 characters.']);",
+          "    exit;",
+          "}",
+          "",
+          "if ($tasks->findForUser($id, $currentUserId) === null) {",
+          "    http_response_code(404);",
+          "    render('not-found');",
+          "    exit;",
+          "}",
+          "",
+          "$tasks->rename($id, $title);",
+          "header('Location: /tasks', response_code: 303);",
+          "exit;"
+        ]
+      }
+    },
+    {
+      "title": "Whose record is it?",
+      "body": [
+        "Being signed in is not enough. If `/tasks/5` belongs to someone else, changing the number in the address must not show it. This error is called an **insecure direct object reference**, and it is one of the most common security problems on the web.",
+        "",
+        "The safest solution is to put the owner into the query, so that a record of another user simply does not exist."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "Ownership as part of the query",
+        "source": [
+          "<?php",
+          "",
+          "$statement = $db->prepare(",
+          "    'SELECT * FROM tasks WHERE id = :id AND user_id = :user'",
+          ");",
+          "$statement->execute(['id' => $id, 'user' => $_SESSION['user_id']]);",
+          "",
+          "$task = $statement->fetch() ?: null;"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Deleting with a link",
+      "lang": "html",
+      "wrong": "<a href=\"/tasks/5/delete\">Delete</a>",
+      "right": [
+        "<form action=\"/tasks/5/delete\" method=\"post\">",
+        "  <input type=\"hidden\" name=\"token\" value=\"...\">",
+        "  <button>Delete</button>",
+        "</form>"
+      ],
+      "why": "Search engines and browsers that load pages in advance follow links. A GET request must never change data."
+    },
+    {
+      "title": "Forgetting WHERE",
+      "lang": "php",
+      "wrong": "$db->exec('DELETE FROM tasks');",
+      "right": "$db->prepare('DELETE FROM tasks WHERE id = ?')->execute([$id]);",
+      "why": "Without a condition, every row is changed or deleted. Write the WHERE part first, then the rest."
+    }
+  ],
+  "exercise": {
+    "title": "Extend the repository",
+    "brief": "Give tasks a status and count how many are open.",
+    "steps": [
+      "Add a column `done` that is 0 by default.",
+      "Write `complete(int $id): bool`.",
+      "Write `countOpen(): int` with an SQL `COUNT`.",
+      "Make sure that completing a task that does not exist returns false."
+    ],
+    "hint": "Let the database count. Fetching all rows only to count them in PHP wastes time and memory.",
+    "solution": {
+      "lang": "php",
+      "source": [
+        "<?php",
+        "",
+        "declare(strict_types=1);",
+        "",
+        "final class TaskRepository",
+        "{",
+        "    public function __construct(private readonly PDO $db)",
+        "    {",
+        "    }",
+        "",
+        "    public function create(string $title): int",
+        "    {",
+        "        $this->db->prepare('INSERT INTO tasks (title) VALUES (?)')->execute([$title]);",
+        "",
+        "        return (int) $this->db->lastInsertId();",
+        "    }",
+        "",
+        "    public function complete(int $id): bool",
+        "    {",
+        "        $statement = $this->db->prepare('UPDATE tasks SET done = 1 WHERE id = ?');",
+        "        $statement->execute([$id]);",
+        "",
+        "        return $statement->rowCount() === 1;",
+        "    }",
+        "",
+        "    public function countOpen(): int",
+        "    {",
+        "        return (int) $this->db->query('SELECT COUNT(*) FROM tasks WHERE done = 0')->fetchColumn();",
+        "    }",
+        "}",
+        "",
+        "$db = new PDO('sqlite::memory:');",
+        "$db->exec('CREATE TABLE tasks (",
+        "    id INTEGER PRIMARY KEY,",
+        "    title TEXT NOT NULL,",
+        "    done INTEGER NOT NULL DEFAULT 0",
+        ")');",
+        "",
+        "$tasks = new TaskRepository($db);",
+        "$id = $tasks->create('Write tests');",
+        "$tasks->create('Deploy');",
+        "",
+        "var_dump($tasks->complete($id));",
+        "var_dump($tasks->complete(99));",
+        "echo $tasks->countOpen(), \"\\n\";"
+      ],
+      "output": [
+        "bool(true)",
+        "bool(false)",
+        "1",
+        ""
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "Which HTTP method suits an HTML form that deletes a task?",
+      "options": [
+        "GET",
+        "POST",
+        "HEAD",
+        "Any method"
+      ],
+      "answer": 1,
+      "why": "HTML forms support GET and POST only, and GET must not change data."
+    },
+    {
+      "question": "User 7 opens `/tasks/5`, which belongs to user 3. What should happen?",
+      "options": [
+        "Show a 404 page",
+        "Show the task as read-only",
+        "Show the task",
+        "Delete the session"
+      ],
+      "answer": 0,
+      "why": "For user 7 the task does not exist. A 404 does not even reveal that the number is in use."
+    },
+    {
+      "question": "What is the purpose of a repository class?",
+      "options": [
+        "It stores the Git history",
+        "It validates forms",
+        "It renders HTML",
+        "It keeps the SQL for a type of data in one place"
+      ],
+      "answer": 3,
+      "why": "When a table changes, you only need to adapt one class."
+    }
+  ]
+}

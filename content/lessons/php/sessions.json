@@ -1,0 +1,230 @@
+{
+  "objectives": [
+    "Explain how a session works",
+    "Store and remove session data",
+    "Protect the session cookie"
+  ],
+  "sections": [
+    {
+      "title": "HTTP forgets everything",
+      "body": [
+        "Every HTTP request stands alone. The server does not know that two requests come from the same person. A session solves this with a **cookie** that contains a random id. The data itself stays on the server.",
+        "",
+        "`session_start()` reads the id, loads the data into `$_SESSION` and saves your changes at the end of the request. Call it before any output, because cookies travel in the headers."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "visits.php",
+        "source": [
+          "<?php",
+          "",
+          "session_start();",
+          "",
+          "$_SESSION['visits'] = ($_SESSION['visits'] ?? 0) + 1;",
+          "",
+          "echo 'Number of visits: ' . $_SESSION['visits'];"
+        ]
+      }
+    },
+    {
+      "title": "Messages that appear once",
+      "body": "After a redirect you often want to show \"Your changes are saved\". The variables of the first request are gone by then, so keep the message in the session and delete it as soon as it is shown. This is called a flash message.",
+      "code": {
+        "lang": "php",
+        "title": "flash.php",
+        "source": [
+          "<?php",
+          "",
+          "$_SESSION = []; // Stands in for a real session",
+          "",
+          "function flash(string $message): void",
+          "{",
+          "    $_SESSION['flash'] = $message;",
+          "}",
+          "",
+          "function takeFlash(): ?string",
+          "{",
+          "    $message = $_SESSION['flash'] ?? null;",
+          "    unset($_SESSION['flash']);",
+          "",
+          "    return $message;",
+          "}",
+          "",
+          "flash('Profile saved.');",
+          "var_dump(takeFlash());",
+          "var_dump(takeFlash());"
+        ],
+        "output": [
+          "string(14) \"Profile saved.\"",
+          "NULL",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Protecting the cookie",
+      "body": [
+        "Anyone who knows the session id can act as that visitor. These settings make it hard to steal:",
+        "",
+        "- `httponly` hides the cookie from JavaScript",
+        "- `secure` sends it over HTTPS only",
+        "- `samesite` keeps it out of most requests that start on other websites",
+        "- `use_strict_mode` refuses ids that the server did not create",
+        "",
+        "Call `session_regenerate_id(true)` when someone signs in. An id that was known before then becomes worthless. This prevents **session fixation**."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "login.php",
+        "source": [
+          "<?php",
+          "",
+          "session_start([",
+          "    'cookie_httponly' => true,",
+          "    'cookie_secure' => true,",
+          "    'cookie_samesite' => 'Lax',",
+          "    'use_strict_mode' => true,",
+          "]);",
+          "",
+          "if (credentialsAreCorrect($email, $password)) {",
+          "    session_regenerate_id(true);",
+          "    $_SESSION['user_id'] = $user->id;",
+          "}"
+        ]
+      }
+    },
+    {
+      "title": "Cookies of your own",
+      "body": "Use a separate cookie for a preference that is not secret and should outlive the session, such as a colour theme. Visitors can read and edit cookies, so never store a role, a price or a password in one.",
+      "code": {
+        "lang": "php",
+        "title": "theme.php",
+        "source": [
+          "<?php",
+          "",
+          "setcookie('theme', 'dark', [",
+          "    'expires' => time() + 60 * 60 * 24 * 365,",
+          "    'path' => '/',",
+          "    'samesite' => 'Lax',",
+          "]);",
+          "",
+          "// Check the value against a list when you read it",
+          "$theme = $_COOKIE['theme'] ?? 'light';",
+          "$theme = in_array($theme, ['light', 'dark'], true) ? $theme : 'light';"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Output before session_start",
+      "lang": "php",
+      "wrong": [
+        "<h1>Welcome</h1>",
+        "<?php session_start(); ?>"
+      ],
+      "right": [
+        "<?php session_start(); ?>",
+        "<h1>Welcome</h1>"
+      ],
+      "why": "The first output sends the headers. After that, PHP cannot set the cookie and reports \"headers already sent\"."
+    },
+    {
+      "title": "Signing out by clearing one value",
+      "lang": "php",
+      "wrong": "unset($_SESSION['user_id']);",
+      "right": [
+        "$_SESSION = [];",
+        "session_regenerate_id(true);"
+      ],
+      "why": "Other data of the user would stay in the session, and the old id would remain valid."
+    }
+  ],
+  "exercise": {
+    "title": "Plan a session-based cart",
+    "brief": "Write functions that keep a shopping cart in the session. Use a normal array for `$_SESSION` while you test.",
+    "steps": [
+      "Write `addToCart(int $productId, int $quantity)`. Adding the same product again increases the quantity.",
+      "Write `removeFromCart(int $productId)`.",
+      "Write `cartCount(): int`, which returns the total number of items.",
+      "Decide what should happen with a quantity below 1."
+    ],
+    "hint": "Store the cart as a map from product id to quantity: `$_SESSION['cart'][$productId] = 2`.",
+    "solution": {
+      "lang": "php",
+      "source": [
+        "<?php",
+        "",
+        "declare(strict_types=1);",
+        "",
+        "$_SESSION = [];",
+        "",
+        "function addToCart(int $productId, int $quantity): void",
+        "{",
+        "    if ($quantity < 1) {",
+        "        throw new InvalidArgumentException('The quantity must be at least 1.');",
+        "    }",
+        "    $_SESSION['cart'][$productId] = ($_SESSION['cart'][$productId] ?? 0) + $quantity;",
+        "}",
+        "",
+        "function removeFromCart(int $productId): void",
+        "{",
+        "    unset($_SESSION['cart'][$productId]);",
+        "}",
+        "",
+        "function cartCount(): int",
+        "{",
+        "    return array_sum($_SESSION['cart'] ?? []);",
+        "}",
+        "",
+        "addToCart(7, 2);",
+        "addToCart(7, 1);",
+        "addToCart(9, 1);",
+        "echo cartCount(), \"\\n\";",
+        "",
+        "removeFromCart(7);",
+        "echo cartCount(), \"\\n\";"
+      ],
+      "output": [
+        "4",
+        "1",
+        ""
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "What does the session cookie contain?",
+      "options": [
+        "A random id",
+        "All session data",
+        "The password hash",
+        "The user name"
+      ],
+      "answer": 0,
+      "why": "The data stays on the server. The browser only gets an id that refers to it."
+    },
+    {
+      "question": "Why do you call `session_regenerate_id(true)` after a sign-in?",
+      "options": [
+        "To make the session faster",
+        "To delete the session data",
+        "To extend the session",
+        "To prevent session fixation"
+      ],
+      "answer": 3,
+      "why": "An attacker who planted or saw the old id can no longer use it."
+    },
+    {
+      "question": "Which value may you store in a normal cookie?",
+      "options": [
+        "The role of the user",
+        "The price of an order",
+        "The preferred colour theme",
+        "The password"
+      ],
+      "answer": 2,
+      "why": "Visitors can change cookies, so only harmless preferences belong there."
+    }
+  ]
+}

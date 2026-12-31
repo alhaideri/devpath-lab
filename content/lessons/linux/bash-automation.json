@@ -1,0 +1,196 @@
+{
+  "objectives": [
+    "Repeat work with loops",
+    "Structure a script with functions",
+    "Make scripts stop at the first error"
+  ],
+  "sections": [
+    {
+      "title": "Loops",
+      "body": [
+        "A `for` loop goes through a list of words or files. A `while` loop runs as long as a command succeeds, which makes it a good way to read a file line by line.",
+        "",
+        "Use a wildcard directly in the loop, such as `for file in *.log`. Never loop over the output of `ls`, because names with spaces would fall apart."
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Two loops",
+        "source": [
+          "#!/usr/bin/env bash",
+          "",
+          "for file in logs/*.log; do",
+          "  echo \"$file: $(wc -l < \"$file\") lines\"",
+          "done",
+          "",
+          "while read -r name; do",
+          "  echo \"Task: $name\"",
+          "done < documents/todo.txt"
+        ]
+      }
+    },
+    {
+      "title": "Functions",
+      "body": "A function receives arguments in the same way as a script: `$1`, `$2` and so on. `local` keeps a variable inside the function. `return` sets the exit code only. To give back a value, print it and capture it with `$(...)`.",
+      "code": {
+        "lang": "bash",
+        "title": "functions.sh",
+        "source": [
+          "#!/usr/bin/env bash",
+          "",
+          "log() {",
+          "  echo \"[$1] $2\"",
+          "}",
+          "",
+          "count_lines() {",
+          "  local file=\"$1\"",
+          "  wc -l < \"$file\"",
+          "}",
+          "",
+          "total=$(count_lines logs/access.log)",
+          "log INFO \"The log has $total lines\""
+        ]
+      }
+    },
+    {
+      "title": "Strict mode",
+      "body": [
+        "By default, a script carries on after an error. If `cd` fails, the next `rm` runs in the wrong place. Start your scripts with this line:",
+        "",
+        "- `set -e` stops at the first command that fails",
+        "- `set -u` treats an undefined variable as an error",
+        "- `set -o pipefail` makes a pipeline fail when any part of it fails",
+        "",
+        "`trap` runs a command when the script ends, whatever the reason. That is the right place to delete temporary files."
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "backup.sh",
+        "source": [
+          "#!/usr/bin/env bash",
+          "set -euo pipefail",
+          "",
+          "source_dir=\"${1:?Usage: backup.sh DIRECTORY}\"",
+          "target=\"backup-$(date +%F).tar.gz\"",
+          "work_dir=$(mktemp -d)",
+          "trap 'rm -rf \"$work_dir\"' EXIT",
+          "",
+          "tar -czf \"$work_dir/$target\" \"$source_dir\"",
+          "mv \"$work_dir/$target\" .",
+          "echo \"Saved $target\""
+        ]
+      }
+    },
+    {
+      "title": "Running on a schedule",
+      "body": [
+        "`cron` runs commands at fixed times. Edit your list with `crontab -e`. Each line has five fields for the time, followed by the command: minute, hour, day of the month, month and day of the week.",
+        "",
+        "Cron uses a minimal environment. Write full paths and send the output to a log file, or you will not notice when something goes wrong."
+      ],
+      "code": {
+        "lang": "bash",
+        "title": "Entries in a crontab",
+        "source": [
+          "# Every day at 02:30",
+          "30 2 * * * /home/learner/scripts/backup.sh /var/www >> /home/learner/backup.log 2>&1",
+          "",
+          "# Every 15 minutes",
+          "*/15 * * * * /home/learner/scripts/check-site.sh"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Looping over ls",
+      "lang": "bash",
+      "wrong": [
+        "for file in $(ls); do",
+        "  echo \"$file\"",
+        "done"
+      ],
+      "right": [
+        "for file in *; do",
+        "  echo \"$file\"",
+        "done"
+      ],
+      "why": "The output of `ls` is split at every space, so `my report.txt` becomes two files."
+    },
+    {
+      "title": "Ignoring a failed cd",
+      "lang": "bash",
+      "wrong": [
+        "cd /var/cache/app",
+        "rm -rf *"
+      ],
+      "right": [
+        "cd /var/cache/app || exit 1",
+        "rm -rf ./*"
+      ],
+      "why": "If the directory does not exist, the first version deletes everything in the directory you happen to be in."
+    }
+  ],
+  "exercise": {
+    "title": "Automate a log report",
+    "brief": "Write a script that you could run every morning.",
+    "steps": [
+      "Loop over all files in `logs` that end in `.log`.",
+      "Print the name of each file and its number of lines.",
+      "Put the calculation in a function.",
+      "Save everything in `daily-report.txt`."
+    ],
+    "hint": "You can redirect the output of a whole loop by writing `> daily-report.txt` after `done`.",
+    "solution": {
+      "lang": "bash",
+      "source": [
+        "#!/usr/bin/env bash",
+        "set -eu",
+        "",
+        "describe() {",
+        "  echo \"$1: $(wc -l < \"$1\") lines\"",
+        "}",
+        "",
+        "for file in logs/*.log; do",
+        "  describe \"$file\"",
+        "done > daily-report.txt",
+        "",
+        "echo \"Report saved\""
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "What does `set -e` do?",
+      "options": [
+        "It stops the script when a command fails",
+        "It prints every command",
+        "It exports all variables",
+        "It enables colours"
+      ],
+      "answer": 0,
+      "why": "The script ends at the first error and does not carry on with wrong assumptions."
+    },
+    {
+      "question": "How does a Bash function give back a piece of text?",
+      "options": [
+        "With return \"text\"",
+        "It cannot",
+        "With give \"text\"",
+        "By printing it, so the caller can use $(...)"
+      ],
+      "answer": 3,
+      "why": "`return` only accepts an exit code from 0 to 255."
+    },
+    {
+      "question": "When does the cron entry `0 6 * * 1` run?",
+      "options": [
+        "Every day at 6:00",
+        "On the first of every month",
+        "Every Monday at 6:00",
+        "Every 6 minutes"
+      ],
+      "answer": 2,
+      "why": "The last field is the day of the week, and 1 is Monday."
+    }
+  ]
+}

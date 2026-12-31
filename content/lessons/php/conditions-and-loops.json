@@ -1,0 +1,223 @@
+{
+  "objectives": [
+    "Choose between if and match",
+    "Pick the right loop",
+    "Keep nested code readable"
+  ],
+  "sections": [
+    {
+      "title": "Making decisions",
+      "body": [
+        "`if` runs a block when its condition is true. `elseif` and `else` cover the other cases. Combine conditions with `&&` (and), `||` (or) and `!` (not).",
+        "",
+        "PHP treats these values as false: `false`, `0`, `0.0`, `''`, `'0'`, `[]` and `null`. Everything else is true."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "grade.php",
+        "source": [
+          "<?php",
+          "",
+          "$score = 72;",
+          "",
+          "if ($score >= 90) {",
+          "    echo \"Excellent\\n\";",
+          "} elseif ($score >= 60) {",
+          "    echo \"Passed\\n\";",
+          "} else {",
+          "    echo \"Try again\\n\";",
+          "}"
+        ],
+        "output": [
+          "Passed",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "match returns a value",
+      "body": [
+        "`match` compares one value with several options and **returns** the result. It uses strict comparison, and it throws an error when nothing matches, so a forgotten case does not go unnoticed.",
+        "",
+        "With `match (true)` every arm can hold its own condition."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "match.php",
+        "source": [
+          "<?php",
+          "",
+          "$status = 404;",
+          "",
+          "$message = match ($status) {",
+          "    200, 201 => 'Success',",
+          "    404 => 'Not found',",
+          "    500 => 'Server error',",
+          "    default => 'Unknown status',",
+          "};",
+          "",
+          "echo $message, \"\\n\";"
+        ],
+        "output": [
+          "Not found",
+          ""
+        ]
+      }
+    },
+    {
+      "title": "Four loops",
+      "body": [
+        "- `foreach` goes through an array. This is the loop you will need most",
+        "- `for` counts, so you use it when you know the number of repetitions",
+        "- `while` repeats as long as a condition is true",
+        "- `do ... while` does the same but always runs at least once",
+        "",
+        "`break` leaves a loop and `continue` moves on to the next round."
+      ],
+      "code": {
+        "lang": "php",
+        "title": "loops.php",
+        "source": [
+          "<?php",
+          "",
+          "$minutes = ['HTML' => 15, 'CSS' => 0, 'PHP' => 25];",
+          "",
+          "foreach ($minutes as $path => $time) {",
+          "    if ($time === 0) {",
+          "        continue;",
+          "    }",
+          "    echo \"$path: $time minutes\\n\";",
+          "}",
+          "",
+          "for ($i = 3; $i > 0; $i--) {",
+          "    echo $i, ' ';",
+          "}",
+          "echo \"go\\n\";"
+        ],
+        "output": [
+          "HTML: 15 minutes",
+          "PHP: 25 minutes",
+          "3 2 1 go",
+          ""
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "A loop that never ends",
+      "lang": "php",
+      "wrong": [
+        "$i = 0;",
+        "while ($i < 5) {",
+        "    echo $i;",
+        "}"
+      ],
+      "right": [
+        "$i = 0;",
+        "while ($i < 5) {",
+        "    echo $i;",
+        "    $i++;",
+        "}"
+      ],
+      "why": "Something inside the loop must bring the condition closer to false."
+    },
+    {
+      "title": "Wrapping the whole function in an if",
+      "lang": "php",
+      "wrong": [
+        "if ($user !== null) {",
+        "    if ($user->isActive()) {",
+        "        sendMail($user);",
+        "    }",
+        "}"
+      ],
+      "right": [
+        "if ($user === null || !$user->isActive()) {",
+        "    return;",
+        "}",
+        "sendMail($user);"
+      ],
+      "why": "Deal with the exceptions first and leave early. The main path then stays at one level and is easy to read."
+    }
+  ],
+  "exercise": {
+    "title": "The classic FizzBuzz",
+    "brief": "This small task appears in many job interviews. It shows whether you can combine loops and conditions.",
+    "steps": [
+      "Print the numbers from 1 to 15, each on its own line.",
+      "Print \"Fizz\" instead of numbers that can be divided by 3.",
+      "Print \"Buzz\" instead of numbers that can be divided by 5.",
+      "Print \"FizzBuzz\" when both are true."
+    ],
+    "hint": "The remainder operator `%` returns 0 when a number divides evenly. Test the combined case first.",
+    "solution": {
+      "lang": "php",
+      "source": [
+        "<?php",
+        "",
+        "for ($i = 1; $i <= 15; $i++) {",
+        "    echo match (true) {",
+        "        $i % 15 === 0 => 'FizzBuzz',",
+        "        $i % 5 === 0 => 'Buzz',",
+        "        $i % 3 === 0 => 'Fizz',",
+        "        default => $i,",
+        "    }, \"\\n\";",
+        "}"
+      ],
+      "output": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz",
+        "Fizz",
+        "7",
+        "8",
+        "Fizz",
+        "Buzz",
+        "11",
+        "Fizz",
+        "13",
+        "14",
+        "FizzBuzz",
+        ""
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "What happens when `match` finds no matching arm and has no default?",
+      "options": [
+        "It returns null",
+        "It returns false",
+        "It uses the last arm",
+        "It throws an UnhandledMatchError"
+      ],
+      "answer": 3,
+      "why": "The error makes sure that a missing case is noticed."
+    },
+    {
+      "question": "Which loop suits an array of products best?",
+      "options": [
+        "for",
+        "while",
+        "foreach",
+        "do ... while"
+      ],
+      "answer": 2,
+      "why": "`foreach` visits each element without a counter that could be wrong."
+    },
+    {
+      "question": "Which of these values counts as true in a condition?",
+      "options": [
+        "'0'",
+        "'false'",
+        "[]",
+        "null"
+      ],
+      "answer": 1,
+      "why": "Any text that is not empty and not `'0'` is true, even the word \"false\"."
+    }
+  ]
+}

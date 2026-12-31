@@ -1,0 +1,164 @@
+{
+  "objectives": [
+    "Use relative, absolute and fragment links",
+    "Write link text and alternative text",
+    "Prevent layout shifts while images load"
+  ],
+  "sections": [
+    {
+      "title": "Three kinds of link",
+      "body": [
+        "The `href` attribute of an `<a>` element holds the destination.",
+        "",
+        "- An **absolute** URL includes the domain. Use it for other websites",
+        "- A **relative** path starts from the current page, or from the site root when it begins with `/`",
+        "- A **fragment** such as `#contact` jumps to the element with that id",
+        "",
+        "Links go to places and buttons do things. If nothing about the address changes, you probably need a `<button>`."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "Link destinations",
+        "source": [
+          "<a href=\"https://developer.mozilla.org/\">MDN Web Docs</a>",
+          "<a href=\"/projects/weather-app.html\">Weather app</a>",
+          "<a href=\"#contact\">Contact details</a>",
+          "<a href=\"mailto:hello@example.com\">Email me</a>",
+          "",
+          "<h2 id=\"contact\">Contact</h2>"
+        ]
+      }
+    },
+    {
+      "title": "Link text that makes sense alone",
+      "body": [
+        "Screen reader users often move through a page by listing all of its links. Read your link text without the sentence around it. If it still says where the link goes, it is good.",
+        "",
+        "Think twice before you add `target=\"_blank\"`. A new tab breaks the Back button. When you do need it, say so in the text."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "Specific link text",
+        "source": [
+          "<p>",
+          "  Read the <a href=\"/guide.html\">installation guide</a>",
+          "  before you start.",
+          "</p>",
+          "<p>",
+          "  <a href=\"/report.pdf\">Annual report 2025 (PDF, 2 MB)</a>",
+          "</p>"
+        ]
+      }
+    },
+    {
+      "title": "Images that load well",
+      "body": [
+        "Every `<img>` needs an `alt` attribute. Describe what the image contributes to the page, not every detail in it. For a purely decorative image, use an empty value: `alt=\"\"`.",
+        "",
+        "Set `width` and `height` to the real size of the file. The browser then reserves the right space before the image arrives, so the text does not jump. `loading=\"lazy\"` delays images that are far down the page."
+      ],
+      "code": {
+        "lang": "html",
+        "title": "An image with a caption",
+        "source": [
+          "<figure>",
+          "  <img",
+          "    src=\"/images/dashboard.png\"",
+          "    alt=\"Dashboard showing three completed courses\"",
+          "    width=\"960\"",
+          "    height=\"540\"",
+          "    loading=\"lazy\">",
+          "  <figcaption>The learner dashboard after one week.</figcaption>",
+          "</figure>"
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Link text such as \"click here\"",
+      "lang": "html",
+      "wrong": "For prices, <a href=\"/prices.html\">click here</a>.",
+      "right": "See our <a href=\"/prices.html\">price list</a>.",
+      "why": "In a list of links, \"click here\" says nothing about the destination."
+    },
+    {
+      "title": "Repeating the file name in alt text",
+      "lang": "html",
+      "wrong": "<img src=\"team.jpg\" alt=\"team.jpg image\">",
+      "right": "<img src=\"team.jpg\" alt=\"Five developers at a planning board\">",
+      "why": "Screen readers already announce that it is an image. Say what the image shows."
+    }
+  ],
+  "exercise": {
+    "title": "Repair a small gallery",
+    "brief": "The starter page has vague links and incomplete images. Make it useful for everyone.",
+    "steps": [
+      "Replace \"here\" with link text that names the destination.",
+      "Give the image a helpful `alt` text, a `width` and a `height`.",
+      "Wrap the image and its description in `figure` and `figcaption`.",
+      "Add a link to the top of the page that jumps to the gallery."
+    ],
+    "hint": "A jump link needs two parts: `href=\"#gallery\"` on the link and `id=\"gallery\"` on the target.",
+    "starter": {
+      "html": [
+        "<h1>Photo club</h1>",
+        "<p>To become a member click <a href=\"/join\">here</a>.</p>",
+        "",
+        "<h2>Gallery</h2>",
+        "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%231763c0'/%3E%3Ccircle cx='240' cy='60' r='28' fill='white'/%3E%3C/svg%3E\">",
+        "The moon above the harbour"
+      ]
+    },
+    "solution": {
+      "lang": "html",
+      "source": [
+        "<h1>Photo club</h1>",
+        "<p><a href=\"#gallery\">Go to the gallery</a></p>",
+        "<p><a href=\"/join\">Become a member of the photo club</a></p>",
+        "",
+        "<h2 id=\"gallery\">Gallery</h2>",
+        "<figure>",
+        "  <img src=\"moon.svg\" alt=\"Full moon in a clear blue sky\"",
+        "       width=\"320\" height=\"180\">",
+        "  <figcaption>The moon above the harbour</figcaption>",
+        "</figure>"
+      ]
+    }
+  },
+  "quiz": [
+    {
+      "question": "Which `alt` value suits a decorative line between two sections?",
+      "options": [
+        "alt=\"line\"",
+        "alt=\"decorative image\"",
+        "No alt attribute",
+        "alt=\"\""
+      ],
+      "answer": 3,
+      "why": "An empty value tells screen readers to skip the image. Without the attribute, some read the file name aloud."
+    },
+    {
+      "question": "Why should an image have `width` and `height` attributes?",
+      "options": [
+        "The image cannot load without them",
+        "They compress the file",
+        "The browser can reserve space before the file arrives",
+        "They make the image clickable"
+      ],
+      "answer": 2,
+      "why": "The browser calculates the aspect ratio from them, which prevents the page from jumping."
+    },
+    {
+      "question": "The current page is `/blog/post.html`. Where does `href=\"/about.html\"` lead?",
+      "options": [
+        "/blog/about.html",
+        "/about.html",
+        "/blog/post.html/about.html",
+        "To another website"
+      ],
+      "answer": 1,
+      "why": "A path that starts with a slash begins at the site root."
+    }
+  ]
+}
