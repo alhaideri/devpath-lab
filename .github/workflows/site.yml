@@ -24,7 +24,8 @@ jobs:
           node-version: 24
       # The PHP tests are skipped without PHP, so make sure that never happens here.
       - name: PHP is available
-        run: php -r 'exit(extension_loaded("pdo_sqlite") ? 0 : 1);'
+        run: |
+          php -r 'exit(extension_loaded("pdo_sqlite") ? 0 : 1);'
       - name: Unit and content tests
         run: npm test
       - name: Browser checks
