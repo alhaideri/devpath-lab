@@ -1,0 +1,25 @@
+{
+  "name": "devpath-lab",
+  "version": "1.0.0",
+  "description": "Interactive learning platform for HTML, CSS, PHP and Linux. Static site, no dependencies.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Abdullah Alhaideri",
+  "homepage": "https://alhaideri.github.io/devpath-lab/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alhaideri/devpath-lab.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/serve.js",
+    "test": "node --test",
+    "check": "node scripts/browser-check.js",
+    "screenshots": "node scripts/screenshots.js",
+    "record": "node scripts/record-outputs.js"
+  }
+}
