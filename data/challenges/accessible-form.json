@@ -1,0 +1,31 @@
+{
+  "id": "accessible-form",
+  "type": "web",
+  "checks": [
+    {
+      "type": "labels",
+      "selector": "input",
+      "min": 2
+    },
+    {
+      "type": "count",
+      "selector": "input[type=\"email\"][name][required]",
+      "equals": 1
+    },
+    {
+      "type": "count",
+      "selector": "input[type=\"password\"][name][required]",
+      "equals": 1
+    },
+    {
+      "type": "count",
+      "selector": "input[minlength=\"10\"]",
+      "equals": 1
+    },
+    {
+      "type": "count",
+      "selector": "form button:not([type=\"button\"]):not([type=\"reset\"])",
+      "equals": 1
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Security fundamentals (PHP) | DevPath Lab</title>
+  <meta name="description" content="Prevent SQL injection, cross-site scripting and request forgery, and store passwords correctly.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/php/security-fundamentals/">
+  <meta property="og:title" content="Security fundamentals (PHP) | DevPath Lab">
+  <meta property="og:description" content="Prevent SQL injection, cross-site scripting and request forgery, and store passwords correctly.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/php/security-fundamentals/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../../learn/php/">PHP</a> <span>Stop 9 of
+        9</span>
+      </p>
+      <h1>Security fundamentals</h1>
+      <p>Prevent SQL injection, cross-site scripting and request forgery, and store passwords correctly.</p>
+      <p class="field-meta">
+        <span>Advanced</span> <span>30 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="php/security-fundamentals" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Escape output for its context</li>
+            <li>Protect forms with a token</li>
+            <li>Store passwords so that a leak does little harm</li>
+          </ul>
+        </section>
+        <section aria-labelledby="cross-site-scripting-xss">
+          <h2 id="cross-site-scripting-xss">Cross-site scripting (XSS)</h2>
+          <p>
+            XSS happens when text from a visitor becomes part of your HTML. The attacker's script then runs with the
+            rights of whoever opens the page.
+          </p>
+          <p>
+            Escape every dynamic value at the moment you print it. A short helper function makes this a habit. A
+            <strong>Content Security Policy</strong> header is the second line of defence, because it tells the browser
+            which scripts may run.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">escape.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="escape.php"><code class="language-php">&lt;?php
+
+function e(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+$comment = '&lt;script&gt;steal()&lt;/script&gt;';
+
+echo '&lt;p&gt;' . e($comment) . "&lt;/p&gt;\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>&lt;p&gt;&amp;lt;script&amp;gt;steal()&amp;lt;/script&amp;gt;&lt;/p&gt;
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="cross-site-request-forgery-csrf">
+          <h2 id="cross-site-request-forgery-csrf">Cross-site request forgery (CSRF)</h2>
+          <p>
+            A browser sends cookies along even when another website submits the form. An attacker can therefore make a
+            signed-in visitor change their password without noticing.
+          </p>
+          <p>
+            The solution is a secret token that only your own pages know. Create it once per session, add it to every
+            form and compare it on every POST request. <code>hash_equals()</code> takes the same time for every input,
+            so the response time does not reveal how much of a guess was right.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">csrf.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="csrf.php"><code class="language-php">&lt;?php
+
+$_SESSION = [];
+
+function csrfToken(): string
+{
+    return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+}
+
+function tokenIsValid(string $given): bool
+{
+    return hash_equals($_SESSION['csrf'] ?? '', $given) &amp;&amp; $given !== '';
+}
+
+$token = csrfToken();
+
+echo strlen($token), "\n";
+var_dump(tokenIsValid($token));
+var_dump(tokenIsValid('guess'));</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>64
+bool(true)
+bool(false)
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="passwords">
+          <h2 id="passwords">Passwords</h2>
+          <p>
+            Never store a password. Store a <strong>hash</strong> that was made with a slow function, so that trying
+            billions of guesses takes far too long. <code>password_hash()</code> chooses a good algorithm and adds a
+            random salt, and <code>password_verify()</code> checks a sign-in.
+          </p>
+          <p>
+            Functions such as <code>md5()</code> and <code>sha1()</code> are not suitable. They are designed to be fast,
+            which is exactly what an attacker wants.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">password.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="password.php"><code class="language-php">&lt;?php
+
+$hash = password_hash('correct horse battery', PASSWORD_DEFAULT);
+
+var_dump(password_verify('correct horse battery', $hash));
+var_dump(password_verify('wrong password', $hash));
+
+// The same password never gives the same hash twice
+var_dump($hash === password_hash('correct horse battery', PASSWORD_DEFAULT));</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>bool(true)
+bool(false)
+bool(false)
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="a-checklist-for-every-release">
+          <h2 id="a-checklist-for-every-release">A checklist for every release</h2>
+          <ul>
+            <li>Every query uses placeholders</li>
+            <li>Every value is escaped when it is printed</li>
+            <li>Every POST form has a token that is checked</li>
+            <li>Every record is loaded together with its owner</li>
+            <li>Errors are logged, and visitors see a general message</li>
+            <li>Only the public folder is reachable, so configuration and the database are not</li>
+            <li>Passwords and keys are not in the Git repository</li>
+          </ul>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Escaping when you save</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">$name = htmlspecialchars($_POST['name']);
+$users-&gt;save($name);</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$users-&gt;save($_POST['name']);
+// In the template: &lt;?= e($name) ?&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Stored HTML codes appear in emails and exports, and someone will escape them a second time. Save the
+              original and escape it on output.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Showing errors to visitors</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">echo $exception-&gt;getMessage();</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">error_log((string) $exception);
+http_response_code(500);
+echo 'Something went wrong. Please try again later.';</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Error messages reveal table names, file paths and sometimes passwords.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Review a vulnerable script</h2>
+          <p>
+            Find the four security problems in this script, then write a safe version:
+            <code>$id = $_GET["id"]; $user = $db-&gt;query("SELECT * FROM users WHERE id = $id")-&gt;fetch(); if (md5($_POST["password"]) == $user["password"]) { echo "Welcome " . $user["name"]; }</code>
+          </p>
+          <ol>
+            <li>Name each problem and say how it could be abused.</li>
+            <li>Replace the query with a prepared statement.</li>
+            <li>Use <code>password_verify()</code> for the password.</li>
+            <li>Escape the name in the output.</li>
+          </ol>
+          <p><a class="button" href="../../../php-lab/">Practise in the PHP Lab</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>Look for a value in an SQL string, a fast hash, output without escaping, and the missing token.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-php">&lt;?php
+
+// Problems: SQL injection, md5 for passwords, XSS in the name, no CSRF token.
+
+if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '') || empty($_POST['csrf'])) {
+    http_response_code(419);
+    exit('Your session has expired. Reload the page.');
+}
+
+$statement = $db-&gt;prepare('SELECT * FROM users WHERE email = ?');
+$statement-&gt;execute([$_POST['email'] ?? '']);
+$user = $statement-&gt;fetch();
+
+if ($user &amp;&amp; password_verify($_POST['password'] ?? '', $user['password_hash'])) {
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $user['id'];
+    echo 'Welcome ' . htmlspecialchars($user['name']);
+} else {
+    echo 'The email address or password is not correct.';
+}</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="php/security-fundamentals">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 4</span>Which function is suitable for storing passwords?
+              </legend>
+              <label><input type="radio" name="q0" value="0" data-correct><span>password_hash()</span></label>
+              <label><input type="radio" name="q0" value="1"><span>sha1()</span></label>
+              <label><input type="radio" name="q0" value="2"><span>md5()</span></label>
+              <label><input type="radio" name="q0" value="3"><span>base64_encode()</span></label>
+              <p class="quiz-why" hidden>It is slow on purpose and adds a random salt to every password.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend><span class="quiz-number">Question 2 of 4</span>What does a CSRF token prevent?</legend>
+              <label><input type="radio" name="q1" value="0"><span>Reading the database</span></label>
+              <label><input type="radio" name="q1" value="1"><span>Scripts in comments</span></label>
+              <label><input type="radio" name="q1" value="2"><span>Guessing passwords</span></label>
+              <label><input type="radio" name="q1" value="3" data-correct><span>Another website sending requests in the name of your visitor</span></label>
+              <p class="quiz-why" hidden>
+                The other website does not know the token, so your server refuses its request.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 4</span>A comment contains <code>&lt;script&gt;</code>. What is
+                the right approach?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>Remove all &lt; characters when saving</span></label>
+              <label><input type="radio" name="q2" value="1"><span>Refuse the comment</span></label>
+              <label><input type="radio" name="q2" value="2" data-correct><span>Save it and escape it when it is printed</span></label>
+              <label><input type="radio" name="q2" value="3"><span>Print it in single quotes</span></label>
+              <p class="quiz-why" hidden>
+                The comment may be a legitimate question about HTML. Escaping makes it harmless.
+              </p>
+            </fieldset>
+            <fieldset data-question="3">
+              <legend>
+                <span class="quiz-number">Question 4 of 4</span>Why do you use <code>hash_equals()</code> and not
+                <code>===</code> for tokens?
+              </legend>
+              <label><input type="radio" name="q3" value="0"><span>It is shorter</span></label>
+              <label><input type="radio" name="q3" value="1"><span>It ignores upper and lower case</span></label>
+              <label><input type="radio" name="q3" value="2"><span>It creates a new token</span></label>
+              <label><input type="radio" name="q3" value="3" data-correct><span>Its duration does not depend on the input</span></label>
+              <p class="quiz-why" hidden>
+                Tiny differences in time can otherwise reveal how many characters were correct.
+              </p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:php/security-fundamentals" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/php/crud/"><small>Previous stop</small>CRUD operations</a>
+            <a rel="next" href="../../../projects/php/"><small>End of the line</small>Final project</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#cross-site-scripting-xss">Cross-site scripting (XSS)</a></li>
+          <li><a href="#cross-site-request-forgery-csrf">Cross-site request forgery (CSRF)</a></li>
+          <li><a href="#passwords">Passwords</a></li>
+          <li><a href="#a-checklist-for-every-release">A checklist for every release</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

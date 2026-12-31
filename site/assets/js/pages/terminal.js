@@ -3,23 +3,24 @@ import { setCompleted } from '../store.js';
 import { Terminal } from '../terminal-ui.js';
 import { readPageData } from '../ui.js';
 
-const { missions, intro } = readPageData();
+const root = document.querySelector('[data-terminal]');
+// The landing page has a terminal without missions.
+const missions = document.querySelector('[data-mission]') ? readPageData() : {};
 let active = null;
 
 function start(details) {
-  const mission = missions.find(({ id }) => id === details.dataset.mission);
   active = {
-    id: mission.id,
+    id: details.dataset.mission,
     title: details.querySelector('summary span').textContent,
     items: [...details.querySelectorAll('[data-check]')],
-    tracker: new GoalTracker(mission.checks),
+    tracker: new GoalTracker(missions[details.dataset.mission]),
     isSolved: false,
   };
   for (const item of active.items) item.classList.remove('is-met');
 }
 
-const terminal = new Terminal(document.querySelector('[data-terminal]'), {
-  intro,
+const terminal = new Terminal(root, {
+  intro: root.dataset.intro,
   onCommand(shell, line, result) {
     if (!active) return;
     const met = active.tracker.update(shell, line, result);

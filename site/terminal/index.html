@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Terminal simulator | DevPath Lab</title>
+  <meta name="description" content="Practise Linux commands safely. The file system and all processes exist only in your browser.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/terminal/">
+  <meta property="og:title" content="Terminal simulator | DevPath Lab">
+  <meta property="og:description" content="Practise Linux commands safely. The file system and all processes exist only in your browser.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/terminal/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../assets/js/pages/terminal.js"></script>
+</head>
+<body class="app" data-root="../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head">
+      <h1>Terminal simulator</h1>
+      <p>
+        A practice shell that runs completely in your browser. Nothing here can damage a real computer. Type
+        <kbd>help</kbd> to see all commands.
+      </p>
+    </header>
+    <div class="terminal-layout">
+      <div class="terminal-main">
+        <div class="terminal" data-terminal>
+          <div class="terminal-bar">
+            <span>learner@devpath</span>
+            <button type="button" data-terminal-reset>Reset</button>
+          </div>
+          <div class="terminal-screen" role="log" aria-label="Terminal simulator output" tabindex="0">
+            <noscript>The terminal simulator needs JavaScript.</noscript>
+          </div>
+          <form class="terminal-line">
+            <label><span class="terminal-prompt">~$</span><span class="visually-hidden">Command</span> <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></label>
+          </form>
+        </div>
+        <p class="note">
+          Tab completes names, arrow keys show earlier commands, Ctrl+L clears the screen and <kbd>nano</kbd> opens an
+          editor. To leave the terminal with the keyboard, press Escape and then Tab.
+        </p>
+      </div>
+      <section class="missions" aria-labelledby="missions-title">
+        <h2 id="missions-title">Missions</h2>
+        <p>Pick a mission. It starts with a fresh file system and checks your work after each command.</p>
+        <details class="mission" name="mission" data-mission="first-steps" data-item="mission:first-steps">
+          <summary><span>Find your bearings</span><small>Beginner</small></summary>
+          <p>Show the current directory, then list all files in it, including the hidden ones.</p>
+          <ul class="checks" aria-label="Goals">
+            <li data-check>Current directory shown</li>
+            <li data-check>Hidden files listed</li>
+          </ul>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              The two commands are <code>pwd</code> and <code>ls</code>. Hidden files need the option <code>-a</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">Solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="Solution"><code class="language-bash">pwd
+ls -a</code></pre>
+            </figure>
+          </details>
+        </details>
+        <details class="mission" name="mission" data-mission="build-a-tree" data-item="mission:build-a-tree">
+          <summary><span>Build a project folder</span><small>Beginner</small></summary>
+          <p>
+            Create the directory <code>blog</code> with the subdirectories <code>css</code> and <code>images</code>.
+            Then create an empty file <code>blog/index.html</code>.
+          </p>
+          <ul class="checks" aria-label="Goals">
+            <li data-check><code>blog/css</code> exists</li>
+            <li data-check><code>blog/images</code> exists</li>
+            <li data-check><code>blog/index.html</code> exists</li>
+          </ul>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              <code>mkdir -p</code> creates parents, and braces create several directories:
+              <code>blog/{css,images}</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">Solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="Solution"><code class="language-bash">mkdir -p blog/{css,images}
+touch blog/index.html</code></pre>
+            </figure>
+          </details>
+        </details>
+        <details class="mission" name="mission" data-mission="copy-and-rename" data-item="mission:copy-and-rename">
+          <summary><span>Copy, rename, delete</span><small>Beginner</small></summary>
+          <p>
+            Copy <code>documents/notes.txt</code> to <code>backup.txt</code> in your home directory. Rename
+            <code>documents/todo.txt</code> to <code>documents/tasks.txt</code>. Delete the file
+            <code>old-draft.md</code>.
+          </p>
+          <ul class="checks" aria-label="Goals">
+            <li data-check>Notes copied to <code>backup.txt</code></li>
+            <li data-check>List renamed to <code>tasks.txt</code></li>
+            <li data-check><code>todo.txt</code> is gone</li>
+            <li data-check><code>old-draft.md</code> deleted</li>
+          </ul>
+          <details>
+            <summary>Show a hint</summary>
+            <p>You need <code>cp</code>, <code>mv</code> and <code>rm</code>, each of them once.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">Solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="Solution"><code class="language-bash">cp documents/notes.txt backup.txt
+mv documents/todo.txt documents/tasks.txt
+rm old-draft.md</code></pre>
+            </figure>
+          </details>
+        </details>
+        <details class="mission" name="mission" data-mission="search-the-log" data-item="mission:search-the-log">
+          <summary><span>Search a log file</span><small>Beginner</small></summary>
+          <p>
+            Show only the requests in <code>logs/access.log</code> that ended with status 404. Then count the lines that
+            ended with 500.
+          </p>
+          <ul class="checks" aria-label="Goals">
+            <li data-check>Only the 404 requests shown</li>
+            <li data-check>Number of 500 errors printed</li>
+          </ul>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              In a regular expression, <code>$</code> stands for the end of the line. The option <code>-c</code> counts.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">Solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="Solution"><code class="language-bash">grep ' 404$' logs/access.log
+grep -c ' 500$' logs/access.log</code></pre>
+            </figure>
+          </details>
+        </details>
+        <details class="mission" name="mission" data-mission="make-it-run" data-item="mission:make-it-run">
+          <summary><span>Make a script executable</span><small>Intermediate</small></summary>
+          <p>
+            Allow the owner to run <code>scripts/hello.sh</code>, then run it. Make <code>documents/notes.txt</code>
+            readable and writable for you only.
+          </p>
+          <ul class="checks" aria-label="Goals">
+            <li data-check>Script is executable</li>
+            <li data-check>Script was run</li>
+            <li data-check>Notes are private</li>
+          </ul>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              Try <code>chmod u+x</code> for the script and a three-digit number for the notes. Start the script with
+              its path.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">Solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="Solution"><code class="language-bash">chmod u+x scripts/hello.sh
+./scripts/hello.sh
+chmod 600 documents/notes.txt</code></pre>
+            </figure>
+          </details>
+        </details>
+        <details class="mission" name="mission" data-mission="top-visitors" data-item="mission:top-visitors">
+          <summary><span>Build a pipeline</span><small>Intermediate</small></summary>
+          <p>
+            Find out which IP address made the most requests in <code>logs/access.log</code>. Save the counts of all
+            addresses in <code>visitors.txt</code>, with the highest first.
+          </p>
+          <ul class="checks" aria-label="Goals">
+            <li data-check><code>visitors.txt</code> holds the sorted counts</li>
+          </ul>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              The steps are <code>cut</code> for column 1, <code>sort</code>, <code>uniq -c</code>,
+              <code>sort -rn</code> and a redirection.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">Solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="Solution"><code class="language-bash">cut -d ' ' -f 1 logs/access.log | sort | uniq -c | sort -rn &gt; visitors.txt
+cat visitors.txt</code></pre>
+            </figure>
+          </details>
+        </details>
+        <details class="mission" name="mission" data-mission="stop-the-process" data-item="mission:stop-the-process">
+          <summary><span>Stop a runaway process</span><small>Intermediate</small></summary>
+          <p>One process uses almost all of the processor. Find its PID and stop it with a normal TERM signal.</p>
+          <ul class="checks" aria-label="Goals">
+            <li data-check>Runaway process stopped</li>
+            <li data-check>Web server still running</li>
+          </ul>
+          <details>
+            <summary>Show a hint</summary>
+            <p>Look at the %CPU column of <code>ps aux</code>. Use <code>kill</code> without <code>-9</code>.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">Solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="Solution"><code class="language-bash">ps aux
+kill 1337</code></pre>
+            </figure>
+          </details>
+        </details>
+        <details class="mission" name="mission" data-mission="write-a-script" data-item="mission:write-a-script">
+          <summary><span>Write your own script</span><small>Advanced</small></summary>
+          <p>
+            Create the script <code>greet.sh</code>. It prints <code>Hello, NAME</code>, where NAME is the first
+            argument. Make it executable and run it with your name.
+          </p>
+          <ul class="checks" aria-label="Goals">
+            <li data-check>Script uses the first argument</li>
+            <li data-check>Script is executable</li>
+            <li data-check>Script was run with a name</li>
+            <li data-check>Greeting printed</li>
+          </ul>
+          <details>
+            <summary>Show a hint</summary>
+            <p>Open the editor with <code>nano greet.sh</code>. The first argument is <code>$1</code>.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">Solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="Solution"><code class="language-bash">echo 'echo "Hello, $1"' &gt; greet.sh
+chmod u+x greet.sh
+./greet.sh Ada</code></pre>
+            </figure>
+          </details>
+        </details>
+      </section>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/missions.json --></script>
+</body>
+</html>

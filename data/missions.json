@@ -1,0 +1,119 @@
+{
+  "first-steps": [
+    {
+      "type": "command",
+      "matches": "^pwd"
+    },
+    {
+      "type": "command",
+      "matches": "^ls\\s+(-\\w*[aA]\\w*|--all)"
+    }
+  ],
+  "build-a-tree": [
+    {
+      "type": "file",
+      "path": "~/blog/css",
+      "kind": "dir"
+    },
+    {
+      "type": "file",
+      "path": "~/blog/images",
+      "kind": "dir"
+    },
+    {
+      "type": "file",
+      "path": "~/blog/index.html",
+      "kind": "file"
+    }
+  ],
+  "copy-and-rename": [
+    {
+      "type": "file",
+      "path": "~/backup.txt",
+      "kind": "file",
+      "contains": "Linux"
+    },
+    {
+      "type": "file",
+      "path": "~/documents/tasks.txt",
+      "kind": "file"
+    },
+    {
+      "type": "file",
+      "path": "~/documents/todo.txt",
+      "exists": false
+    },
+    {
+      "type": "file",
+      "path": "~/old-draft.md",
+      "exists": false
+    }
+  ],
+  "search-the-log": [
+    {
+      "type": "output",
+      "matches": "^198\\.51\\.100\\.7 GET /old-page 404\\n198\\.51\\.100\\.7 GET /favicon\\.ico 404$"
+    },
+    {
+      "type": "output",
+      "matches": "^2$"
+    }
+  ],
+  "make-it-run": [
+    {
+      "type": "file",
+      "path": "~/scripts/hello.sh",
+      "mode": "0100"
+    },
+    {
+      "type": "output",
+      "matches": "Hello from Bash"
+    },
+    {
+      "type": "file",
+      "path": "~/documents/notes.txt",
+      "exactMode": "600"
+    }
+  ],
+  "top-visitors": [
+    {
+      "type": "file",
+      "path": "~/visitors.txt",
+      "kind": "file",
+      "matches": "^\\s*6 203\\.0\\.113\\.5\\n\\s*4 198\\.51\\.100\\.7\\n\\s*2 192\\.0\\.2\\.44\\n$"
+    }
+  ],
+  "stop-the-process": [
+    {
+      "type": "process",
+      "pid": 1337,
+      "running": false
+    },
+    {
+      "type": "process",
+      "pid": 612,
+      "running": true
+    }
+  ],
+  "write-a-script": [
+    {
+      "type": "file",
+      "path": "~/greet.sh",
+      "kind": "file",
+      "contains": "$1"
+    },
+    {
+      "type": "file",
+      "path": "~/greet.sh",
+      "mode": "0100"
+    },
+    {
+      "type": "command",
+      "matches": "^(\\./|bash\\s+)\\S*greet\\.sh\\s+\\S+"
+    },
+    {
+      "type": "output",
+      "matches": "^Hello, \\S+"
+    }
+  ]
+}

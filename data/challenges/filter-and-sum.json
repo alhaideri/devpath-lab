@@ -1,0 +1,19 @@
+{
+  "id": "filter-and-sum",
+  "type": "slots",
+  "answer": "1,1,1",
+  "results": {
+    "0,0,0": "Fatal error: Uncaught TypeError: array_map(): Argument #1 ($callback) must be a valid callback or null, array callback must have exactly two members on line 9\n",
+    "0,0,1": "Fatal error: Uncaught TypeError: array_map(): Argument #1 ($callback) must be a valid callback or null, array callback must have exactly two members on line 9\n",
+    "0,1,0": "Fatal error: Uncaught TypeError: array_map(): Argument #1 ($callback) must be a valid callback or null, array callback must have exactly two members on line 9\n",
+    "0,1,1": "Fatal error: Uncaught TypeError: array_map(): Argument #1 ($callback) must be a valid callback or null, array callback must have exactly two members on line 9\n",
+    "0,2,0": "Fatal error: Uncaught TypeError: array_map(): Argument #1 ($callback) must be a valid callback or null, array callback must have exactly two members on line 9\n",
+    "0,2,1": "Fatal error: Uncaught TypeError: array_map(): Argument #1 ($callback) must be a valid callback or null, array callback must have exactly two members on line 9\n",
+    "1,0,0": "Total: 2\n",
+    "1,0,1": "Total: 2\n",
+    "1,1,0": "Total: 2\n",
+    "1,1,1": "Total: 70\n",
+    "1,2,0": "Total: 1\n",
+    "1,2,1": "Total: 50\n"
+  }
+}

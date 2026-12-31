@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Databases with PDO (PHP) | DevPath Lab</title>
+  <meta name="description" content="Connect to SQLite, run prepared statements and group changes in a transaction.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/php/databases-with-pdo/">
+  <meta property="og:title" content="Databases with PDO (PHP) | DevPath Lab">
+  <meta property="og:description" content="Connect to SQLite, run prepared statements and group changes in a transaction.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/php/databases-with-pdo/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../../learn/php/">PHP</a> <span>Stop 7 of
+        9</span>
+      </p>
+      <h1>Databases with PDO</h1>
+      <p>Connect to SQLite, run prepared statements and group changes in a transaction.</p>
+      <p class="field-meta">
+        <span>Advanced</span> <span>25 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="php/databases-with-pdo" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Open a connection with sensible options</li>
+            <li>Use prepared statements for every value</li>
+            <li>Protect related changes with a transaction</li>
+          </ul>
+        </section>
+        <section aria-labelledby="connecting">
+          <h2 id="connecting">Connecting</h2>
+          <p>
+            PDO is a common interface for many databases. This lesson uses SQLite, which stores a whole database in one
+            file and needs no server. For MySQL you change the connection string, and most of the code stays the same.
+          </p>
+          <p>
+            Two options are worth setting every time: exceptions for errors, and associative arrays as results. The
+            special name <code>:memory:</code> creates a temporary database, which is ideal for experiments and tests.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">connect.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="connect.php"><code class="language-php">&lt;?php
+
+$db = new PDO('sqlite::memory:', options: [
+    PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+]);
+
+$db-&gt;exec('CREATE TABLE lessons (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    minutes INTEGER NOT NULL
+)');
+
+echo $db-&gt;getAttribute(PDO::ATTR_DRIVER_NAME), "\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>sqlite
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="prepared-statements">
+          <h2 id="prepared-statements">Prepared statements</h2>
+          <p>
+            Never put a variable into an SQL string. Write a placeholder instead and pass the value separately. The
+            database then knows what is a command and what is data, so input can never change the query. This prevents
+            <strong>SQL injection</strong>.
+          </p>
+          <ul>
+            <li><code>fetch()</code> returns the next row, or <code>false</code> when there is none</li>
+            <li><code>fetchAll()</code> returns all rows</li>
+            <li><code>fetchColumn()</code> returns a single value</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">query.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="query.php"><code class="language-php">&lt;?php
+
+$db = new PDO('sqlite::memory:');
+$db-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+$db-&gt;exec('CREATE TABLE lessons (title TEXT, minutes INTEGER)');
+
+$insert = $db-&gt;prepare('INSERT INTO lessons (title, minutes) VALUES (:title, :minutes)');
+$insert-&gt;execute(['title' =&gt; 'Forms', 'minutes' =&gt; 25]);
+$insert-&gt;execute(['title' =&gt; "Ada's notes", 'minutes' =&gt; 10]);
+
+$select = $db-&gt;prepare('SELECT title FROM lessons WHERE minutes &lt; :limit');
+$select-&gt;bindValue('limit', 20, PDO::PARAM_INT);
+$select-&gt;execute();
+
+foreach ($select-&gt;fetchAll() as $row) {
+    echo $row['title'], "\n";
+}</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>Ada's notes
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="transactions">
+          <h2 id="transactions">Transactions</h2>
+          <p>
+            Some changes belong together. When money moves between two accounts, either both updates happen or neither
+            does. A transaction guarantees this: <code>commit()</code> saves everything and <code>rollBack()</code>
+            undoes everything.
+          </p>
+          <p>
+            Many inserts in one transaction are also much faster, because the database writes to disk once instead of
+            every time.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">transfer.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="transfer.php"><code class="language-php">&lt;?php
+
+$db = new PDO('sqlite::memory:');
+$db-&gt;exec('CREATE TABLE accounts (name TEXT, balance INTEGER CHECK (balance &gt;= 0))');
+$db-&gt;exec("INSERT INTO accounts VALUES ('Ada', 100), ('Sam', 0)");
+
+$change = $db-&gt;prepare('UPDATE accounts SET balance = balance + ? WHERE name = ?');
+
+$db-&gt;beginTransaction();
+try {
+    $change-&gt;execute([500, 'Sam']);
+    $change-&gt;execute([-500, 'Ada']); // Not allowed: below zero
+    $db-&gt;commit();
+} catch (PDOException) {
+    $db-&gt;rollBack();
+    echo "Transfer cancelled\n";
+}
+
+echo $db-&gt;query("SELECT balance FROM accounts WHERE name = 'Sam'")-&gt;fetchColumn(), "\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>Transfer cancelled
+0
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="relations-and-joins">
+          <h2 id="relations-and-joins">Relations and joins</h2>
+          <p>
+            Store each fact once. A lesson refers to its course by id, which is called a <strong>foreign key</strong>,
+            and a <code>JOIN</code> brings the two together in a query. <code>LEFT JOIN</code> also keeps rows without a
+            match.
+          </p>
+          <p>
+            In SQLite, you must switch on foreign key checks for each connection with
+            <code>PRAGMA foreign_keys = ON</code>.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">join.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="join.php"><code class="language-php">&lt;?php
+
+$db = new PDO('sqlite::memory:');
+$db-&gt;exec('PRAGMA foreign_keys = ON');
+$db-&gt;exec('CREATE TABLE courses (id INTEGER PRIMARY KEY, name TEXT)');
+$db-&gt;exec('CREATE TABLE lessons (
+    title TEXT,
+    course_id INTEGER REFERENCES courses (id) ON DELETE CASCADE
+)');
+$db-&gt;exec("INSERT INTO courses VALUES (1, 'PHP'), (2, 'SQL')");
+$db-&gt;exec("INSERT INTO lessons VALUES ('Arrays', 1), ('Forms', 1)");
+
+$rows = $db-&gt;query(
+    'SELECT courses.name, COUNT(lessons.title) AS total
+     FROM courses
+     LEFT JOIN lessons ON lessons.course_id = courses.id
+     GROUP BY courses.id'
+);
+
+foreach ($rows as $row) {
+    echo $row['name'], ': ', $row['total'], "\n";
+}</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>PHP: 2
+SQL: 0
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Building SQL from input</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">$db-&gt;query("SELECT * FROM users WHERE email = '$email'");</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$statement = $db-&gt;prepare('SELECT * FROM users WHERE email = ?');
+$statement-&gt;execute([$email]);</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>With the input <code>' OR 1=1 --</code> the first query returns every user.</p>
+          </section>
+          <section class="mistake">
+            <h3>Running a query inside a loop</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">foreach ($courses as $course) {
+    $lessons = findLessons($course['id']); // One query per course
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$rows = $db-&gt;query('SELECT * FROM courses JOIN lessons ON lessons.course_id = courses.id');</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              A hundred courses cause a hundred and one queries. This is known as the N+1 problem, and a join solves it.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Store and search notes</h2>
+          <p>Create a small notes database in memory.</p>
+          <ol>
+            <li>Create a table <code>notes</code> with an id, a title and a body.</li>
+            <li>Insert three notes in one transaction with a prepared statement.</li>
+            <li>Write <code>searchNotes(PDO $db, string $term): array</code>, which searches the titles.</li>
+            <li>Test it with a term that contains a quote, such as "it's".</li>
+          </ol>
+          <p><a class="button" href="../../../php-lab/">Practise in the PHP Lab</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              The percent signs of a LIKE search belong in the value, not in the SQL: <code>execute(["%$term%"])</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+$db = new PDO('sqlite::memory:');
+$db-&gt;exec('CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL)');
+
+$db-&gt;beginTransaction();
+$insert = $db-&gt;prepare('INSERT INTO notes (title, body) VALUES (?, ?)');
+$insert-&gt;execute(['Shopping', 'Milk and bread']);
+$insert-&gt;execute(["It's a plan", 'Learn PDO']);
+$insert-&gt;execute(['PDO tips', 'Always prepare']);
+$db-&gt;commit();
+
+function searchNotes(PDO $db, string $term): array
+{
+    $statement = $db-&gt;prepare('SELECT title FROM notes WHERE title LIKE ? ORDER BY title');
+    $statement-&gt;execute(["%$term%"]);
+
+    return $statement-&gt;fetchAll(PDO::FETCH_COLUMN);
+}
+
+echo implode(', ', searchNotes($db, 'pdo')), "\n";
+echo implode(', ', searchNotes($db, "it's")), "\n";</code></pre>
+              <div class="code-output">
+                <span>Output</span>
+                <pre><samp>PDO tips
+It's a plan
+</samp></pre>
+              </div>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="php/databases-with-pdo">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>Why are prepared statements safe against SQL injection?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>They remove quotes from the input</span></label>
+              <label><input type="radio" name="q0" value="1"><span>They encrypt the query</span></label>
+              <label><input type="radio" name="q0" value="2" data-correct><span>The value is sent separately from the command</span></label>
+              <label><input type="radio" name="q0" value="3"><span>They limit the length of the input</span></label>
+              <p class="quiz-why" hidden>
+                The database has already read the command when the value arrives, so the value cannot change it.
+              </p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>What does <code>fetch()</code> return when there are no
+                more rows?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>null</span></label>
+              <label><input type="radio" name="q1" value="1" data-correct><span>false</span></label>
+              <label><input type="radio" name="q1" value="2"><span>An empty array</span></label>
+              <label><input type="radio" name="q1" value="3"><span>An exception</span></label>
+              <p class="quiz-why" hidden>
+                This is why you often see <code>while ($row = $statement-&gt;fetch())</code>.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>The second of two updates in a transaction fails and you
+                call <code>rollBack()</code>. What is saved?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>The first update</span></label>
+              <label><input type="radio" name="q2" value="1"><span>The second update</span></label>
+              <label><input type="radio" name="q2" value="2"><span>Both updates</span></label>
+              <label><input type="radio" name="q2" value="3" data-correct><span>Neither update</span></label>
+              <p class="quiz-why" hidden>A transaction is saved completely or not at all.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:php/databases-with-pdo" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/php/object-oriented-php/"><small>Previous stop</small>Object-oriented PHP</a>
+            <a rel="next" href="../../../learn/php/crud/"><small>Next stop</small>CRUD operations</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#connecting">Connecting</a></li>
+          <li><a href="#prepared-statements">Prepared statements</a></li>
+          <li><a href="#transactions">Transactions</a></li>
+          <li><a href="#relations-and-joins">Relations and joins</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

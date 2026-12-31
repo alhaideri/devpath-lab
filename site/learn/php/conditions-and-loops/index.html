@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Conditions and loops (PHP) | DevPath Lab</title>
+  <meta name="description" content="Make decisions with if and match, and repeat work with for, foreach and while.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/php/conditions-and-loops/">
+  <meta property="og:title" content="Conditions and loops (PHP) | DevPath Lab">
+  <meta property="og:description" content="Make decisions with if and match, and repeat work with for, foreach and while.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/php/conditions-and-loops/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../../learn/php/">PHP</a> <span>Stop 2 of
+        9</span>
+      </p>
+      <h1>Conditions and loops</h1>
+      <p>Make decisions with if and match, and repeat work with for, foreach and while.</p>
+      <p class="field-meta">
+        <span>Beginner</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="php/conditions-and-loops" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Choose between if and match</li>
+            <li>Pick the right loop</li>
+            <li>Keep nested code readable</li>
+          </ul>
+        </section>
+        <section aria-labelledby="making-decisions">
+          <h2 id="making-decisions">Making decisions</h2>
+          <p>
+            <code>if</code> runs a block when its condition is true. <code>elseif</code> and <code>else</code> cover the
+            other cases. Combine conditions with <code>&amp;&amp;</code> (and), <code>||</code> (or) and <code>!</code>
+            (not).
+          </p>
+          <p>
+            PHP treats these values as false: <code>false</code>, <code>0</code>, <code>0.0</code>, <code>''</code>,
+            <code>'0'</code>, <code>[]</code> and <code>null</code>. Everything else is true.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">grade.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="grade.php"><code class="language-php">&lt;?php
+
+$score = 72;
+
+if ($score &gt;= 90) {
+    echo "Excellent\n";
+} elseif ($score &gt;= 60) {
+    echo "Passed\n";
+} else {
+    echo "Try again\n";
+}</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>Passed
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="match-returns-a-value">
+          <h2 id="match-returns-a-value">match returns a value</h2>
+          <p>
+            <code>match</code> compares one value with several options and <strong>returns</strong> the result. It uses
+            strict comparison, and it throws an error when nothing matches, so a forgotten case does not go unnoticed.
+          </p>
+          <p>With <code>match (true)</code> every arm can hold its own condition.</p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">match.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="match.php"><code class="language-php">&lt;?php
+
+$status = 404;
+
+$message = match ($status) {
+    200, 201 =&gt; 'Success',
+    404 =&gt; 'Not found',
+    500 =&gt; 'Server error',
+    default =&gt; 'Unknown status',
+};
+
+echo $message, "\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>Not found
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="four-loops">
+          <h2 id="four-loops">Four loops</h2>
+          <ul>
+            <li><code>foreach</code> goes through an array. This is the loop you will need most</li>
+            <li><code>for</code> counts, so you use it when you know the number of repetitions</li>
+            <li><code>while</code> repeats as long as a condition is true</li>
+            <li><code>do ... while</code> does the same but always runs at least once</li>
+          </ul>
+          <p><code>break</code> leaves a loop and <code>continue</code> moves on to the next round.</p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">loops.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="loops.php"><code class="language-php">&lt;?php
+
+$minutes = ['HTML' =&gt; 15, 'CSS' =&gt; 0, 'PHP' =&gt; 25];
+
+foreach ($minutes as $path =&gt; $time) {
+    if ($time === 0) {
+        continue;
+    }
+    echo "$path: $time minutes\n";
+}
+
+for ($i = 3; $i &gt; 0; $i--) {
+    echo $i, ' ';
+}
+echo "go\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>HTML: 15 minutes
+PHP: 25 minutes
+3 2 1 go
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>A loop that never ends</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">$i = 0;
+while ($i &lt; 5) {
+    echo $i;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$i = 0;
+while ($i &lt; 5) {
+    echo $i;
+    $i++;
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Something inside the loop must bring the condition closer to false.</p>
+          </section>
+          <section class="mistake">
+            <h3>Wrapping the whole function in an if</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">if ($user !== null) {
+    if ($user-&gt;isActive()) {
+        sendMail($user);
+    }
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">if ($user === null || !$user-&gt;isActive()) {
+    return;
+}
+sendMail($user);</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Deal with the exceptions first and leave early. The main path then stays at one level and is easy to read.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: The classic FizzBuzz</h2>
+          <p>This small task appears in many job interviews. It shows whether you can combine loops and conditions.</p>
+          <ol>
+            <li>Print the numbers from 1 to 15, each on its own line.</li>
+            <li>Print "Fizz" instead of numbers that can be divided by 3.</li>
+            <li>Print "Buzz" instead of numbers that can be divided by 5.</li>
+            <li>Print "FizzBuzz" when both are true.</li>
+          </ol>
+          <p><a class="button" href="../../../php-lab/">Practise in the PHP Lab</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              The remainder operator <code>%</code> returns 0 when a number divides evenly. Test the combined case
+              first.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-php">&lt;?php
+
+for ($i = 1; $i &lt;= 15; $i++) {
+    echo match (true) {
+        $i % 15 === 0 =&gt; 'FizzBuzz',
+        $i % 5 === 0 =&gt; 'Buzz',
+        $i % 3 === 0 =&gt; 'Fizz',
+        default =&gt; $i,
+    }, "\n";
+}</code></pre>
+              <div class="code-output">
+                <span>Output</span>
+                <pre><samp>1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+</samp></pre>
+              </div>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="php/conditions-and-loops">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>What happens when <code>match</code> finds no matching
+                arm and has no default?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>It returns null</span></label>
+              <label><input type="radio" name="q0" value="1"><span>It returns false</span></label>
+              <label><input type="radio" name="q0" value="2"><span>It uses the last arm</span></label>
+              <label><input type="radio" name="q0" value="3" data-correct><span>It throws an UnhandledMatchError</span></label>
+              <p class="quiz-why" hidden>The error makes sure that a missing case is noticed.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>Which loop suits an array of products best?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>for</span></label>
+              <label><input type="radio" name="q1" value="1"><span>while</span></label>
+              <label><input type="radio" name="q1" value="2" data-correct><span>foreach</span></label>
+              <label><input type="radio" name="q1" value="3"><span>do ... while</span></label>
+              <p class="quiz-why" hidden>
+                <code>foreach</code> visits each element without a counter that could be wrong.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>Which of these values counts as true in a condition?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>'0'</span></label>
+              <label><input type="radio" name="q2" value="1" data-correct><span>'false'</span></label>
+              <label><input type="radio" name="q2" value="2"><span>[]</span></label>
+              <label><input type="radio" name="q2" value="3"><span>null</span></label>
+              <p class="quiz-why" hidden>
+                Any text that is not empty and not <code>'0'</code> is true, even the word "false".
+              </p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:php/conditions-and-loops" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/php/variables-and-types/"><small>Previous stop</small>Variables and data types</a>
+            <a rel="next" href="../../../learn/php/arrays-and-functions/"><small>Next stop</small>Arrays and functions</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#making-decisions">Making decisions</a></li>
+          <li><a href="#match-returns-a-value">match returns a value</a></li>
+          <li><a href="#four-loops">Four loops</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

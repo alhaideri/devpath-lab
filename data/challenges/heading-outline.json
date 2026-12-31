@@ -1,0 +1,36 @@
+{
+  "id": "heading-outline",
+  "type": "web",
+  "checks": [
+    {
+      "type": "count",
+      "selector": "main",
+      "equals": 1
+    },
+    {
+      "type": "count",
+      "selector": "main h1",
+      "equals": 1
+    },
+    {
+      "type": "count",
+      "selector": "h2",
+      "equals": 2
+    },
+    {
+      "type": "count",
+      "selector": "ul > li",
+      "equals": 3
+    },
+    {
+      "type": "count",
+      "selector": "ol > li",
+      "equals": 3
+    },
+    {
+      "type": "count",
+      "selector": "div",
+      "equals": 0
+    }
+  ]
+}

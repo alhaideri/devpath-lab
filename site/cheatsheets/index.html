@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Cheat sheets | DevPath Lab</title>
+  <meta name="description" content="Searchable syntax and commands for HTML, CSS, PHP, Linux and Bash.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/cheatsheets/">
+  <meta property="og:title" content="Cheat sheets | DevPath Lab">
+  <meta property="og:description" content="Searchable syntax and commands for HTML, CSS, PHP, Linux and Bash.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/cheatsheets/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../assets/js/pages/cheatsheets.js"></script>
+</head>
+<body class="app" data-root="../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head">
+      <h1>Cheat sheets</h1>
+      <p>Search 130 entries by syntax or by what you want to do.</p>
+    </header>
+    <form class="toolbar sheet-search" role="search">
+      <label for="q">Search</label>
+      <input type="search" id="q" placeholder="grid, session, permissions" autocomplete="off">
+      <div class="segmented" role="group" aria-label="Learning path">
+        <button type="button" data-track="" aria-pressed="true">All</button>
+        <button type="button" data-track="html" aria-pressed="false">HTML</button>
+        <button type="button" data-track="css" aria-pressed="false">CSS</button>
+        <button type="button" data-track="php" aria-pressed="false">PHP</button>
+        <button type="button" data-track="linux" aria-pressed="false">Linux &amp; Bash</button>
+      </div>
+      <p role="status" class="sheet-count"></p>
+    </form>
+    <p class="empty" data-empty hidden>Nothing matches your search. Try a shorter word, or select All.</p>
+    <section class="sheet line-html" data-sheet="html" aria-labelledby="sheet-html">
+      <h2 id="sheet-html"><span class="sign line-html" aria-hidden="true">H</span>HTML</h2>
+      <div class="sheet-groups">
+        <section class="sheet-group">
+          <h3>Structure</h3>
+          <ul>
+            <li data-entry>
+              <code>&lt;!doctype html&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;!doctype html&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>First line of every page. Switches the browser to standards mode</p>
+            </li>
+            <li data-entry>
+              <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Uses the real width of the device</p>
+            </li>
+            <li data-entry>
+              <code>&lt;header&gt;, &lt;main&gt;, &lt;footer&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;header&gt;, &lt;main&gt;, &lt;footer&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>The main regions of a page</p>
+            </li>
+            <li data-entry>
+              <code>&lt;nav aria-label="Main"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;nav aria-label=&quot;Main&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A named group of navigation links</p>
+            </li>
+            <li data-entry>
+              <code>&lt;section aria-labelledby="id"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;section aria-labelledby=&quot;id&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A part of the page with its own heading</p>
+            </li>
+            <li data-entry>
+              <code>&lt;article&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;article&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Content that makes sense on its own</p>
+            </li>
+            <li data-entry>
+              <code>&lt;aside&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;aside&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Related content next to the main content</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Text and media</h3>
+          <ul>
+            <li data-entry>
+              <code>&lt;a href="/about.html"&gt;About&lt;/a&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;a href=&quot;/about.html&quot;&gt;About&lt;/a&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A link to another page</p>
+            </li>
+            <li data-entry>
+              <code>&lt;a href="#contact"&gt;Contact&lt;/a&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A link to an element with that id</p>
+            </li>
+            <li data-entry>
+              <code>&lt;img src="photo.jpg" alt="Description" width="800" height="600"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;img src=&quot;photo.jpg&quot; alt=&quot;Description&quot; width=&quot;800&quot; height=&quot;600&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>An image with alternative text and reserved space</p>
+            </li>
+            <li data-entry>
+              <code>&lt;figure&gt; &lt;figcaption&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;figure&gt; &lt;figcaption&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>An image or code with a caption</p>
+            </li>
+            <li data-entry>
+              <code>&lt;strong&gt;, &lt;em&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;strong&gt;, &lt;em&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Important text and stressed text</p>
+            </li>
+            <li data-entry>
+              <code>&lt;time datetime="2026-05-04"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;time datetime=&quot;2026-05-04&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A date that machines can read</p>
+            </li>
+            <li data-entry>
+              <code>&lt;code&gt;, &lt;pre&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;code&gt;, &lt;pre&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Code inside a line and preformatted blocks</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Forms</h3>
+          <ul>
+            <li data-entry>
+              <code>&lt;label for="email"&gt;Email&lt;/label&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>The label of the field with the id "email"</p>
+            </li>
+            <li data-entry>
+              <code>&lt;input type="email" id="email" name="email" required&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A required email field</p>
+            </li>
+            <li data-entry>
+              <code>&lt;input type="number" min="1" max="10" step="1"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;input type=&quot;number&quot; min=&quot;1&quot; max=&quot;10&quot; step=&quot;1&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A number within a range</p>
+            </li>
+            <li data-entry>
+              <code>&lt;select&gt; &lt;option value="nl"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;select&gt; &lt;option value=&quot;nl&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A choice from a list</p>
+            </li>
+            <li data-entry>
+              <code>&lt;textarea name="message" rows="5"&gt;&lt;/textarea&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;textarea name=&quot;message&quot; rows=&quot;5&quot;&gt;&lt;/textarea&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Text of several lines</p>
+            </li>
+            <li data-entry>
+              <code>&lt;fieldset&gt; &lt;legend&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;fieldset&gt; &lt;legend&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A group of related fields with a title</p>
+            </li>
+            <li data-entry>
+              <code>&lt;button type="submit"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;button type=&quot;submit&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Sends the form</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Interactive</h3>
+          <ul>
+            <li data-entry>
+              <code>&lt;details&gt; &lt;summary&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;details&gt; &lt;summary&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Content that can be shown and hidden</p>
+            </li>
+            <li data-entry>
+              <code>&lt;dialog&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;dialog&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A dialog. Open it with showModal()</p>
+            </li>
+            <li data-entry>
+              <code>&lt;button popovertarget="menu"&gt;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy &lt;button popovertarget=&quot;menu&quot;&gt;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Opens the element with the id "menu" and the popover attribute</p>
+            </li>
+            <li data-entry>
+              <code>aria-expanded="false"</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy aria-expanded=&quot;false&quot;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Tells whether the controlled part is open</p>
+            </li>
+            <li data-entry>
+              <code>aria-live="polite"</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy aria-live=&quot;polite&quot;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Announces changes in this element</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="sheet line-css" data-sheet="css" aria-labelledby="sheet-css">
+      <h2 id="sheet-css"><span class="sign line-css" aria-hidden="true">C</span>CSS</h2>
+      <div class="sheet-groups">
+        <section class="sheet-group">
+          <h3>Selectors</h3>
+          <ul>
+            <li data-entry>
+              <code>.card &gt; h2</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy .card &gt; h2">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Direct children only</p>
+            </li>
+            <li data-entry>
+              <code>a:is(:hover, :focus-visible)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy a:is(:hover, :focus-visible)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Several states in one rule</p>
+            </li>
+            <li data-entry>
+              <code>li:nth-child(odd)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy li:nth-child(odd)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Every second element, starting with the first</p>
+            </li>
+            <li data-entry>
+              <code>input:not([type="checkbox"])</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy input:not([type=&quot;checkbox&quot;])">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Everything except the match</p>
+            </li>
+            <li data-entry>
+              <code>form:has(:invalid)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy form:has(:invalid)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>An element that contains a match</p>
+            </li>
+            <li data-entry>
+              <code>p::first-line</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy p::first-line">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A part of an element</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Box and layout</h3>
+          <ul>
+            <li data-entry>
+              <code>box-sizing: border-box;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy box-sizing: border-box;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Width includes padding and border</p>
+            </li>
+            <li data-entry>
+              <code>margin-inline: auto;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy margin-inline: auto;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Centres a block with a width</p>
+            </li>
+            <li data-entry>
+              <code>display: grid; place-items: center;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy display: grid; place-items: center;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Centres content in both directions</p>
+            </li>
+            <li data-entry>
+              <code>position: sticky; top: 0;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy position: sticky; top: 0;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Sticks to the edge while scrolling</p>
+            </li>
+            <li data-entry>
+              <code>aspect-ratio: 16 / 9;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy aspect-ratio: 16 / 9;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Keeps the proportions</p>
+            </li>
+            <li data-entry>
+              <code>overflow-x: auto;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy overflow-x: auto;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Scrolls sideways when the content is too wide</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Flexbox</h3>
+          <ul>
+            <li data-entry>
+              <code>display: flex; gap: 16px;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy display: flex; gap: 16px;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A row with space between the items</p>
+            </li>
+            <li data-entry>
+              <code>justify-content: space-between;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy justify-content: space-between;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Distributes items along the main axis</p>
+            </li>
+            <li data-entry>
+              <code>align-items: center;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy align-items: center;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Aligns items on the cross axis</p>
+            </li>
+            <li data-entry>
+              <code>flex: 1;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy flex: 1;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Takes an equal share of the space</p>
+            </li>
+            <li data-entry>
+              <code>flex-wrap: wrap;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy flex-wrap: wrap;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Allows several lines</p>
+            </li>
+            <li data-entry>
+              <code>margin-inline-start: auto;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy margin-inline-start: auto;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Pushes an item to the end</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Grid</h3>
+          <ul>
+            <li data-entry>
+              <code>grid-template-columns: 240px 1fr;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy grid-template-columns: 240px 1fr;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A fixed and a flexible column</p>
+            </li>
+            <li data-entry>
+              <code>grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>As many columns as fit</p>
+            </li>
+            <li data-entry>
+              <code>grid-column: span 2;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy grid-column: span 2;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Spans two columns</p>
+            </li>
+            <li data-entry>
+              <code>grid-column: 1 / -1;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy grid-column: 1 / -1;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Spans the full width</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Responsive and motion</h3>
+          <ul>
+            <li data-entry>
+              <code>@media (min-width: 48rem)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy @media (min-width: 48rem)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Applies from a width of 48rem</p>
+            </li>
+            <li data-entry>
+              <code>@container (min-width: 24rem)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy @container (min-width: 24rem)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Reacts to the width of the container</p>
+            </li>
+            <li data-entry>
+              <code>font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A fluid size with limits</p>
+            </li>
+            <li data-entry>
+              <code>@media (prefers-color-scheme: dark)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy @media (prefers-color-scheme: dark)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>The system uses a dark theme</p>
+            </li>
+            <li data-entry>
+              <code>@media (prefers-reduced-motion: reduce)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy @media (prefers-reduced-motion: reduce)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>The person prefers less motion</p>
+            </li>
+            <li data-entry>
+              <code>transition: transform 150ms ease-out;</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy transition: transform 150ms ease-out;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Animates a change</p>
+            </li>
+            <li data-entry>
+              <code>color: var(--accent, #1763c0);</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy color: var(--accent, #1763c0);">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A custom property with a fallback</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="sheet line-php" data-sheet="php" aria-labelledby="sheet-php">
+      <h2 id="sheet-php"><span class="sign line-php" aria-hidden="true">P</span>PHP</h2>
+      <div class="sheet-groups">
+        <section class="sheet-group">
+          <h3>Basics</h3>
+          <ul>
+            <li data-entry>
+              <code>declare(strict_types=1);</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy declare(strict_types=1);">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Turns off silent conversion of arguments</p>
+            </li>
+            <li data-entry>
+              <code>$name = $input['name'] ?? 'Guest';</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy $name = $input['name'] ?? 'Guest';">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A default for a missing value</p>
+            </li>
+            <li data-entry>
+              <code>$a === $b</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy $a === $b">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Compares value and type</p>
+            </li>
+            <li data-entry>
+              <code>$a &lt;=&gt; $b</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy $a &lt;=&gt; $b">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Returns -1, 0 or 1. Used for sorting</p>
+            </li>
+            <li data-entry>
+              <code>match (true) { $n &gt; 10 =&gt; 'big', default =&gt; 'small' }</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy match (true) { $n &gt; 10 =&gt; 'big', default =&gt; 'small' }">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Returns the first matching result</p>
+            </li>
+            <li data-entry>
+              <code>foreach ($items as $key =&gt; $value)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy foreach ($items as $key =&gt; $value)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Goes through an array</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Strings</h3>
+          <ul>
+            <li data-entry>
+              <code>mb_strlen($text)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy mb_strlen($text)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Number of characters</p>
+            </li>
+            <li data-entry>
+              <code>str_contains($text, 'php')</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy str_contains($text, 'php')">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Whether a text contains another</p>
+            </li>
+            <li data-entry>
+              <code>explode(',', $text)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy explode(',', $text)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Splits a text into an array</p>
+            </li>
+            <li data-entry>
+              <code>implode(', ', $items)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy implode(', ', $items)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Joins an array into a text</p>
+            </li>
+            <li data-entry>
+              <code>sprintf('%05.2f', $number)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy sprintf('%05.2f', $number)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Formats a value</p>
+            </li>
+            <li data-entry>
+              <code>trim($text)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy trim($text)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Removes spaces at both ends</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Arrays</h3>
+          <ul>
+            <li data-entry>
+              <code>array_map(fn ($x) =&gt; $x * 2, $items)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy array_map(fn ($x) =&gt; $x * 2, $items)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Changes every element</p>
+            </li>
+            <li data-entry>
+              <code>array_filter($items, fn ($x) =&gt; $x &gt; 0)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy array_filter($items, fn ($x) =&gt; $x &gt; 0)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Keeps matching elements and their keys</p>
+            </li>
+            <li data-entry>
+              <code>array_column($rows, 'name', 'id')</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy array_column($rows, 'name', 'id')">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Takes one column, indexed by another</p>
+            </li>
+            <li data-entry>
+              <code>usort($items, fn ($a, $b) =&gt; $a-&gt;age &lt;=&gt; $b-&gt;age)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy usort($items, fn ($a, $b) =&gt; $a-&gt;age &lt;=&gt; $b-&gt;age)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Sorts with your own rule</p>
+            </li>
+            <li data-entry>
+              <code>in_array($value, $items, true)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy in_array($value, $items, true)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Searches with a strict comparison</p>
+            </li>
+            <li data-entry>
+              <code>[...$first, ...$second]</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy [...$first, ...$second]">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Joins two arrays</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Objects</h3>
+          <ul>
+            <li data-entry>
+              <code>public function __construct(private readonly PDO $db) {}</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy public function __construct(private readonly PDO $db) {}">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Constructor promotion</p>
+            </li>
+            <li data-entry>
+              <code>final class User implements JsonSerializable</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy final class User implements JsonSerializable">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A class that implements an interface</p>
+            </li>
+            <li data-entry>
+              <code>$user?-&gt;address?-&gt;city</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy $user?-&gt;address?-&gt;city">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Stops with null when a part is null</p>
+            </li>
+            <li data-entry>
+              <code>enum Status: string { case Open = 'open'; }</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy enum Status: string { case Open = 'open'; }">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A type with fixed values</p>
+            </li>
+            <li data-entry>
+              <code>throw new InvalidArgumentException('...');</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy throw new InvalidArgumentException('...');">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Reports an error</p>
+            </li>
+            <li data-entry>
+              <code>try { } catch (PDOException $e) { } finally { }</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy try { } catch (PDOException $e) { } finally { }">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Handles an error</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Database and security</h3>
+          <ul>
+            <li data-entry>
+              <code>$db-&gt;prepare('SELECT * FROM users WHERE id = ?')</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy $db-&gt;prepare('SELECT * FROM users WHERE id = ?')">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>A query with a placeholder</p>
+            </li>
+            <li data-entry>
+              <code>$statement-&gt;execute([$id]);</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy $statement-&gt;execute([$id]);">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Runs it with values</p>
+            </li>
+            <li data-entry>
+              <code>$statement-&gt;fetchAll(PDO::FETCH_ASSOC)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy $statement-&gt;fetchAll(PDO::FETCH_ASSOC)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>All rows as associative arrays</p>
+            </li>
+            <li data-entry>
+              <code>htmlspecialchars($text)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy htmlspecialchars($text)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Makes text safe for HTML</p>
+            </li>
+            <li data-entry>
+              <code>password_hash($password, PASSWORD_DEFAULT)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy password_hash($password, PASSWORD_DEFAULT)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Hashes a password</p>
+            </li>
+            <li data-entry>
+              <code>password_verify($password, $hash)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy password_verify($password, $hash)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Checks a password</p>
+            </li>
+            <li data-entry>
+              <code>hash_equals($known, $given)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy hash_equals($known, $given)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Compares secrets in constant time</p>
+            </li>
+            <li data-entry>
+              <code>session_regenerate_id(true);</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy session_regenerate_id(true);">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Issues a new session id after sign-in</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section class="sheet line-linux" data-sheet="linux" aria-labelledby="sheet-linux">
+      <h2 id="sheet-linux"><span class="sign line-linux" aria-hidden="true">L</span>Linux &amp; Bash</h2>
+      <div class="sheet-groups">
+        <section class="sheet-group">
+          <h3>Files</h3>
+          <ul>
+            <li data-entry>
+              <code>ls -lah</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy ls -lah">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>All files with details and readable sizes</p>
+            </li>
+            <li data-entry>
+              <code>cd -</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy cd -">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Back to the previous directory</p>
+            </li>
+            <li data-entry>
+              <code>mkdir -p a/b/c</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy mkdir -p a/b/c">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Creates a path with all parents</p>
+            </li>
+            <li data-entry>
+              <code>cp -r source target</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy cp -r source target">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Copies a directory</p>
+            </li>
+            <li data-entry>
+              <code>mv old.txt new.txt</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy mv old.txt new.txt">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Moves or renames</p>
+            </li>
+            <li data-entry>
+              <code>rm -ri directory</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy rm -ri directory">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Deletes a directory and asks for each file</p>
+            </li>
+            <li data-entry>
+              <code>ln -s target name</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy ln -s target name">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Creates a symbolic link</p>
+            </li>
+            <li data-entry>
+              <code>tar -czf backup.tar.gz directory</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy tar -czf backup.tar.gz directory">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Creates a compressed archive</p>
+            </li>
+            <li data-entry>
+              <code>tar -xzf backup.tar.gz</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy tar -xzf backup.tar.gz">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Extracts it</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Text</h3>
+          <ul>
+            <li data-entry>
+              <code>less file</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy less file">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Reads a file page by page</p>
+            </li>
+            <li data-entry>
+              <code>tail -f app.log</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy tail -f app.log">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Follows a log</p>
+            </li>
+            <li data-entry>
+              <code>grep -rin 'error' logs/</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy grep -rin 'error' logs/">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Searches a directory, ignores case, shows line numbers</p>
+            </li>
+            <li data-entry>
+              <code>sort file | uniq -c | sort -rn</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy sort file | uniq -c | sort -rn">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Counts how often each line occurs</p>
+            </li>
+            <li data-entry>
+              <code>cut -d , -f 2 data.csv</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy cut -d , -f 2 data.csv">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Takes the second column</p>
+            </li>
+            <li data-entry>
+              <code>sed -i 's/old/new/g' file</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy sed -i 's/old/new/g' file">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Replaces text in a file</p>
+            </li>
+            <li data-entry>
+              <code>awk '{ print $1 }' file</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy awk '{ print $1 }' file">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Prints the first field</p>
+            </li>
+            <li data-entry>
+              <code>find . -name '*.log' -mtime +7</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy find . -name '*.log' -mtime +7">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Files older than seven days</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Permissions</h3>
+          <ul>
+            <li data-entry>
+              <code>chmod 644 file</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy chmod 644 file">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Owner may write, everyone may read</p>
+            </li>
+            <li data-entry>
+              <code>chmod u+x script.sh</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy chmod u+x script.sh">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Makes a script executable for the owner</p>
+            </li>
+            <li data-entry>
+              <code>sudo chown user:group file</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy sudo chown user:group file">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Changes the owner and group</p>
+            </li>
+            <li data-entry>
+              <code>id</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy id">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Shows your user and groups</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Processes and system</h3>
+          <ul>
+            <li data-entry>
+              <code>ps aux | grep name</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy ps aux | grep name">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Finds a process</p>
+            </li>
+            <li data-entry>
+              <code>kill 1234</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy kill 1234">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Asks a process to stop</p>
+            </li>
+            <li data-entry>
+              <code>systemctl status nginx</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy systemctl status nginx">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>State of a service</p>
+            </li>
+            <li data-entry>
+              <code>journalctl -u nginx -f</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy journalctl -u nginx -f">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Follows the log of a service</p>
+            </li>
+            <li data-entry>
+              <code>df -h</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy df -h">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Free space on the disks</p>
+            </li>
+            <li data-entry>
+              <code>du -sh *</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy du -sh *">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Size of each file and directory</p>
+            </li>
+            <li data-entry>
+              <code>free -h</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy free -h">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Memory in use</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Network</h3>
+          <ul>
+            <li data-entry>
+              <code>ip addr</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy ip addr">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Shows network addresses</p>
+            </li>
+            <li data-entry>
+              <code>ping -c 4 host</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy ping -c 4 host">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Tests a connection four times</p>
+            </li>
+            <li data-entry>
+              <code>dig +short example.com</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy dig +short example.com">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Looks up an address</p>
+            </li>
+            <li data-entry>
+              <code>curl -I https://example.com</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy curl -I https://example.com">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Shows the headers of a response</p>
+            </li>
+            <li data-entry>
+              <code>ss -tlnp</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy ss -tlnp">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Programs that listen on TCP ports</p>
+            </li>
+            <li data-entry>
+              <code>ssh user@host</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy ssh user@host">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Opens a shell on another computer</p>
+            </li>
+            <li data-entry>
+              <code>rsync -av source/ user@host:target/</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy rsync -av source/ user@host:target/">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Copies only what has changed</p>
+            </li>
+          </ul>
+        </section>
+        <section class="sheet-group">
+          <h3>Bash scripting</h3>
+          <ul>
+            <li data-entry>
+              <code>set -euo pipefail</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy set -euo pipefail">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Stops the script at the first error</p>
+            </li>
+            <li data-entry>
+              <code>name="${1:-default}"</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy name=&quot;${1:-default}&quot;">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>First argument with a default</p>
+            </li>
+            <li data-entry>
+              <code>if [ -f "$file" ]; then ... fi</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy if [ -f &quot;$file&quot; ]; then ... fi">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Tests whether a file exists</p>
+            </li>
+            <li data-entry>
+              <code>for f in *.txt; do ... done</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy for f in *.txt; do ... done">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Goes through files</p>
+            </li>
+            <li data-entry>
+              <code>while read -r line; do ... done &lt; file</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy while read -r line; do ... done &lt; file">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Reads a file line by line</p>
+            </li>
+            <li data-entry>
+              <code>result=$(command)</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy result=$(command)">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Stores the output of a command</p>
+            </li>
+            <li data-entry>
+              <code>command &gt; out.txt 2&gt;&amp;1</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy command &gt; out.txt 2&gt;&amp;1">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Saves output and errors in one file</p>
+            </li>
+            <li data-entry>
+              <code>trap cleanup EXIT</code>
+              <button type="button" class="icon-button" data-copy-text aria-label="Copy trap cleanup EXIT">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#copy"></use></svg>
+              </button>
+              <p>Runs a function when the script ends</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

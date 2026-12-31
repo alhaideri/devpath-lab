@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { loadContent } from '../scripts/content.js';
+import { catalog } from '../site/assets/js/catalog.js';
 import { GoalTracker } from '../site/assets/js/shell/checks.js';
 import { Shell } from '../site/assets/js/shell/shell.js';
 
@@ -15,8 +16,8 @@ test('every lesson has all parts', () => {
     assert.ok(lesson.mistakes.length >= 2, `${lesson.id}: mistakes`);
     assert.ok(lesson.exercise.solution.source, `${lesson.id}: exercise`);
     assert.ok(lesson.quiz.length >= 3, `${lesson.id}: quiz`);
-    for (const { question, options, answer, why } of lesson.quiz) {
-      assert.ok(Number.isInteger(answer) && answer in options, `${lesson.id}: ${question}`);
+    for (const { question, options, answers, why } of lesson.quiz) {
+      assert.equal(answers.length, 1, `${lesson.id}: ${question}`);
       assert.equal(new Set(options).size, options.length, `${lesson.id}: ${question}`);
       assert.ok(why, `${lesson.id}: ${question}`);
     }
@@ -25,7 +26,7 @@ test('every lesson has all parts', () => {
 
 test('correct answers are not always in the same place', () => {
   for (const track of content.tracks) {
-    const answers = track.lessons.flatMap(({ quiz }) => quiz.map(({ answer }) => answer));
+    const answers = track.lessons.flatMap(({ quiz }) => quiz.flatMap(({ answers: right }) => right));
     for (const position of [0, 1, 2]) {
       const share = answers.filter((answer) => answer === position).length / answers.length;
       assert.ok(share > 0.1 && share < 0.65, `${track.slug}: ${Math.round(share * 100)}% at position ${position + 1}`);
@@ -42,23 +43,51 @@ test('every path covers all levels and has challenges and a project', () => {
   }
 });
 
-test('exercises link to existing lessons', () => {
-  const ids = new Set(content.lessons.map(({ id }) => id));
-  for (const { id, lesson } of content.exercises) assert.ok(ids.has(lesson), id);
+test('the list for the progress calculation matches the pages', () => {
+  assert.deepEqual(catalog.lessons, Object.fromEntries(content.tracks.map(({ slug, lessons }) => [
+    slug, lessons.map(({ id, title, minutes }) => ({ id, title, minutes })),
+  ])));
+  for (const { track, requirements } of content.projects) assert.deepEqual(catalog.projects[track], requirements);
+  assert.equal(Object.keys(catalog.projects).length, content.projects.length);
+  assert.deepEqual(catalog.practice, {
+    challenge: content.challenges.length, mission: content.missions.length, exercise: content.exercises.length,
+  });
+  assert.deepEqual(catalog.achievements.map(({ id, title, description }) => ({ id, title, description })), content.badges);
+});
+
+test('no lesson or challenge page is missing in the overviews', () => {
+  assert.deepEqual(content.lessons.map(({ id }) => id).sort(), content.lessonPages);
+  assert.deepEqual(content.challenges.map(({ id }) => id).sort(), content.challengePages);
+});
+
+test('every goal has a check', () => {
+  for (const { id, goals, checks } of [...content.missions, ...content.challenges.filter(({ type }) => type !== 'slots')]) {
+    assert.ok(goals.length > 0 && goals.length === checks.length, id);
+  }
+});
+
+test('the playground has the code that a lesson shows', () => {
+  for (const { id, track, sections } of content.lessons) {
+    for (const { code } of sections) {
+      if (!code?.example) continue;
+      const example = content.examples[code.example];
+      assert.equal(example?.[track].join('\n'), code.source, `${id}: ${code.title}`);
+    }
+  }
 });
 
 describe('terminal', () => {
   const goals = [...content.missions, ...content.challenges.filter(({ type }) => type === 'shell')];
 
-  for (const { id, checks, solution } of goals) {
+  for (const { id, goals: labels, checks, solution } of goals) {
     test(`the solution of "${id}" reaches all goals`, () => {
-      const lines = solution.shell?.split('\n') ?? solution;
+      const lines = solution.source.split('\n');
       const shell = new Shell();
       const tracker = new GoalTracker(checks);
       let met = tracker.update(shell, '', { output: [] });
       assert.ok(met.includes(false), 'it is not solved at the start');
       for (const line of lines) met = tracker.update(shell, line, shell.run(line));
-      assert.deepEqual(met.map((isMet, index) => (isMet ? 'met' : checks[index].label)), checks.map(() => 'met'));
+      assert.deepEqual(met.map((isMet, index) => (isMet ? 'met' : labels[index])), checks.map(() => 'met'));
     });
   }
 

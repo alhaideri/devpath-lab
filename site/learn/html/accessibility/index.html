@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Accessibility (HTML) | DevPath Lab</title>
+  <meta name="description" content="Make pages work with a keyboard and a screen reader, and use ARIA only where HTML falls short.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/html/accessibility/">
+  <meta property="og:title" content="Accessibility (HTML) | DevPath Lab">
+  <meta property="og:description" content="Make pages work with a keyboard and a screen reader, and use ARIA only where HTML falls short.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/html/accessibility/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-html" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-html" aria-hidden="true">H</span> <a href="../../../learn/html/">HTML</a> <span>Stop 6 of
+        7</span>
+      </p>
+      <h1>Accessibility</h1>
+      <p>Make pages work with a keyboard and a screen reader, and use ARIA only where HTML falls short.</p>
+      <p class="field-meta">
+        <span>Advanced</span> <span>25 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="html/accessibility" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Test a page with the keyboard</li>
+            <li>Give every control an accessible name</li>
+            <li>Apply ARIA without making things worse</li>
+          </ul>
+        </section>
+        <section aria-labelledby="what-accessible-means-in-practice">
+          <h2 id="what-accessible-means-in-practice">What accessible means in practice</h2>
+          <p>
+            An accessible page can be used by people who cannot see it, cannot hear it, cannot use a mouse or need more
+            time. The international standard is WCAG, and many countries require level AA by law.
+          </p>
+          <p>Good HTML covers a large part of it. A quick first check needs no tools:</p>
+          <ul>
+            <li>Unplug the mouse. Can you reach and use everything with Tab, Enter, Space and the arrow keys?</li>
+            <li>Can you always see where the focus is?</li>
+            <li>Zoom to 200 percent. Is anything cut off?</li>
+            <li>Does any information depend on colour alone?</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A skip link lets keyboard users pass the navigation</span>
+              <a href="../../../playground/?load=html/accessibility/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A skip link lets keyboard users pass the navigation"><code class="language-html">&lt;body&gt;
+  &lt;a class="skip-link" href="#content"&gt;Skip to content&lt;/a&gt;
+  &lt;nav aria-label="Main"&gt;
+    &lt;a href="/"&gt;Home&lt;/a&gt;
+    &lt;a href="/courses"&gt;Courses&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main id="content" tabindex="-1"&gt;
+    &lt;h1&gt;Courses&lt;/h1&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="every-control-needs-a-name">
+          <h2 id="every-control-needs-a-name">Every control needs a name</h2>
+          <p>
+            Assistive technology announces a control by its role and its <strong>accessible name</strong>. A button gets
+            its name from its text, a field from its label and an image from its <code>alt</code> text.
+          </p>
+          <p>
+            An icon button has no text, so you must provide the name. Text that is hidden visually works everywhere, and
+            <code>aria-label</code> is a good alternative.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Naming icon buttons</span>
+              <a href="../../../playground/?load=html/accessibility/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Naming icon buttons"><code class="language-html">&lt;button type="button" aria-label="Close menu"&gt;
+  &lt;svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"&gt;
+    &lt;path d="M2 2l12 12M14 2L2 14" stroke="currentColor"/&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="aria-use-it-last">
+          <h2 id="aria-use-it-last">ARIA: use it last</h2>
+          <p>
+            ARIA attributes change what assistive technology <strong>announces</strong>. They never add behaviour. A
+            <code>&lt;div role="button"&gt;</code> sounds like a button but does not react to the keyboard until you
+            program it.
+          </p>
+          <p>
+            The first rule of ARIA is therefore not to use it when an HTML element can do the job. It is useful for
+            state that HTML cannot express, such as <code>aria-expanded</code> on a menu button, and for announcing
+            changes with a live region.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">State and live updates</span>
+              <a href="../../../playground/?load=html/accessibility/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="State and live updates"><code class="language-html">&lt;button type="button" aria-expanded="false" aria-controls="filters"&gt;
+  Filters
+&lt;/button&gt;
+&lt;div id="filters" hidden&gt;Filter options go here&lt;/div&gt;
+
+&lt;!-- Text that a script puts here is read aloud --&gt;
+&lt;p role="status"&gt;&lt;/p&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Removing the focus outline</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">:focus {
+  outline: none;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">:focus-visible {
+  outline: 3px solid #1763c0;
+  outline-offset: 2px;
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Without an outline, keyboard users cannot see where they are. <code>:focus-visible</code> shows it when it
+              is needed.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Adding a role that is already there</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;nav role="navigation"&gt;...&lt;/nav&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;nav aria-label="Main"&gt;...&lt;/nav&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              A <code>nav</code> element already has that role. A label is more helpful, because it tells several
+              navigation areas apart.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Fix an inaccessible card</h2>
+          <p>The starter card looks fine but fails several basic checks. Repair it without changing how it looks.</p>
+          <ol>
+            <li>Replace the clickable <code>div</code> with a real <code>button</code>.</li>
+            <li>Give the image an alternative text.</li>
+            <li>Give the heart button an accessible name.</li>
+            <li>Say in words that the course is full, not only with a colour.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=html/accessibility/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>Try to use the card with the keyboard only. Everything you cannot reach needs a different element.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-html">&lt;article class="card"&gt;
+  &lt;img src="linux.svg" alt="Green cover of the Linux course"&gt;
+  &lt;h2&gt;Linux basics &lt;span class="dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;/h2&gt;
+  &lt;p&gt;This course is full.&lt;/p&gt;
+  &lt;button type="button" class="btn"&gt;Join the waiting list&lt;/button&gt;
+  &lt;button type="button" aria-label="Save Linux basics to favourites"&gt;
+    &lt;span aria-hidden="true"&gt;&amp;#9829;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/article&gt;</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="html/accessibility">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>What does <code>role="button"</code> add to a div?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>Keyboard support</span></label>
+              <label><input type="radio" name="q0" value="1" data-correct><span>Only the way it is announced</span></label>
+              <label><input type="radio" name="q0" value="2"><span>Click handling</span></label>
+              <label><input type="radio" name="q0" value="3"><span>A default style</span></label>
+              <p class="quiz-why" hidden>
+                ARIA changes what is announced, never the behaviour. Use a real button instead.
+              </p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>Which contrast ratio does WCAG AA require for normal
+                text?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>2:1</span></label>
+              <label><input type="radio" name="q1" value="1"><span>3:1</span></label>
+              <label><input type="radio" name="q1" value="2" data-correct><span>4.5:1</span></label>
+              <label><input type="radio" name="q1" value="3"><span>10:1</span></label>
+              <p class="quiz-why" hidden>Normal text needs 4.5:1. Large text and interface parts need 3:1.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>A form marks invalid fields with a red border only. What
+                is the problem?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>Red is not allowed</span></label>
+              <label><input type="radio" name="q2" value="1" data-correct><span>People who cannot see the colour get no information</span></label>
+              <label><input type="radio" name="q2" value="2"><span>Borders are not accessible</span></label>
+              <label><input type="radio" name="q2" value="3"><span>There is no problem</span></label>
+              <p class="quiz-why" hidden>Add a text message, because colour must never be the only signal.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:html/accessibility" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/html/forms/"><small>Previous stop</small>Forms and validation</a>
+            <a rel="next" href="../../../learn/html/native-interactive/"><small>Next stop</small>Native interactive elements</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#what-accessible-means-in-practice">What accessible means in practice</a></li>
+          <li><a href="#every-control-needs-a-name">Every control needs a name</a></li>
+          <li><a href="#aria-use-it-last">ARIA: use it last</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

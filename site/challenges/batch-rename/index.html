@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Rename files with a loop | DevPath Lab</title>
+  <meta name="description" content="Write a Bash loop that gives several files a new name.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/batch-rename/">
+  <meta property="og:title" content="Rename files with a loop | DevPath Lab">
+  <meta property="og:description" content="Write a Bash loop that gives several files a new name.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/batch-rename/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-linux" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-linux" aria-hidden="true">L</span> Advanced
+      </p>
+      <h1 data-item="challenge:batch-rename">Rename files with a loop</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          Create the files <code>a.txt</code>, <code>b.txt</code> and <code>c.txt</code> in a new directory
+          <code>batch</code>. Use a <code>for</code> loop to rename each of them so that its name starts with
+          <code>2026-</code>, for example <code>2026-a.txt</code>.
+        </p>
+        <ul class="checks" aria-label="Goals">
+          <li data-check><code>2026-a.txt</code> exists</li>
+          <li data-check><code>2026-b.txt</code> exists</li>
+          <li data-check><code>2026-c.txt</code> exists</li>
+          <li data-check>The old names are gone</li>
+          <li data-check>A <code>for</code> loop was used</li>
+        </ul>
+        <details>
+          <summary>Hint 1</summary>
+          <p>Go into the directory first, so that the names contain no path.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p>The loop looks like this: <code>for f in *.txt; do ...; done</code>.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One possible solution</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-bash">mkdir batch &amp;&amp; cd batch
+touch a.txt b.txt c.txt
+for f in *.txt; do mv "$f" "2026-$f"; done
+ls</code></pre>
+          </figure>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>That was the last one. Ready for a <a href="../../projects/">final project</a>?</p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="Terminal">
+        <div class="terminal" data-terminal>
+          <div class="terminal-bar">
+            <span>learner@devpath</span>
+            <button type="button" data-terminal-reset>Reset</button>
+          </div>
+          <div class="terminal-screen" role="log" aria-label="Rename files with a loop output" tabindex="0">
+            <noscript>The terminal simulator needs JavaScript.</noscript>
+          </div>
+          <form class="terminal-line">
+            <label><span class="terminal-prompt">~$</span><span class="visually-hidden">Command</span> <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></label>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/batch-rename.json --></script>
+</body>
+</html>

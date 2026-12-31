@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security-preview.html -->
+  <title>An accessible sign-up form | DevPath Lab</title>
+  <meta name="description" content="Label every field, choose suitable types and let the browser validate.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/accessible-form/">
+  <meta property="og:title" content="An accessible sign-up form | DevPath Lab">
+  <meta property="og:description" content="Label every field, choose suitable types and let the browser validate.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/accessible-form/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-html" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-html" aria-hidden="true">H</span> Intermediate
+      </p>
+      <h1 data-item="challenge:accessible-form">An accessible sign-up form</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          Give both fields a connected <code>label</code>, the right <code>type</code> and a <code>name</code>. Make
+          them required. The password needs at least 10 characters. Replace the fake button with a real submit button.
+        </p>
+        <ul class="checks" aria-label="Goals">
+          <li data-check>Every field has a connected label</li>
+          <li data-check>Required email field with a name</li>
+          <li data-check>Required password field with a name</li>
+          <li data-check>Password has a minimum length of 10</li>
+          <li data-check>Real submit button</li>
+        </ul>
+        <details>
+          <summary>Hint 1</summary>
+          <p>Connect a label with <code>for="email"</code> on the label and <code>id="email"</code> on the field.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p>The attribute for a minimum length is <code>minlength</code>.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One possible solution</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-html">&lt;form action="/signup" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="email"&gt;Email address&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"
+           autocomplete="email" required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="password"&gt;Password&lt;/label&gt;
+    &lt;input type="password" id="password" name="password"
+           autocomplete="new-password" minlength="10" required&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Sign up&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </figure>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/data-table/">From text to table</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="Editor">
+        <div class="playground compact">
+          <div class="editors">
+            <div class="editor" data-editor="html">
+              <label for="html">HTML</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="html" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">&lt;form action="/signup" method="post"&gt;
+  &lt;div&gt;
+    Email
+    &lt;input placeholder="Email"&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    Password
+    &lt;input placeholder="Password"&gt;
+  &lt;/div&gt;
+  &lt;div class="button"&gt;Sign up&lt;/div&gt;
+&lt;/form&gt;</textarea>
+              </div>
+            </div>
+            <div class="editor" data-editor="css">
+              <label for="css">CSS</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="css" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">form {
+  display: grid;
+  gap: 16px;
+  max-width: 320px;
+  font-family: system-ui, sans-serif;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+}
+</textarea>
+              </div>
+            </div>
+            <p class="note" id="editor-help">
+              Tab indents the code. To leave an editor with the keyboard, press Escape and then Tab.
+            </p>
+          </div>
+          <div class="preview">
+            <div class="preview-bar">
+              <span>Preview</span>
+              <output class="preview-size"></output>
+            </div>
+            <div class="preview-frame"><iframe title="Preview of your code" sandbox="allow-same-origin"></iframe></div>
+          </div>
+        </div>
+        <div class="slots-foot">
+          <button type="button" class="button" id="check">Check solution</button>
+          <button type="button" class="button button-quiet" id="reset">Start over</button>
+          <p role="status" class="slots-status"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/accessible-form.json --></script>
+</body>
+</html>

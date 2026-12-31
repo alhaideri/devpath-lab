@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Write an error report | DevPath Lab</title>
+  <meta name="description" content="Extract the problems from a log and save a sorted list.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/error-report/">
+  <meta property="og:title" content="Write an error report | DevPath Lab">
+  <meta property="og:description" content="Extract the problems from a log and save a sorted list.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/error-report/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-linux" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-linux" aria-hidden="true">L</span>
+        Intermediate
+      </p>
+      <h1 data-item="challenge:error-report">Write an error report</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          Create the file <code>errors.txt</code>. It contains the addresses (column 3) of all requests in
+          <code>logs/access.log</code> that did <strong>not</strong> end with status 200. The list is in alphabetical
+          order without duplicates.
+        </p>
+        <ul class="checks" aria-label="Goals">
+          <li data-check><code>errors.txt</code> exists</li>
+          <li data-check>It lists the three failing addresses once each</li>
+        </ul>
+        <details>
+          <summary>Hint 1</summary>
+          <p><code>grep -v</code> keeps the lines that do not match.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p>
+            After <code>cut -d ' ' -f 3</code>, the command <code>sort -u</code> sorts and removes duplicates in one
+            step.
+          </p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One possible solution</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-bash">grep -v ' 200$' logs/access.log | cut -d ' ' -f 3 | sort -u &gt; errors.txt
+cat errors.txt</code></pre>
+          </figure>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/batch-rename/">Rename files with a loop</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="Terminal">
+        <div class="terminal" data-terminal>
+          <div class="terminal-bar">
+            <span>learner@devpath</span>
+            <button type="button" data-terminal-reset>Reset</button>
+          </div>
+          <div class="terminal-screen" role="log" aria-label="Write an error report output" tabindex="0">
+            <noscript>The terminal simulator needs JavaScript.</noscript>
+          </div>
+          <form class="terminal-line">
+            <label><span class="terminal-prompt">~$</span><span class="visually-hidden">Command</span> <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></label>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/error-report.json --></script>
+</body>
+</html>

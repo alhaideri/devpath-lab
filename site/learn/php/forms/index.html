@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Handling forms (PHP) | DevPath Lab</title>
+  <meta name="description" content="Receive input, validate it on the server and show the form again with helpful errors.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/php/forms/">
+  <meta property="og:title" content="Handling forms (PHP) | DevPath Lab">
+  <meta property="og:description" content="Receive input, validate it on the server and show the form again with helpful errors.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/php/forms/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../../learn/php/">PHP</a> <span>Stop 4 of
+        9</span>
+      </p>
+      <h1>Handling forms</h1>
+      <p>Receive input, validate it on the server and show the form again with helpful errors.</p>
+      <p class="field-meta">
+        <span>Intermediate</span> <span>25 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="php/forms" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Read form input safely</li>
+            <li>Validate and report every problem at once</li>
+            <li>Redirect after a successful post</li>
+          </ul>
+        </section>
+        <section aria-labelledby="reading-input">
+          <h2 id="reading-input">Reading input</h2>
+          <p>
+            PHP puts the values of a POST form in <code>$_POST</code> and the values from the URL in <code>$_GET</code>.
+            Both contain whatever the visitor sent. A field can be missing, empty, far too long or even an array.
+          </p>
+          <p>
+            Start by turning each field into a value you can trust the <strong>type</strong> of. Then check its content.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Reading a text field</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Reading a text field"><code class="language-php">&lt;?php
+
+// Simulates a submitted form
+$_POST = ['name' =&gt; '  Ada Lovelace ', 'tags' =&gt; ['a', 'b']];
+
+function text(string $field): string
+{
+    $value = $_POST[$field] ?? '';
+
+    return is_string($value) ? trim($value) : '';
+}
+
+var_dump(text('name'));
+var_dump(text('tags'));
+var_dump(text('missing'));</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>string(12) "Ada Lovelace"
+string(0) ""
+string(0) ""
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="validation">
+          <h2 id="validation">Validation</h2>
+          <p>
+            Collect errors in an array with the field name as the key. People then see all problems at once, and you can
+            show each message next to its field.
+          </p>
+          <p>
+            <code>filter_var()</code> has ready-made checks for email addresses, URLs and numbers. Use
+            <code>mb_strlen()</code> for lengths, because <code>strlen()</code> counts bytes and "é" has two of them.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">validate.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="validate.php"><code class="language-php">&lt;?php
+
+function validate(string $name, string $email): array
+{
+    $errors = [];
+
+    if (mb_strlen($name) &lt; 2) {
+        $errors['name'] = 'Enter at least 2 characters.';
+    }
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $errors['email'] = 'Enter a valid email address.';
+    }
+
+    return $errors;
+}
+
+print_r(validate('Ada', 'ada@example'));</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>Array
+(
+    [email] =&gt; Enter a valid email address.
+)
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="showing-the-form-again">
+          <h2 id="showing-the-form-again">Showing the form again</h2>
+          <p>
+            When something is wrong, show the same form with the values that were entered and a message for each error.
+            Nobody likes to type everything twice.
+          </p>
+          <p>
+            Every value you print in HTML must go through <code>htmlspecialchars()</code>. Without it, a visitor can put
+            their own HTML and scripts into your page.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">form.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="form.php"><code class="language-php">&lt;?php $errors = ['email' =&gt; 'Enter a valid email address.']; ?&gt;
+&lt;?php $email = '"&gt;&lt;script&gt;alert(1)&lt;/script&gt;'; ?&gt;
+&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input type="email" id="email" name="email"
+       value="&lt;?= htmlspecialchars($email) ?&gt;"
+       aria-describedby="email-error"&gt;
+&lt;?php if (isset($errors['email'])): ?&gt;
+    &lt;p id="email-error"&gt;&lt;?= htmlspecialchars($errors['email']) ?&gt;&lt;/p&gt;
+&lt;?php endif; ?&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="post-redirect-get">
+          <h2 id="post-redirect-get">Post, redirect, get</h2>
+          <p>
+            After a successful POST, send the browser to another page with a redirect. If you print the result directly,
+            a refresh sends the form again and the visitor may order twice.
+          </p>
+          <p>
+            Always stop the script with <code>exit</code> after a redirect. The <code>Location</code> header is only an
+            instruction to the browser, and PHP would happily continue.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Handling the request</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Handling the request"><code class="language-php">&lt;?php
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $errors = validate(text('name'), text('email'));
+
+    if ($errors === []) {
+        saveSubscriber(text('name'), text('email'));
+
+        header('Location: /thank-you', response_code: 303);
+        exit;
+    }
+}
+
+require 'form.php';</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Printing input without escaping</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">&lt;p&gt;Hello &lt;?= $_GET['name'] ?&gt;&lt;/p&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">&lt;p&gt;Hello &lt;?= htmlspecialchars($_GET['name'] ?? 'visitor') ?&gt;&lt;/p&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              A link with a script in the <code>name</code> parameter would run in the browser of everyone who opens it.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Trusting a hidden field</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">$price = (int) $_POST['price'];</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$price = findProduct((int) $_POST['product_id'])-&gt;price;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Hidden fields can be changed in the developer tools. Look up everything that matters on the server.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Validate a registration</h2>
+          <p>Write a function that checks the fields of a registration form.</p>
+          <ol>
+            <li>Write <code>validateRegistration(array $input): array</code>, which returns an array of errors.</li>
+            <li>The username must have 3 to 20 characters and may contain only letters and digits.</li>
+            <li>The age must be a whole number from 16 to 120.</li>
+            <li>Test it with valid input and with several kinds of invalid input.</li>
+          </ol>
+          <p><a class="button" href="../../../php-lab/">Practise in the PHP Lab</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              <code>filter_var()</code> accepts a range:
+              <code>filter_var($age, FILTER_VALIDATE_INT, ['options' =&gt; ['min_range' =&gt; 16, 'max_range' =&gt; 120]])</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+function validateRegistration(array $input): array
+{
+    $errors = [];
+
+    $username = $input['username'] ?? '';
+    if (!is_string($username) || !preg_match('/^[a-z0-9]{3,20}$/i', $username)) {
+        $errors['username'] = 'Use 3 to 20 letters and digits.';
+    }
+
+    $age = filter_var($input['age'] ?? '', FILTER_VALIDATE_INT, [
+        'options' =&gt; ['min_range' =&gt; 16, 'max_range' =&gt; 120],
+    ]);
+    if ($age === false) {
+        $errors['age'] = 'Enter an age from 16 to 120.';
+    }
+
+    return $errors;
+}
+
+echo count(validateRegistration(['username' =&gt; 'ada99', 'age' =&gt; '36'])), "\n";
+echo count(validateRegistration(['username' =&gt; 'a!', 'age' =&gt; '15'])), "\n";
+echo count(validateRegistration([])), "\n";</code></pre>
+              <div class="code-output">
+                <span>Output</span>
+                <pre><samp>0
+2
+2
+</samp></pre>
+              </div>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="php/forms">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>Why do you redirect after a successful POST?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>It is faster</span></label>
+              <label><input type="radio" name="q0" value="1" data-correct><span>A refresh would otherwise send the form again</span></label>
+              <label><input type="radio" name="q0" value="2"><span>PHP requires it</span></label>
+              <label><input type="radio" name="q0" value="3"><span>It hides the form fields</span></label>
+              <p class="quiz-why" hidden>After the redirect, the last request is a GET, which is safe to repeat.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>When should you call <code>htmlspecialchars()</code>?
+              </legend>
+              <label><input type="radio" name="q1" value="0" data-correct><span>When you print a value in HTML</span></label>
+              <label><input type="radio" name="q1" value="1"><span>When you save input</span></label>
+              <label><input type="radio" name="q1" value="2"><span>When you validate input</span></label>
+              <label><input type="radio" name="q1" value="3"><span>Only for passwords</span></label>
+              <p class="quiz-why" hidden>Store the original and escape it for the place where it is used.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>The email field has <code>type="email"</code> and
+                <code>required</code>. What can arrive in <code>$_POST['email']</code>?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>Only a valid address</span></label>
+              <label><input type="radio" name="q2" value="1"><span>An address or an empty string</span></label>
+              <label><input type="radio" name="q2" value="2"><span>Nothing without JavaScript</span></label>
+              <label><input type="radio" name="q2" value="3" data-correct><span>Anything at all</span></label>
+              <p class="quiz-why" hidden>A request can be sent without your form, so none of its rules apply.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:php/forms" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/php/arrays-and-functions/"><small>Previous stop</small>Arrays and functions</a>
+            <a rel="next" href="../../../learn/php/sessions/"><small>Next stop</small>Sessions and cookies</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#reading-input">Reading input</a></li>
+          <li><a href="#validation">Validation</a></li>
+          <li><a href="#showing-the-form-again">Showing the form again</a></li>
+          <li><a href="#post-redirect-get">Post, redirect, get</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

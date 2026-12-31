@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Custom properties and themes (CSS) | DevPath Lab</title>
+  <meta name="description" content="Create design tokens, support dark mode and keep a growing stylesheet in order.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/css/custom-properties/">
+  <meta property="og:title" content="Custom properties and themes (CSS) | DevPath Lab">
+  <meta property="og:description" content="Create design tokens, support dark mode and keep a growing stylesheet in order.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/css/custom-properties/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-css" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-css" aria-hidden="true">C</span> <a href="../../../learn/css/">CSS</a> <span>Stop 7 of
+        7</span>
+      </p>
+      <h1>Custom properties and themes</h1>
+      <p>Create design tokens, support dark mode and keep a growing stylesheet in order.</p>
+      <p class="field-meta">
+        <span>Advanced</span> <span>25 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="css/custom-properties" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Define and reuse design tokens</li>
+            <li>Support light and dark themes</li>
+            <li>Control the cascade with layers</li>
+          </ul>
+        </section>
+        <section aria-labelledby="values-with-a-name">
+          <h2 id="values-with-a-name">Values with a name</h2>
+          <p>
+            A custom property starts with two dashes and is read with <code>var()</code>. Defined on <code>:root</code>,
+            it is available everywhere. Named values for colours, spacing and type are often called <strong>design
+            tokens</strong>.
+          </p>
+          <p>
+            Name tokens by their role, not their look. <code>--accent</code> still makes sense after a redesign, but
+            <code>--blue</code> does not when the accent turns green.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Tokens in use</span>
+              <a href="../../../playground/?load=css/custom-properties/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Tokens in use"><code class="language-css">:root {
+  --accent: #6746bd;
+  --space: 8px;
+}
+
+.notice {
+  padding: calc(var(--space) * 2);
+  border: 2px solid var(--accent);
+}
+
+.notice strong {
+  color: var(--accent);
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="they-follow-the-cascade">
+          <h2 id="they-follow-the-cascade">They follow the cascade</h2>
+          <p>
+            Unlike variables in a preprocessor, custom properties exist in the browser. They inherit, and you can
+            redefine them for a part of the page. A component can therefore offer a small set of settings without
+            knowing where they come from.
+          </p>
+          <p>The second argument of <code>var()</code> is a fallback for when the property is not set.</p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One component, several variants</span>
+              <a href="../../../playground/?load=css/custom-properties/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One component, several variants"><code class="language-css">.badge {
+  padding: 4px 12px;
+  color: white;
+  background: var(--badge-colour, #565e63);
+  border-radius: 4px;
+}
+
+.badge.success { --badge-colour: #1a7446; }
+.badge.danger  { --badge-colour: #b02318; }</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="dark-mode">
+          <h2 id="dark-mode">Dark mode</h2>
+          <p>
+            If your colours are tokens, a dark theme is a second set of values. <code>prefers-color-scheme</code> reads
+            the system setting. Set <code>color-scheme</code> as well, so that form fields and scrollbars change too.
+          </p>
+          <p>
+            Dark mode is not an inverted light mode. Use a dark grey instead of black, and choose lighter versions of
+            your accent colours so the contrast stays high.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A theme that follows the system</span>
+              <a href="../../../playground/?load=css/custom-properties/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A theme that follows the system"><code class="language-css">:root {
+  color-scheme: light dark;
+  --ground: #ffffff;
+  --ink: #15181a;
+  --accent: #1763c0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #141618;
+    --ink: #eceeed;
+    --accent: #78b4ff;
+  }
+}
+
+body {
+  color: var(--ink);
+  background: var(--ground);
+}
+
+a {
+  color: var(--accent);
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="layers-keep-large-stylesheets-calm">
+          <h2 id="layers-keep-large-stylesheets-calm">Layers keep large stylesheets calm</h2>
+          <p>
+            <code>@layer</code> groups rules and gives the groups an order. A rule in a later layer beats every rule in
+            an earlier one, whatever their specificity. Your resets can then never win against a component by accident.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">The order of layers decides</span>
+              <a href="../../../playground/?load=css/custom-properties/3">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="The order of layers decides"><code class="language-css">@layer base, components;
+
+@layer components {
+  .link {
+    color: #1a7446; /* Wins */
+  }
+}
+
+@layer base {
+  #content a.link {
+    color: #c23b14;
+  }
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Using a custom property in a media query</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">@media (min-width: var(--tablet)) {
+  /* Never applies */
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">@media (min-width: 48rem) {
+  /* Works */
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Custom properties belong to elements, and a media query is not attached to an element.</p>
+          </section>
+          <section class="mistake">
+            <h3>Hard-coding one colour in a component</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">.card {
+  color: var(--ink);
+  background: white;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">.card {
+  color: var(--ink);
+  background: var(--ground);
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              In dark mode this card shows light text on a white background. Text and background must come from the same
+              theme.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Add a theme to a card</h2>
+          <p>Replace the fixed colours with tokens and add a dark theme that people can switch on with a checkbox.</p>
+          <ol>
+            <li>Define <code>--ground</code>, <code>--ink</code> and <code>--accent</code> on <code>:root</code>.</li>
+            <li>Use the tokens for the page and the card.</li>
+            <li>Redefine them for <code>:root:has(#dark:checked)</code>.</li>
+            <li>Check that the button text is readable in both themes.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=css/custom-properties/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>You should not need any new rules for the card in dark mode. Only the values of the tokens change.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-css">:root {
+  --ground: #ffffff;
+  --ink: #15181a;
+  --accent: #1763c0;
+}
+
+:root:has(#dark:checked) {
+  color-scheme: dark;
+  --ground: #141618;
+  --ink: #eceeed;
+  --accent: #78b4ff;
+}
+
+body {
+  color: var(--ink);
+  background: var(--ground);
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid var(--ink);
+}
+
+button {
+  padding: 8px 16px;
+  color: var(--ground);
+  background: var(--accent);
+  border: 0;
+}</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="css/custom-properties">
+            <fieldset data-question="0">
+              <legend><span class="quiz-number">Question 1 of 3</span>Which token name will survive a redesign?</legend>
+              <label><input type="radio" name="q0" value="0"><span>--blue</span></label>
+              <label><input type="radio" name="q0" value="1"><span>--light-grey</span></label>
+              <label><input type="radio" name="q0" value="2" data-correct><span>--accent</span></label>
+              <label><input type="radio" name="q0" value="3"><span>--size-17px</span></label>
+              <p class="quiz-why" hidden>A name that describes the role stays correct when the value changes.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>What does <code>var(--gap, 16px)</code> return when
+                <code>--gap</code> is not defined?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>0</span></label>
+              <label><input type="radio" name="q1" value="1" data-correct><span>16px</span></label>
+              <label><input type="radio" name="q1" value="2"><span>An error</span></label>
+              <label><input type="radio" name="q1" value="3"><span>The text "--gap"</span></label>
+              <p class="quiz-why" hidden>The second argument is the fallback value.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>A rule in the last layer uses a class. A rule in an
+                earlier layer uses an id. Which one wins?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>The id</span></label>
+              <label><input type="radio" name="q2" value="1"><span>The one that comes last in the file</span></label>
+              <label><input type="radio" name="q2" value="2" data-correct><span>The class</span></label>
+              <label><input type="radio" name="q2" value="3"><span>Neither of them</span></label>
+              <p class="quiz-why" hidden>The order of layers is checked before specificity.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:css/custom-properties" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/css/transitions-and-animations/"><small>Previous stop</small>Transitions and animations</a>
+            <a rel="next" href="../../../projects/css/"><small>End of the line</small>Final project</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#values-with-a-name">Values with a name</a></li>
+          <li><a href="#they-follow-the-cascade">They follow the cascade</a></li>
+          <li><a href="#dark-mode">Dark mode</a></li>
+          <li><a href="#layers-keep-large-stylesheets-calm">Layers keep large stylesheets calm</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

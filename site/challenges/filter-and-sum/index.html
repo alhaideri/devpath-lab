@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Filter and add up | DevPath Lab</title>
+  <meta name="description" content="Choose the array functions that calculate the value of all paid orders.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/filter-and-sum/">
+  <meta property="og:title" content="Filter and add up | DevPath Lab">
+  <meta property="og:description" content="Choose the array functions that calculate the value of all paid orders.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/filter-and-sum/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-php" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-php" aria-hidden="true">P</span> Beginner
+      </p>
+      <h1 data-item="challenge:filter-and-sum">Filter and add up</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          The shop needs the total of all <strong>paid</strong> orders. Complete the code so that it prints
+          <code>Total: 70</code>.
+        </p>
+        <details>
+          <summary>Hint 1</summary>
+          <p>You want to keep only some of the elements. Which function filters?</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p><code>array_column</code> picks one key from every row. Which key holds the money?</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <ul>
+            <li>Blank 1: <code>array_filter</code></li>
+            <li>Blank 2: <code>array_sum</code></li>
+            <li>Blank 3: <code>'amount'</code></li>
+          </ul>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/safe-output/">Stop the script</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="PHP Lab">
+        <form class="slots" data-slots="filter-and-sum">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+$orders = [
+    ['amount' =&gt; 50, 'paid' =&gt; true],
+    ['amount' =&gt; 30, 'paid' =&gt; false],
+    ['amount' =&gt; 20, 'paid' =&gt; true],
+];
+
+$paid = <select name="keep" aria-label="Blank 1"><option value="0">array_map</option><option value="1">array_filter</option></select>($orders, fn (array $order): bool =&gt; $order['paid']);
+$total = <select name="add" aria-label="Blank 2"><option value="0">count</option><option value="1">array_sum</option><option value="2">max</option></select>(array_column($paid, <select name="column" aria-label="Blank 3"><option value="0">'paid'</option><option value="1">'amount'</option></select>));
+
+echo "Total: $total\n";</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            <code>array_filter</code> keeps the paid orders, <code>array_column</code> picks their amounts and
+            <code>array_sum</code> adds them up.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/filter-and-sum.json --></script>
+</body>
+</html>

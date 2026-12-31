@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Forms and validation (HTML) | DevPath Lab</title>
+  <meta name="description" content="Collect input with labelled fields, suitable input types and built-in validation.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/html/forms/">
+  <meta property="og:title" content="Forms and validation (HTML) | DevPath Lab">
+  <meta property="og:description" content="Collect input with labelled fields, suitable input types and built-in validation.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/html/forms/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-html" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-html" aria-hidden="true">H</span> <a href="../../../learn/html/">HTML</a> <span>Stop 5 of
+        7</span>
+      </p>
+      <h1>Forms and validation</h1>
+      <p>Collect input with labelled fields, suitable input types and built-in validation.</p>
+      <p class="field-meta">
+        <span>Intermediate</span> <span>25 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="html/forms" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Connect every field to a label</li>
+            <li>Choose input types that help people</li>
+            <li>Use browser validation and know its limits</li>
+          </ul>
+        </section>
+        <section aria-labelledby="how-a-form-sends-data">
+          <h2 id="how-a-form-sends-data">How a form sends data</h2>
+          <p>
+            A <code>&lt;form&gt;</code> collects its fields and sends them as name and value pairs. <code>action</code>
+            is the address that receives them and <code>method</code> decides how they travel.
+          </p>
+          <ul>
+            <li>
+              <code>get</code> puts the values in the URL. Use it for searches and filters, where a shareable address is
+              useful
+            </li>
+            <li><code>post</code> puts them in the request body. Use it whenever something is saved or changed</li>
+          </ul>
+          <p>A field without a <code>name</code> attribute is not sent at all.</p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A search form</span>
+              <a href="../../../playground/?load=html/forms/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A search form"><code class="language-html">&lt;form action="/search" method="get"&gt;
+  &lt;label for="q"&gt;Search lessons&lt;/label&gt;
+  &lt;input type="search" id="q" name="q"&gt;
+  &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="labels-types-and-autocomplete">
+          <h2 id="labels-types-and-autocomplete">Labels, types and autocomplete</h2>
+          <p>
+            Every field needs a visible <code>&lt;label&gt;</code>. Connect them by giving the label's <code>for</code>
+            the same value as the field's <code>id</code>. People can then click the label too, and screen readers
+            announce it.
+          </p>
+          <p>
+            The right <code>type</code> brings up the right keyboard on a phone and adds basic checks.
+            <code>autocomplete</code> lets the browser fill in known details, which saves typing and prevents errors.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A registration form</span>
+              <a href="../../../playground/?load=html/forms/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A registration form"><code class="language-html">&lt;form action="/register" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="email"&gt;Email address&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"
+           autocomplete="email" required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="password"&gt;Password&lt;/label&gt;
+    &lt;input type="password" id="password" name="password"
+           autocomplete="new-password" minlength="10"
+           aria-describedby="password-help" required&gt;
+    &lt;small id="password-help"&gt;Use at least 10 characters.&lt;/small&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Create account&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="groups-and-choices">
+          <h2 id="groups-and-choices">Groups and choices</h2>
+          <p>
+            Radio buttons with the same <code>name</code> form a group in which one option can be selected. Wrap related
+            choices in a <code>&lt;fieldset&gt;</code> and name the group with a <code>&lt;legend&gt;</code>.
+          </p>
+          <p>
+            Use radio buttons for a few options that people want to compare, <code>&lt;select&gt;</code> for long
+            familiar lists, and checkboxes when several answers are allowed.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A group of radio buttons</span>
+              <a href="../../../playground/?load=html/forms/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A group of radio buttons"><code class="language-html">&lt;fieldset&gt;
+  &lt;legend&gt;How much experience do you have?&lt;/legend&gt;
+
+  &lt;input type="radio" id="level-new" name="level" value="new" checked&gt;
+  &lt;label for="level-new"&gt;I am new to this&lt;/label&gt;
+
+  &lt;input type="radio" id="level-some" name="level" value="some"&gt;
+  &lt;label for="level-some"&gt;I have built a few pages&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="validation-in-the-browser-is-a-convenience">
+          <h2 id="validation-in-the-browser-is-a-convenience">Validation in the browser is a convenience</h2>
+          <p>
+            Attributes such as <code>required</code>, <code>minlength</code>, <code>max</code> and <code>pattern</code>
+            give quick feedback without JavaScript. They improve the experience, but they are <strong>not
+            security</strong>. Anyone can remove an attribute or send a request without your form, so the server must
+            check everything again.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Built-in constraints</span>
+              <a href="../../../playground/?load=html/forms/3">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Built-in constraints"><code class="language-html">&lt;label for="seats"&gt;Seats (1 to 6)&lt;/label&gt;
+&lt;input type="number" id="seats" name="seats" min="1" max="6" required&gt;
+
+&lt;label for="postcode"&gt;Postcode, for example 1234 AB&lt;/label&gt;
+&lt;input type="text" id="postcode" name="postcode"
+       pattern="[0-9]{4} ?[A-Za-z]{2}" autocomplete="postal-code"&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Using a placeholder as the label</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;input type="text" name="city" placeholder="City"&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;label for="city"&gt;City&lt;/label&gt;
+&lt;input type="text" id="city" name="city"&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>A placeholder disappears as soon as someone types, and its contrast is often too low.</p>
+          </section>
+          <section class="mistake">
+            <h3>Forgetting the button type</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;button&gt;Show password&lt;/button&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;button type="button"&gt;Show password&lt;/button&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Inside a form, a button submits by default. Give every other button <code>type="button"</code>.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Create a contact form</h2>
+          <p>Build a form that visitors can use to ask a question.</p>
+          <ol>
+            <li>
+              Add labelled fields for name, email address and message. Use a <code>textarea</code> for the message.
+            </li>
+            <li>Make all three fields required.</li>
+            <li>Add a fieldset with the legend "Subject" and three radio buttons.</li>
+            <li>Finish with a submit button that says what it does.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=html/forms/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              A <code>textarea</code> has no <code>value</code> attribute. Its initial text goes between the opening and
+              closing tag.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-html">&lt;form action="/contact" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="name"&gt;Name&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" autocomplete="name" required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="email"&gt;Email address&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" autocomplete="email" required&gt;
+  &lt;/p&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Subject&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="subject" value="work" required&gt; A project&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="subject" value="job"&gt; A job&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="subject" value="other"&gt; Something else&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;p&gt;
+    &lt;label for="message"&gt;Message&lt;/label&gt;
+    &lt;textarea id="message" name="message" rows="5" required&gt;&lt;/textarea&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Send message&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="html/forms">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 4</span>A field appears on the page, but its value never reaches
+                the server. What is the likely cause?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>It has no id</span></label>
+              <label><input type="radio" name="q0" value="1"><span>It has no placeholder</span></label>
+              <label><input type="radio" name="q0" value="2"><span>It has no label</span></label>
+              <label><input type="radio" name="q0" value="3" data-correct><span>It has no name</span></label>
+              <p class="quiz-why" hidden>
+                The browser sends name and value pairs. Without a name there is nothing to send.
+              </p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 4</span>Which method suits a form that deletes a record?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>get</span></label>
+              <label><input type="radio" name="q1" value="1"><span>Either one</span></label>
+              <label><input type="radio" name="q1" value="2" data-correct><span>post</span></label>
+              <label><input type="radio" name="q1" value="3"><span>A link is better</span></label>
+              <p class="quiz-why" hidden>
+                GET requests should never change data, because browsers and crawlers may repeat them freely.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 4</span>Your form uses <code>required</code> on every field.
+                What must the server do?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>Nothing, the browser checked</span></label>
+              <label><input type="radio" name="q2" value="1"><span>Check only the email address</span></label>
+              <label><input type="radio" name="q2" value="2"><span>Check that JavaScript is enabled</span></label>
+              <label><input type="radio" name="q2" value="3" data-correct><span>Validate every field again</span></label>
+              <p class="quiz-why" hidden>
+                Browser checks can be bypassed in seconds. Only server-side validation protects your data.
+              </p>
+            </fieldset>
+            <fieldset data-question="3">
+              <legend>
+                <span class="quiz-number">Question 4 of 4</span>What makes radio buttons belong to one group?
+              </legend>
+              <label><input type="radio" name="q3" value="0"><span>The same id</span></label>
+              <label><input type="radio" name="q3" value="1"><span>The same value</span></label>
+              <label><input type="radio" name="q3" value="2" data-correct><span>The same name</span></label>
+              <label><input type="radio" name="q3" value="3"><span>The same class</span></label>
+              <p class="quiz-why" hidden>Only one radio button with a given name can be selected in a form.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:html/forms" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/html/semantic-html/"><small>Previous stop</small>Semantic HTML</a>
+            <a rel="next" href="../../../learn/html/accessibility/"><small>Next stop</small>Accessibility</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#how-a-form-sends-data">How a form sends data</a></li>
+          <li><a href="#labels-types-and-autocomplete">Labels, types and autocomplete</a></li>
+          <li><a href="#groups-and-choices">Groups and choices</a></li>
+          <li><a href="#validation-in-the-browser-is-a-convenience">Validation in the browser is a convenience</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

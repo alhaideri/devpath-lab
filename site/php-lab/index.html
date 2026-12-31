@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>PHP Lab | DevPath Lab</title>
+  <meta name="description" content="Complete PHP code by choosing the missing parts and see the real output of every combination.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/php-lab/">
+  <meta property="og:title" content="PHP Lab | DevPath Lab">
+  <meta property="og:description" content="Complete PHP code by choosing the missing parts and see the real output of every combination.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/php-lab/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../assets/js/pages/php-lab.js"></script>
+</head>
+<body class="app" data-root="../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head">
+      <h1>PHP Lab</h1>
+      <p>
+        Fill in the blanks and run the code. Wrong choices are worth trying too: every combination was run with PHP, so
+        you see the real output, including warnings.
+      </p>
+    </header>
+    <div class="lab">
+      <section class="lab-item" id="quotes" aria-labelledby="quotes-title" data-item="exercise:quotes">
+        <div class="lab-text">
+          <p class="lab-topic">Variables</p>
+          <h2 id="quotes-title">Single or double quotes?</h2>
+          <p>Print <code>Hello Ada, you have 3 messages.</code></p>
+          <p><a href="../learn/php/variables-and-types/">Read the lesson</a></p>
+        </div>
+        <form class="slots" data-slots="quotes">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+$name = 'Ada';
+$count = 3;
+
+echo <select name="greeting" aria-label="Blank 1"><option value="0">'Hello $name, '</option><option value="1">"Hello $name, "</option><option value="2">"Hello name, "</option></select>;
+echo <select name="messages" aria-label="Blank 2"><option value="0">'you have $count messages.'</option><option value="1">'you have ' . $count . ' messages.'</option></select>;</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            Double quotes replace variables with their values, and the dot joins strings.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </section>
+      <section class="lab-item" id="comparison" aria-labelledby="comparison-title" data-item="exercise:comparison">
+        <div class="lab-text">
+          <p class="lab-topic">Conditions</p>
+          <h2 id="comparison-title">Loose or strict?</h2>
+          <p>
+            The text contains "PHP" at position 0 and does not contain "Java". Print <code>PHP: found</code> and
+            <code>Java: missing</code>.
+          </p>
+          <p><a href="../learn/php/variables-and-types/">Read the lesson</a></p>
+        </div>
+        <form class="slots" data-slots="comparison">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+foreach (['PHP', 'Java'] as $word) {
+    $position = strpos('PHP is fun', $word);
+
+    if ($position <select name="operator" aria-label="Blank 1"><option value="0">!=</option><option value="1">!==</option><option value="2">===</option></select> <select name="value" aria-label="Blank 2"><option value="0">false</option><option value="1">null</option><option value="2">1</option></select>) {
+        echo "$word: found\n";
+    } else {
+        echo "$word: missing\n";
+    }
+}</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            <code>strpos</code> returns <code>false</code> when nothing is found, but the position can also be 0. Only a
+            strict comparison tells the two apart.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </section>
+      <section class="lab-item" id="loop" aria-labelledby="loop-title" data-item="exercise:loop">
+        <div class="lab-text">
+          <p class="lab-topic">Loops</p>
+          <h2 id="loop-title">Count down</h2>
+          <p>Print <code>5 4 3 2 1 Launch!</code></p>
+          <p><a href="../learn/php/conditions-and-loops/">Read the lesson</a></p>
+        </div>
+        <form class="slots" data-slots="loop">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+for ($i = <select name="start" aria-label="Blank 1"><option value="0">1</option><option value="1">5</option><option value="2">6</option></select>; $i <select name="condition" aria-label="Blank 2"><option value="0">&gt; 0</option><option value="1">&gt;= 0</option><option value="2">&gt; 1</option></select>; <select name="step" aria-label="Blank 3"><option value="0">$i--</option><option value="1">$i -= 2</option></select>) {
+    echo $i, ' ';
+}
+
+echo 'Launch!';</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            The loop starts at 5, continues while the number is above 0 and takes away one each time.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </section>
+      <section class="lab-item" id="match" aria-labelledby="match-title" data-item="exercise:match">
+        <div class="lab-text">
+          <p class="lab-topic">Conditions</p>
+          <h2 id="match-title">Shipping costs</h2>
+          <p>An order of 50 euros ships for free. Print <code>Shipping: 0 EUR</code>.</p>
+          <p><a href="../learn/php/conditions-and-loops/">Read the lesson</a></p>
+        </div>
+        <form class="slots" data-slots="match">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+$order = 50;
+
+$shipping = match (<select name="subject" aria-label="Blank 1"><option value="0">$order</option><option value="1">true</option><option value="2">'free'</option></select>) {
+    $order <select name="limit" aria-label="Blank 2"><option value="0">&gt; 50</option><option value="1">&gt;= 50</option></select> =&gt; 0,
+    $order &gt;= 20 =&gt; 3,
+    default =&gt; 6,
+};
+
+echo "Shipping: $shipping EUR";</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            With <code>match (true)</code>, PHP uses the first arm whose condition is true. The limit itself must be
+            included.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </section>
+      <section class="lab-item" id="arrays" aria-labelledby="arrays-title" data-item="exercise:arrays">
+        <div class="lab-text">
+          <p class="lab-topic">Arrays</p>
+          <h2 id="arrays-title">Transform a list</h2>
+          <p>Print the names in capital letters and in alphabetical order: <code>ADA, GRACE, LINUS</code></p>
+          <p><a href="../learn/php/arrays-and-functions/">Read the lesson</a></p>
+        </div>
+        <form class="slots" data-slots="arrays">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+$names = ['Linus', 'Ada', 'Grace'];
+
+<select name="sort" aria-label="Blank 1"><option value="0">rsort</option><option value="1">sort</option><option value="2">array_unique</option></select>($names);
+$names = array_map(<select name="function" aria-label="Blank 2"><option value="0">'strtoupper'</option><option value="1">'strlen'</option><option value="2">'ucfirst'</option></select>, $names);
+
+echo implode(<select name="separator" aria-label="Blank 3"><option value="0">' '</option><option value="1">', '</option></select>, $names);</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            <code>sort</code> changes the array itself, while <code>array_map</code> returns a new one. That is why only
+            the second result is assigned.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </section>
+      <section class="lab-item" id="objects" aria-labelledby="objects-title" data-item="exercise:objects">
+        <div class="lab-text">
+          <p class="lab-topic">Object-oriented PHP</p>
+          <h2 id="objects-title">Protect the state</h2>
+          <p>
+            The counter must count two visits and refuse a change from outside. Print <code>Visits: 2, protected</code>.
+          </p>
+          <p><a href="../learn/php/object-oriented-php/">Read the lesson</a></p>
+        </div>
+        <form class="slots" data-slots="objects">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+class Counter
+{
+    <select name="visibility" aria-label="Blank 1"><option value="0">public</option><option value="1">private</option></select> int $visits = 0;
+
+    public function add(): void
+    {
+        <select name="change" aria-label="Blank 2"><option value="0">$visits++</option><option value="1">$this-&gt;visits++</option><option value="2">$this-&gt;visits = 1</option></select>;
+    }
+
+    public function total(): int
+    {
+        return $this-&gt;visits;
+    }
+}
+
+$counter = new Counter();
+$counter-&gt;add();
+$counter-&gt;add();
+
+try {
+    $counter-&gt;visits = 100;
+    $status = 'not protected';
+} catch (Error) {
+    $status = 'protected';
+}
+
+echo 'Visits: ', $counter-&gt;total(), ', ', $status;</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            <code>private</code> blocks access from outside. Inside a method you reach the property through
+            <code>$this</code>. Without it, you create a new local variable.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </section>
+      <section class="lab-item" id="null-safe" aria-labelledby="null-safe-title" data-item="exercise:null-safe">
+        <div class="lab-text">
+          <p class="lab-topic">Forms</p>
+          <h2 id="null-safe-title">Handle missing input</h2>
+          <p>The form was sent without a city. Print <code>[Ada] [unknown]</code> without any warnings.</p>
+          <p><a href="../learn/php/forms/">Read the lesson</a></p>
+        </div>
+        <form class="slots" data-slots="null-safe">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+$input = ['name' =&gt; '  Ada '];
+
+$name = <select name="clean" aria-label="Blank 1"><option value="0">strtolower</option><option value="1">trim</option><option value="2">ltrim</option></select>($input['name']);
+$city = $input['city'] <select name="operator" aria-label="Blank 2"><option value="0">??</option><option value="1">.</option><option value="2">?:</option></select> 'unknown';
+
+echo "[$name] [$city]";</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            <code>trim</code> removes spaces on both sides. <code>??</code> checks whether the key exists, while
+            <code>?:</code> reads it anyway and causes a warning.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </section>
+      <section class="lab-item" id="passwords" aria-labelledby="passwords-title" data-item="exercise:passwords">
+        <div class="lab-text">
+          <p class="lab-topic">Security</p>
+          <h2 id="passwords-title">Check a password</h2>
+          <p>
+            Hash the password when it is stored and verify it at sign-in. Print <code>Stored safely, welcome!</code>
+          </p>
+          <p><a href="../learn/php/security-fundamentals/">Read the lesson</a></p>
+        </div>
+        <form class="slots" data-slots="passwords">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+$password = 'correct horse battery';
+
+$stored = <select name="store" aria-label="Blank 1"><option value="0">$password</option><option value="1">md5($password)</option><option value="2">password_hash($password, PASSWORD_DEFAULT)</option></select>;
+echo str_starts_with($stored, '$') ? 'Stored safely, ' : 'Stored badly, ';
+
+echo <select name="check" aria-label="Blank 2"><option value="0">$password === $stored</option><option value="1">password_verify($password, $stored)</option></select> ? 'welcome!' : 'access denied.';</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            A salted hash is different every time, so you cannot compare it with <code>===</code>.
+            <code>password_verify</code> reads the salt from the hash and repeats the calculation.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </section>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/php-lab.json --></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security-preview.html -->
+  <title>From text to table | DevPath Lab</title>
+  <meta name="description" content="Present figures in a table that a screen reader can explain.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/data-table/">
+  <meta property="og:title" content="From text to table | DevPath Lab">
+  <meta property="og:description" content="Present figures in a table that a screen reader can explain.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/data-table/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-html" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-html" aria-hidden="true">H</span> Intermediate
+      </p>
+      <h1 data-item="challenge:data-table">From text to table</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          Turn these figures into a table with the caption "Visitors per month". The columns are Month, Visitors and
+          Sign-ups. Use column headers with <code>scope</code>, and make each month a row header.
+        </p>
+        <ul class="checks" aria-label="Goals">
+          <li data-check>Table has the right caption</li>
+          <li data-check>Three column headers with scope</li>
+          <li data-check>Two rows of data</li>
+          <li data-check>Each month is a row header</li>
+          <li data-check>Four data cells</li>
+        </ul>
+        <details>
+          <summary>Hint 1</summary>
+          <p>A table has this order: <code>caption</code>, <code>thead</code>, <code>tbody</code>.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p>Every row in the body has one <code>th</code> and two <code>td</code> elements.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One possible solution</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-html">&lt;table&gt;
+  &lt;caption&gt;Visitors per month&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Month&lt;/th&gt;
+      &lt;th scope="col"&gt;Visitors&lt;/th&gt;
+      &lt;th scope="col"&gt;Sign-ups&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;January&lt;/th&gt;
+      &lt;td&gt;1200&lt;/td&gt;
+      &lt;td&gt;80&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;February&lt;/th&gt;
+      &lt;td&gt;1450&lt;/td&gt;
+      &lt;td&gt;95&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+          </figure>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/centre-a-card/">Centre a card</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="Editor">
+        <div class="playground compact">
+          <div class="editors">
+            <div class="editor" data-editor="html">
+              <label for="html">HTML</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="html" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">Visitors per month
+
+January: 1200 visitors, 80 sign-ups
+February: 1450 visitors, 95 sign-ups</textarea>
+              </div>
+            </div>
+            <div class="editor" data-editor="css">
+              <label for="css">CSS</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="css" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">table {
+  border-collapse: collapse;
+  font-family: system-ui, sans-serif;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid #c5cbc8;
+}
+</textarea>
+              </div>
+            </div>
+            <p class="note" id="editor-help">
+              Tab indents the code. To leave an editor with the keyboard, press Escape and then Tab.
+            </p>
+          </div>
+          <div class="preview">
+            <div class="preview-bar">
+              <span>Preview</span>
+              <output class="preview-size"></output>
+            </div>
+            <div class="preview-frame"><iframe title="Preview of your code" sandbox="allow-same-origin"></iframe></div>
+          </div>
+        </div>
+        <div class="slots-foot">
+          <button type="button" class="button" id="check">Check solution</button>
+          <button type="button" class="button button-quiet" id="reset">Start over</button>
+          <p role="status" class="slots-status"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/data-table.json --></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "prepared-query",
+  "type": "slots",
+  "answer": "1,1",
+  "results": {
+    "0,0": "Attack: 2\nAda: 1\n",
+    "0,1": "Fatal error: Uncaught PDOException: SQLSTATE[HY000]: General error: 25 column index out of range on line 11\n",
+    "1,0": "Attack: 0\nAda: 0\n",
+    "1,1": "Attack: 0\nAda: 1\n"
+  }
+}

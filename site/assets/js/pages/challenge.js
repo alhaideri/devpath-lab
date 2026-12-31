@@ -19,7 +19,7 @@ function finish() {
 
 const types = {
   slots() {
-    connectSlotForm(document.querySelector('[data-slots]'), challenge.exercise, finish);
+    connectSlotForm(document.querySelector('[data-slots]'), challenge, finish);
   },
 
   shell() {
@@ -40,12 +40,12 @@ const types = {
   web() {
     const status = document.querySelector('.slots-status');
     const key = `draft.${challenge.id}`;
-    const original = { html: challenge.html, css: challenge.css };
-    const workspace = createWorkspace(document.querySelector('.playground'), () => {
+        const workspace = createWorkspace(document.querySelector('.playground'), () => {
       setPreference(key, JSON.stringify(workspace.getCode()));
       setStatus(status, '', null);
     });
 
+    const original = workspace.getCode();
     let draft = original;
     try {
       draft = { ...original, ...JSON.parse(getPreference(key)) };

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Selectors and properties (CSS) | DevPath Lab</title>
+  <meta name="description" content="Target elements precisely and understand the cascade, specificity and inheritance.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/css/selectors-and-properties/">
+  <meta property="og:title" content="Selectors and properties (CSS) | DevPath Lab">
+  <meta property="og:description" content="Target elements precisely and understand the cascade, specificity and inheritance.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/css/selectors-and-properties/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-css" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-css" aria-hidden="true">C</span> <a href="../../../learn/css/">CSS</a> <span>Stop 1 of
+        7</span>
+      </p>
+      <h1>Selectors and properties</h1>
+      <p>Target elements precisely and understand the cascade, specificity and inheritance.</p>
+      <p class="field-meta">
+        <span>Beginner</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="css/selectors-and-properties" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Write class, attribute and state selectors</li>
+            <li>Work out which rule wins</li>
+            <li>Tell inherited properties from others</li>
+          </ul>
+        </section>
+        <section aria-labelledby="a-rule-has-two-parts">
+          <h2 id="a-rule-has-two-parts">A rule has two parts</h2>
+          <p>
+            A <strong>selector</strong> chooses elements. The <strong>declarations</strong> between the braces set their
+            properties. These selectors cover most daily work:
+          </p>
+          <ul>
+            <li><code>p</code> selects every element of that type</li>
+            <li><code>.card</code> selects every element with that class</li>
+            <li><code>.card h2</code> selects headings anywhere inside a card</li>
+            <li><code>.card &gt; h2</code> selects only direct children</li>
+            <li><code>[type="email"]</code> selects by attribute</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Common selectors</span>
+              <a href="../../../playground/?load=css/selectors-and-properties/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Common selectors"><code class="language-css">.card {
+  padding: 16px;
+  border: 1px solid #d5dad8;
+}
+
+.card &gt; h2 {
+  margin-top: 0;
+  color: #1763c0;
+}
+
+.card a[href^="https"] {
+  font-weight: 700;
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="states-and-positions">
+          <h2 id="states-and-positions">States and positions</h2>
+          <p>
+            Pseudo-classes start with one colon and describe a state or a position, for example <code>:hover</code>,
+            <code>:focus-visible</code>, <code>:checked</code> or <code>:nth-child(even)</code>. Pseudo-elements start
+            with two colons and style a part of an element, for example <code>::before</code> or <code>::marker</code>.
+          </p>
+          <p>
+            <code>:is()</code> shortens long lists of selectors, and <code>:has()</code> selects an element by what it
+            contains.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Pseudo-classes at work</span>
+              <a href="../../../playground/?load=css/selectors-and-properties/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Pseudo-classes at work"><code class="language-css">li:nth-child(even) {
+  background: #f2f4f3;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-thickness: 3px;
+}
+
+/* A label whose checkbox is ticked */
+label:has(:checked) {
+  text-decoration: line-through;
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="which-rule-wins">
+          <h2 id="which-rule-wins">Which rule wins?</h2>
+          <p>
+            When two rules set the same property on the same element, the browser compares their
+            <strong>specificity</strong>. Think of three columns: ids, classes and element names. A higher number in an
+            earlier column always wins. If the result is equal, the rule that comes last wins.
+          </p>
+          <ul>
+            <li><code>p</code> counts as 0, 0, 1</li>
+            <li><code>.lead</code> counts as 0, 1, 0</li>
+            <li><code>.card p.lead</code> counts as 0, 2, 1</li>
+            <li><code>#main p</code> counts as 1, 0, 1</li>
+          </ul>
+          <p>
+            Some properties, such as <code>color</code> and <code>font-family</code>, are also
+            <strong>inherited</strong> by child elements. Others, such as <code>border</code> and <code>padding</code>,
+            are not. An inherited value loses against any rule that matches the element directly.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">The paragraph is green</span>
+              <a href="../../../playground/?load=css/selectors-and-properties/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="The paragraph is green"><code class="language-css">/* 0, 1, 0: wins, even though it comes first */
+.lead {
+  color: #1a7446;
+}
+
+/* 0, 0, 1 */
+p {
+  color: #c23b14;
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Winning with !important</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">.button {
+  color: white !important;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">.toolbar .button {
+  color: white;
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              The next person who needs to override this also has to use <code>!important</code>. Find out which rule
+              wins and why, then adjust the selector.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Selectors that copy the HTML structure</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">body main div ul li a {
+  color: #1763c0;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">.menu-link {
+  color: #1763c0;
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Long selectors break as soon as the HTML changes, and they are hard to override.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Style a task list</h2>
+          <p>Style the list with selectors only. Do not add any classes to the HTML.</p>
+          <ol>
+            <li>Give every second item a light background.</li>
+            <li>Remove the bottom border from the last item only.</li>
+            <li>Cross out the text of tasks whose checkbox is ticked.</li>
+            <li>Give links a thicker underline on hover and on keyboard focus.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=css/selectors-and-properties/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              You need <code>:nth-child(even)</code>, <code>:last-child</code>, <code>:has(:checked)</code> and
+              <code>:is(:hover, :focus-visible)</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-css">.tasks li:nth-child(even) {
+  background: #f2f4f3;
+}
+
+.tasks li:last-child {
+  border-bottom: 0;
+}
+
+.tasks label:has(:checked) {
+  text-decoration: line-through;
+}
+
+.tasks a:is(:hover, :focus-visible) {
+  text-decoration-thickness: 3px;
+}</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="css/selectors-and-properties">
+            <fieldset data-question="0">
+              <legend><span class="quiz-number">Question 1 of 3</span>Which selector is the most specific?</legend>
+              <label><input type="radio" name="q0" value="0" data-correct><span>#menu a</span></label>
+              <label><input type="radio" name="q0" value="1"><span>.menu .item a</span></label>
+              <label><input type="radio" name="q0" value="2"><span>nav ul li a</span></label>
+              <label><input type="radio" name="q0" value="3"><span>.menu a:hover</span></label>
+              <p class="quiz-why" hidden>One id beats any number of classes and element names.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>What does <code>.card &gt; p</code> select?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>All paragraphs inside a card</span></label>
+              <label><input type="radio" name="q1" value="1"><span>Cards that contain a paragraph</span></label>
+              <label><input type="radio" name="q1" value="2"><span>The first paragraph of a card</span></label>
+              <label><input type="radio" name="q1" value="3" data-correct><span>Paragraphs that are direct children of a card</span></label>
+              <p class="quiz-why" hidden>The <code>&gt;</code> sign limits the match to direct children.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>Two rules have the same specificity. Which one applies?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>The first one</span></label>
+              <label><input type="radio" name="q2" value="1"><span>The longer one</span></label>
+              <label><input type="radio" name="q2" value="2" data-correct><span>The last one</span></label>
+              <label><input type="radio" name="q2" value="3"><span>Neither of them</span></label>
+              <p class="quiz-why" hidden>
+                When specificity is equal, the order in the stylesheet decides and the last rule wins.
+              </p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:css/selectors-and-properties" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="next" href="../../../learn/css/box-model/"><small>Next stop</small>The box model</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#a-rule-has-two-parts">A rule has two parts</a></li>
+          <li><a href="#states-and-positions">States and positions</a></li>
+          <li><a href="#which-rule-wins">Which rule wins?</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

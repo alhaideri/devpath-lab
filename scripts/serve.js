@@ -2,21 +2,20 @@
  * Development server without dependencies. Builds the site and rebuilds it when a file changes.
  * Usage: npm run dev [port]
  */
-import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { watch } from 'node:fs';
+import { readFileSync, watch } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import config from '../site.config.js';
-import { ROOT } from './content.js';
+import { ROOT, build } from './build.js';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml',
 };
 const DIST = join(ROOT, 'dist');
-const BASE = new URL(config.url).pathname;
+const { homepage } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const BASE = new URL(homepage).pathname;
 
 /** Serve dist/ in the same folder as on GitHub Pages. Resolves with the address of the site. */
 export const startServer = (port = 0) => new Promise((resolve) => {
@@ -40,14 +39,19 @@ export const startServer = (port = 0) => new Promise((resolve) => {
 });
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  // A new process reads changed templates again. Modules in this process are cached.
-  const rebuild = () => spawnSync(process.execPath, [join(ROOT, 'scripts/build.js')], { stdio: 'inherit' });
+  const rebuild = () => {
+    try {
+      console.log(`Built ${build()} pages`);
+    } catch (error) {
+      console.error(error.message);
+    }
+  };
   rebuild();
   const { url } = await startServer(Number(process.argv[2] ?? process.env.PORT ?? 8000));
   console.log(url);
 
   let timer;
-  for (const folder of ['content', 'site', 'templates']) {
+  for (const folder of ['site', 'partials', 'data']) {
     watch(join(ROOT, folder), { recursive: true }, () => {
       clearTimeout(timer);
       timer = setTimeout(rebuild, 150);

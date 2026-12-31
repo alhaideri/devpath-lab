@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Transitions and animations (CSS) | DevPath Lab</title>
+  <meta name="description" content="Add motion that explains a change, performs well and respects user preferences.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/css/transitions-and-animations/">
+  <meta property="og:title" content="Transitions and animations (CSS) | DevPath Lab">
+  <meta property="og:description" content="Add motion that explains a change, performs well and respects user preferences.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/css/transitions-and-animations/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-css" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-css" aria-hidden="true">C</span> <a href="../../../learn/css/">CSS</a> <span>Stop 6 of
+        7</span>
+      </p>
+      <h1>Transitions and animations</h1>
+      <p>Add motion that explains a change, performs well and respects user preferences.</p>
+      <p class="field-meta">
+        <span>Advanced</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="css/transitions-and-animations" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Animate a change of state</li>
+            <li>Write keyframes</li>
+            <li>Keep motion smooth and optional</li>
+          </ul>
+        </section>
+        <section aria-labelledby="transitions">
+          <h2 id="transitions">Transitions</h2>
+          <p>
+            A transition animates the change between two values. Something has to trigger the change, such as
+            <code>:hover</code>, <code>:checked</code> or a new class.
+          </p>
+          <p>
+            Define the transition on the <strong>normal</strong> state, not on the hover state. It then runs in both
+            directions. Between 120 and 250 milliseconds feels quick without being abrupt.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A button that responds</span>
+              <a href="../../../playground/?load=css/transitions-and-animations/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A button that responds"><code class="language-css">.button {
+  padding: 12px 20px;
+  color: white;
+  background: #1763c0;
+  border: 0;
+  transition: background-color 150ms ease-out,
+              transform 150ms ease-out;
+}
+
+.button:hover {
+  background: #0f4a94;
+}
+
+.button:active {
+  transform: translateY(2px);
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="keyframe-animations">
+          <h2 id="keyframe-animations">Keyframe animations</h2>
+          <p>
+            An animation runs without a trigger and can have several steps. Name it with <code>@keyframes</code> and
+            attach it with the <code>animation</code> property.
+          </p>
+          <p>
+            <code>animation-fill-mode: both</code> applies the first frame before the animation starts and keeps the
+            last one after it ends. In the shorthand, simply write <code>both</code>.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A loading indicator</span>
+              <a href="../../../playground/?load=css/transitions-and-animations/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A loading indicator"><code class="language-css">@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 5px solid #dfeafa;
+  border-top-color: #1763c0;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="smooth-and-considerate">
+          <h2 id="smooth-and-considerate">Smooth and considerate</h2>
+          <p>
+            Animate <code>transform</code> and <code>opacity</code> whenever you can. The browser can move a finished
+            picture around on the graphics card. Properties such as <code>width</code>, <code>top</code> or
+            <code>margin</code> force it to calculate the layout again for every frame.
+          </p>
+          <p>
+            Large movements make some people dizzy or unwell. They can switch on "reduce motion" in their system
+            settings, and your page should respect that.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Motion only for those who want it</span>
+              <a href="../../../playground/?load=css/transitions-and-animations/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Motion only for those who want it"><code class="language-css">.panel {
+  padding: 24px;
+  background: #dfeafa;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  .panel {
+    animation: rise 400ms ease-out both;
+  }
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Transitioning everything</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">.card {
+  transition: all 1s;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">.card {
+  transition: transform 180ms ease-out;
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              <code>all</code> also animates properties you did not think of, and a full second feels slow. Name what
+              should move.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Animating the position</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">.menu.open {
+  left: 0;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">.menu.open {
+  transform: translateX(0);
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Changing <code>left</code> triggers layout work on every frame. A transform looks the same and stays
+              smooth.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Animate a toggle switch</h2>
+          <p>Turn a checkbox into a switch whose knob slides when it is clicked.</p>
+          <ol>
+            <li>Move the knob to the right when the checkbox is checked. Use <code>transform</code>.</li>
+            <li>Change the background colour of the switch at the same time.</li>
+            <li>Add transitions of 160 milliseconds for both changes.</li>
+            <li>Switch the transitions off for people who prefer reduced motion.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=css/transitions-and-animations/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              The checkbox itself is the track and its <code>::before</code> is the knob. Select the active state with
+              <code>.switch:checked::before</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-css">.switch {
+  transition: background-color 160ms ease-out;
+}
+
+.switch::before {
+  transition: transform 160ms ease-out;
+}
+
+.switch:checked {
+  background: #1a7446;
+}
+
+.switch:checked::before {
+  transform: translateX(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::before {
+    transition: none;
+  }
+}</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="css/transitions-and-animations">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>Which pair of properties is the cheapest to animate?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>width and height</span></label>
+              <label><input type="radio" name="q0" value="1"><span>top and left</span></label>
+              <label><input type="radio" name="q0" value="2"><span>margin and padding</span></label>
+              <label><input type="radio" name="q0" value="3" data-correct><span>transform and opacity</span></label>
+              <p class="quiz-why" hidden>
+                They do not change the layout, so the browser can animate them on the graphics card.
+              </p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>You only define a transition on
+                <code>.button:hover</code>. What happens when the pointer leaves?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>It animates back</span></label>
+              <label><input type="radio" name="q1" value="1"><span>It stays in the hover state</span></label>
+              <label><input type="radio" name="q1" value="2" data-correct><span>It jumps back at once</span></label>
+              <label><input type="radio" name="q1" value="3"><span>The transition is ignored</span></label>
+              <p class="quiz-why" hidden>The normal state has no transition, so the way back is not animated.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>What does <code>prefers-reduced-motion: reduce</code>
+                tell you?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>The device is slow</span></label>
+              <label><input type="radio" name="q2" value="1" data-correct><span>The person asked their system for less motion</span></label>
+              <label><input type="radio" name="q2" value="2"><span>The battery is low</span></label>
+              <label><input type="radio" name="q2" value="3"><span>The browser cannot animate</span></label>
+              <p class="quiz-why" hidden>It reflects a setting that people choose, often for health reasons.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:css/transitions-and-animations" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/css/responsive-design/"><small>Previous stop</small>Responsive design</a>
+            <a rel="next" href="../../../learn/css/custom-properties/"><small>Next stop</small>Custom properties and themes</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#transitions">Transitions</a></li>
+          <li><a href="#keyframe-animations">Keyframe animations</a></li>
+          <li><a href="#smooth-and-considerate">Smooth and considerate</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

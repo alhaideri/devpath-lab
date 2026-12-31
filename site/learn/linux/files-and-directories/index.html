@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Files and directories (Linux &amp; Bash) | DevPath Lab</title>
+  <meta name="description" content="Move around the file system and create, copy, move and delete files with care.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/linux/files-and-directories/">
+  <meta property="og:title" content="Files and directories (Linux &amp; Bash) | DevPath Lab">
+  <meta property="og:description" content="Move around the file system and create, copy, move and delete files with care.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/linux/files-and-directories/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-linux" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-linux" aria-hidden="true">L</span> <a href="../../../learn/linux/">Linux &amp; Bash</a>
+        <span>Stop 2 of 9</span>
+      </p>
+      <h1>Files and directories</h1>
+      <p>Move around the file system and create, copy, move and delete files with care.</p>
+      <p class="field-meta">
+        <span>Beginner</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="linux/files-and-directories" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Use absolute and relative paths</li>
+            <li>Create, copy, move and delete files</li>
+            <li>Work safely with wildcards</li>
+          </ul>
+        </section>
+        <section aria-labelledby="one-tree-for-everything">
+          <h2 id="one-tree-for-everything">One tree for everything</h2>
+          <p>
+            Linux has a single directory tree that starts at <code>/</code>, the root. These places are good to know:
+          </p>
+          <ul>
+            <li><code>/home</code> holds the personal files of users</li>
+            <li><code>/etc</code> holds configuration files</li>
+            <li><code>/var</code> holds data that changes, such as logs</li>
+            <li><code>/tmp</code> holds temporary files</li>
+          </ul>
+          <p>
+            An <strong>absolute</strong> path starts with <code>/</code> and works from everywhere. A
+            <strong>relative</strong> path starts from the current directory. One dot means "here", two dots mean "one
+            level up".
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Moving around</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Moving around"><code class="language-bash">$ cd /var/log
+$ pwd
+/var/log
+$ cd ..
+$ pwd
+/var
+$ cd ~
+$ cd -
+/var</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="creating-and-copying">
+          <h2 id="creating-and-copying">Creating and copying</h2>
+          <p>
+            <code>mkdir</code> creates a directory, and with <code>-p</code> it also creates missing parents.
+            <code>touch</code> creates an empty file. <code>cp</code> copies, and for directories it needs
+            <code>-r</code> (recursive). <code>mv</code> moves a file and is also how you rename one.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A small project</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A small project"><code class="language-bash">$ mkdir -p website/css
+$ touch website/index.html
+$ cp website/index.html website/about.html
+$ mv website/about.html website/contact.html
+$ ls website
+contact.html  css  index.html
+$ cp -r website website-backup</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="deleting-is-final">
+          <h2 id="deleting-is-final">Deleting is final</h2>
+          <p>
+            <code>rm</code> deletes files at once. There is no recycle bin. <code>rmdir</code> removes empty directories
+            only, and <code>rm -r</code> removes a directory with everything in it.
+          </p>
+          <p>
+            Use <code>rm -i</code> to confirm every file, and look at the list with <code>ls</code> before you delete
+            with a wildcard.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Look first, then delete</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Look first, then delete"><code class="language-bash">$ ls website-backup
+contact.html  css  index.html
+$ rm website-backup/contact.html
+$ rm -r website-backup</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="wildcards">
+          <h2 id="wildcards">Wildcards</h2>
+          <p>
+            The shell replaces wildcards with matching file names <strong>before</strong> the command runs.
+            <code>*</code> stands for any number of characters and <code>?</code> for exactly one. Braces create several
+            words at once.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Many files at once</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Many files at once"><code class="language-bash">$ touch page1.html page2.html style.css
+$ echo *.html
+page1.html page2.html
+$ mkdir -p project/{docs,src,tests}
+$ ls project
+docs  src  tests</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>A space in the wrong place</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">rm -r temp *</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">rm -r temp*</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              The first command deletes <code>temp</code> and then everything else in the directory. Check the wildcard
+              with <code>ls temp*</code> first.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Overwriting a file with cp or mv</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">mv draft.txt report.txt</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">mv -i draft.txt report.txt</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              If <code>report.txt</code> exists, its content is lost without a warning. The option <code>-i</code> asks
+              first.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Organise a project</h2>
+          <p>Create a clean folder structure in the terminal simulator.</p>
+          <ol>
+            <li>
+              Create the directories <code>shop/src</code>, <code>shop/tests</code> and <code>shop/docs</code> with one
+              command.
+            </li>
+            <li>Create an empty file <code>shop/README.md</code>.</li>
+            <li>Copy the file to <code>shop/docs/intro.md</code>.</li>
+            <li>Rename <code>shop/tests</code> to <code>shop/checks</code>, then delete it.</li>
+          </ol>
+          <p><a class="button" href="../../../terminal/">Open the terminal simulator</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>Braces help with the first step, and <code>rmdir</code> is enough for an empty directory.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-bash">mkdir -p shop/{src,tests,docs}
+touch shop/README.md
+cp shop/README.md shop/docs/intro.md
+mv shop/tests shop/checks
+rmdir shop/checks</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="linux/files-and-directories">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>You are in <code>/home/learner/docs</code>. Where does
+                <code>cd ../photos</code> take you?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>/home/learner/docs/photos</span></label>
+              <label><input type="radio" name="q0" value="1"><span>/photos</span></label>
+              <label><input type="radio" name="q0" value="2"><span>/home/photos</span></label>
+              <label><input type="radio" name="q0" value="3" data-correct><span>/home/learner/photos</span></label>
+              <p class="quiz-why" hidden>
+                Two dots go up to <code>/home/learner</code>, and from there you enter <code>photos</code>.
+              </p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>How do you rename <code>a.txt</code> to
+                <code>b.txt</code>?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>rename a.txt</span></label>
+              <label><input type="radio" name="q1" value="1"><span>cp a.txt b.txt</span></label>
+              <label><input type="radio" name="q1" value="2" data-correct><span>mv a.txt b.txt</span></label>
+              <label><input type="radio" name="q1" value="3"><span>touch b.txt</span></label>
+              <p class="quiz-why" hidden>Moving a file to a new name in the same directory renames it.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>What does <code>mkdir -p a/b/c</code> do when
+                <code>a</code> does not exist?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>It shows an error</span></label>
+              <label><input type="radio" name="q2" value="1" data-correct><span>It creates a, b and c</span></label>
+              <label><input type="radio" name="q2" value="2"><span>It creates only c</span></label>
+              <label><input type="radio" name="q2" value="3"><span>It asks for confirmation</span></label>
+              <p class="quiz-why" hidden>The option <code>-p</code> creates all missing parent directories.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:linux/files-and-directories" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/linux/terminal-fundamentals/"><small>Previous stop</small>Terminal fundamentals</a>
+            <a rel="next" href="../../../learn/linux/viewing-and-searching/"><small>Next stop</small>Viewing and searching text</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#one-tree-for-everything">One tree for everything</a></li>
+          <li><a href="#creating-and-copying">Creating and copying</a></li>
+          <li><a href="#deleting-is-final">Deleting is final</a></li>
+          <li><a href="#wildcards">Wildcards</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

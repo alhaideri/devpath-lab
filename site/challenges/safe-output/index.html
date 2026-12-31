@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Stop the script | DevPath Lab</title>
+  <meta name="description" content="Print a comment from a visitor without letting it run as code.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/safe-output/">
+  <meta property="og:title" content="Stop the script | DevPath Lab">
+  <meta property="og:description" content="Print a comment from a visitor without letting it run as code.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/safe-output/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-php" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-php" aria-hidden="true">P</span> Intermediate
+      </p>
+      <h1 data-item="challenge:safe-output">Stop the script</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          A visitor tries to inject a script through a comment. Choose the function and the flag so that the output
+          shows the comment as harmless text and also escapes both kinds of quotes.
+        </p>
+        <details>
+          <summary>Hint 1</summary>
+          <p>You want to turn special characters into entities, not the other way round.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p>The name of the flag says that it covers all quotes.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <ul>
+            <li>Blank 1: <code>htmlspecialchars</code></li>
+            <li>Blank 2: <code>ENT_QUOTES</code></li>
+          </ul>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/prepared-query/">Close the SQL hole</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="PHP Lab">
+        <form class="slots" data-slots="safe-output">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+$comment = "&lt;script&gt;alert('hi')&lt;/script&gt;";
+
+$safe = <select name="function" aria-label="Blank 1"><option value="0">htmlspecialchars</option><option value="1">html_entity_decode</option></select>($comment, <select name="flag" aria-label="Blank 2"><option value="0">ENT_NOQUOTES</option><option value="1">ENT_COMPAT</option><option value="2">ENT_QUOTES</option></select>);
+
+echo '&lt;p title="' . $safe . '"&gt;';</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            <code>htmlspecialchars</code> with <code>ENT_QUOTES</code> replaces <code>&lt;</code>, <code>&gt;</code>,
+            <code>&amp;</code> and both kinds of quotes. This has been the default since PHP 8.1, and it does no harm to
+            write it down.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/safe-output.json --></script>
+</body>
+</html>

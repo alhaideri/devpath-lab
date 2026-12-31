@@ -6,7 +6,7 @@ export function connectSlotForm(form, exercise, onSolved) {
   const status = form.querySelector('.slots-status');
   const output = form.querySelector('.code-output');
   const explanation = form.querySelector('.explanation');
-  const selects = Object.keys(exercise.slots).map((name) => form.elements[name]);
+  const selects = [...form.querySelectorAll('select')];
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

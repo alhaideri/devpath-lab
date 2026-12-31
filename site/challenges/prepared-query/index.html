@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Close the SQL hole | DevPath Lab</title>
+  <meta name="description" content="Compare a query built from text with a prepared statement.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/prepared-query/">
+  <meta property="og:title" content="Close the SQL hole | DevPath Lab">
+  <meta property="og:description" content="Compare a query built from text with a prepared statement.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/prepared-query/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-php" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-php" aria-hidden="true">P</span> Advanced
+      </p>
+      <h1 data-item="challenge:prepared-query">Close the SQL hole</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          An attacker enters <code>x' OR '1'='1</code> as the email address. Complete the code so that the attack finds
+          nobody and Ada can still be found. The output must be <code>Attack: 0</code> followed by <code>Ada: 1</code>.
+        </p>
+        <details>
+          <summary>Hint 1</summary>
+          <p><code>prepare()</code> alone does not help if the input is already part of the SQL text.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p>A question mark is a placeholder. Its value is passed when you execute the statement.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <ul>
+            <li>Blank 1: <code>?</code></li>
+            <li>Blank 2: <code>[$email]</code></li>
+          </ul>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/clean-up/">Clean up a project</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="PHP Lab">
+        <form class="slots" data-slots="prepared-query">
+          <figure class="code">
+            <figcaption><span class="code-title">exercise.php</span></figcaption>
+            <pre><code class="language-php">&lt;?php
+
+$db = new PDO('sqlite::memory:');
+$db-&gt;exec('CREATE TABLE users (email TEXT)');
+$db-&gt;exec("INSERT INTO users VALUES ('ada@example.com'), ('sam@example.com')");
+
+$inputs = ['Attack' =&gt; "x' OR '1'='1", 'Ada' =&gt; 'ada@example.com'];
+
+foreach ($inputs as $label =&gt; $email) {
+    $statement = $db-&gt;prepare("SELECT * FROM users WHERE email = <select name="value" aria-label="Blank 1"><option value="0">'$email'</option><option value="1">?</option></select>");
+    $statement-&gt;execute(<select name="data" aria-label="Blank 2"><option value="0">[]</option><option value="1">[$email]</option></select>);
+
+    echo $label, ': ', count($statement-&gt;fetchAll()), "\n";
+}</code></pre>
+          </figure>
+          <div class="slots-foot">
+            <button type="submit" class="button">Run code</button>
+            <p role="status" class="slots-status"></p>
+          </div>
+          <div class="code-output" hidden>
+            <span>Output</span>
+            <pre><samp></samp></pre>
+          </div>
+          <p class="explanation" hidden>
+            With a placeholder, the database treats the input as a plain value. No user has the strange address of the
+            attacker, and Ada is found as usual.
+          </p>
+          <noscript>
+            <p>This exercise needs JavaScript.</p>
+          </noscript>
+        </form>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/prepared-query.json --></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
  *        npm run check -- URL      checks a published copy
  */
 import assert from 'node:assert/strict';
-import { build, renderSite } from './build.js';
+import { build, pageNames } from './build.js';
 import { launchChrome } from './chrome.js';
 import { loadContent } from './content.js';
 import { startServer } from './serve.js';
@@ -17,7 +17,7 @@ const address = (path) => new URL(path, base).href;
 const chrome = await launchChrome();
 
 const SIZES = [[375, 812], [768, 1024], [1440, 900]];
-const paths = [...renderSite().keys()].filter((name) => name.endsWith('index.html')).map((name) => name.replace(/index\.html$/, ''));
+const paths = pageNames().filter((name) => name.endsWith('index.html')).map((name) => name.replace(/index\.html$/, ''));
 
 /* Every page: no errors, and nothing wider than the screen */
 
@@ -56,10 +56,10 @@ const features = {
     };
     await page.click('[data-quiz] button');
     assert.match(await page.text('.quiz-result'), /Answer question 1/);
-    await choose(({ answer, options }) => (answer + 1) % options.length);
+    await choose(({ answers: [answer], options }) => (answer + 1) % options.length);
     assert.match(await page.text('.quiz-result'), /^0 of/);
     await page.click('[data-quiz] button');
-    await choose(({ answer }) => answer);
+    await choose(({ answers: [answer] }) => answer);
     assert.match(await page.text('.quiz-result'), /are correct\.$/);
     await page.click('[data-complete]');
     await page.click('.bookmark');
@@ -105,9 +105,8 @@ const features = {
     await page.click('[data-width="phone"]');
     await page.waitFor(() => document.querySelector('.preview-size').textContent === '375 px wide');
 
-    const lesson = content.lessons.find(({ id }) => id === 'css/grid');
-    await page.goto(address(`playground/?load=${lesson.id}/exercise`));
-    assert.equal(await page.run(() => document.getElementById('html').value), lesson.exercise.starter.html);
+    await page.goto(address('playground/?load=css/grid/exercise'));
+    assert.equal(await page.run(() => document.getElementById('html').value), content.examples['css/grid/exercise'].html.join('\n'));
     assert.ok(await inPreview('body'));
     page.problems = [];
   },
@@ -118,7 +117,7 @@ const features = {
       await page.click(`[data-mission="${id}"] > summary`);
       await page.waitFor((name) => document.querySelector('.terminal-screen').textContent.includes(`Mission started: ${name}`), title);
       await page.click('.terminal-line input');
-      for (const line of solution.join('\n').split('\n')) {
+      for (const line of solution.source.split('\n')) {
         await page.type(line);
         await page.press('Enter');
       }
@@ -156,21 +155,20 @@ const features = {
   async 'PHP Lab: wrong and right choices show the recorded output'(page) {
     await page.goto(address('php-lab/'));
     for (const { id, slots, results, answer } of content.exercises) {
-      const names = Object.keys(slots);
       const run = async (key) => {
-        await page.run((form, list, values) => list.forEach((name, index) => {
-          const select = document.querySelector(`[data-slots="${form}"]`).elements[name];
+        await page.run((form, values) => document.querySelectorAll(`[data-slots="${form}"] select`).forEach((select, index) => {
           select.value = values[index];
           select.dispatchEvent(new Event('change', { bubbles: true }));
-        }), id, names, key.split(','));
+        }), id, key.split(','));
         await page.click(`[data-slots="${id}"] button[type="submit"]`);
         return page.run((form) => {
           const element = document.querySelector(`[data-slots="${form}"]`);
           return [element.querySelector('samp').textContent, element.querySelector('.slots-status').textContent];
         }, id);
       };
-      const [output, status] = await run(names.map(() => 0).join(','));
-      assert.equal(output, results[names.map(() => 0).join(',')] || '(no output)', id);
+      const first = slots.map(() => 0).join(',');
+      const [output, status] = await run(first);
+      assert.equal(output, results[first] || '(no output)', id);
       assert.match(status, /Not yet/, id);
       assert.deepEqual(await run(answer), [results[answer], 'Correct.'], id);
     }
@@ -186,20 +184,19 @@ const features = {
         await page.click('#check');
         await page.waitFor(() => /goals reached/.test(document.querySelector('.slots-status').textContent));
         assert.equal(await solved(), false, challenge.id);
-        for (const [language, source] of Object.entries(challenge.solution)) {
-          await page.run((id, text) => {
-            const area = document.getElementById(id);
-            area.value = text;
-            area.dispatchEvent(new Event('input'));
-          }, language, source);
-        }
+        const { lang, source } = challenge.solution;
+        await page.run((id, text) => {
+          const area = document.getElementById(id);
+          area.value = text;
+          area.dispatchEvent(new Event('input'));
+        }, lang, source);
         await page.click('#check');
         await page.waitFor(() => /[Gg]oals reached/.test(document.querySelector('.slots-status').textContent));
         const missing = await page.run(() => [...document.querySelectorAll('[data-check]:not(.is-met)')].map((item) => item.textContent));
         assert.deepEqual(missing, [], challenge.id);
       } else if (challenge.type === 'shell') {
         await page.click('.terminal-line input');
-        for (const line of challenge.solution.shell.split('\n')) {
+        for (const line of challenge.solution.source.split('\n')) {
           assert.equal(await page.run(() => document.querySelectorAll('[data-check]').length === document.querySelectorAll('.is-met').length), false);
           if (await solved()) break;
           await page.type(line);
@@ -207,9 +204,9 @@ const features = {
           if (await solved()) break;
         }
       } else {
-        await page.run((names, values) => names.forEach((name, index) => {
-          document.querySelector('[data-slots]').elements[name].value = values[index];
-        }), Object.keys(challenge.slots), challenge.answer.split(','));
+        await page.run((values) => document.querySelectorAll('[data-slots] select').forEach((select, index) => {
+          select.value = values[index];
+        }), challenge.answer.split(','));
         await page.click('[data-slots] button');
       }
       assert.equal(await solved(), true, challenge.id);

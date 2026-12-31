@@ -27,7 +27,17 @@ An interactive website for learning HTML, CSS, PHP and Linux/Bash, from the firs
 
 ## How it is built
 
-The site is static: HTML, CSS and vanilla JavaScript, with **no framework, no npm packages, no server and no database**. A small Node.js script turns JSON content into complete HTML pages. Progress stays in the LocalStorage of the visitor's browser.
+The site is static: HTML, CSS and vanilla JavaScript, with **no framework, no npm packages, no server and no database**. Every page is a hand-editable HTML file in [`site/`](site), written with semantic elements, and four stylesheets in [`site/assets/css/`](site/assets/css) contain the whole design. JavaScript is used only for what HTML and CSS cannot do: the terminal, the editors, the quizzes and saved progress. Progress stays in the LocalStorage of the visitor's browser.
+
+The only build step copies `site/` and fills in the parts that all pages share, such as the menu ([`scripts/build.js`](scripts/build.js), about 50 lines).
+
+| Folder | Content |
+|---|---|
+| [`site/`](site) | All pages, stylesheets, browser scripts and images |
+| [`partials/`](partials) | Menu, footer and the shared part of the head |
+| [`data/`](data) | Data for scripts: playground examples, goals and recorded PHP output |
+| [`scripts/`](scripts) | Build, development server and tools |
+| [`tests/`](tests) | Tests for `node --test` |
 
 Some parts that were interesting to solve:
 
@@ -54,7 +64,7 @@ Open <http://localhost:8000/devpath-lab/>. The site is rebuilt when you change a
 |---|---|
 | `npm run dev` | Builds the site and serves it at port 8000 |
 | `npm run build` | Writes the finished site to `dist/` |
-| `npm test` | Tests the content, the shell, the code examples and the generated pages |
+| `npm test` | Tests the content, the shell, the code examples and the finished pages |
 | `npm run check` | Opens every page in headless Chrome at three sizes and uses every feature |
 | `npm run check -- URL` | Does the same with a published copy |
 | `npm run record` | Records the PHP Lab output again after a change |
@@ -64,7 +74,7 @@ PHP 8.2 or newer with `pdo_sqlite` is optional. Without it, the tests that run P
 
 ## Publish your own copy
 
-1. Fork the repository and change the addresses in [`site.config.js`](site.config.js).
+1. Fork the repository and replace `https://alhaideri.github.io/devpath-lab/` with your address in `site/`, `partials/` and `package.json`. Do the same with `/devpath-lab/` in `site/404.html`.
 2. Under **Settings > Pages**, choose **GitHub Actions** as the source.
 3. Push to `main`. The [workflow](.github/workflows/site.yml) tests the site and publishes it.
 
@@ -72,7 +82,9 @@ PHP 8.2 or newer with `pdo_sqlite` is optional. Without it, the tests that run P
 
 ## Add or change content
 
-Everything that is taught lives in [`content/`](content). Long texts are lists of lines. A new lesson needs one file in `content/lessons/<path>/` and one entry in `content/tracks.json`. Run `npm test` afterwards. It finds missing parts, wrong output and broken links.
+To change a lesson, edit its page, for example [`site/learn/css/grid/index.html`](site/learn/css/grid/index.html). The quiz is part of the page: `data-correct` marks the right answer.
+
+For a new lesson, copy an existing page and add the lesson to the page of its path, the landing page, `partials/header.html`, `site/sitemap.xml` and `site/assets/js/catalog.js`. Run `npm test` afterwards. It finds missing entries, wrong output and broken links.
 
 ## License
 

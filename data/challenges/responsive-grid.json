@@ -1,0 +1,34 @@
+{
+  "id": "responsive-grid",
+  "type": "web",
+  "checks": [
+    {
+      "type": "style",
+      "selector": ".grid",
+      "property": "display",
+      "equals": "grid"
+    },
+    {
+      "type": "source",
+      "in": "css",
+      "matches": "repeat\\(\\s*auto-(fill|fit)\\s*,\\s*minmax\\(\\s*(120px|min\\(120px\\s*,\\s*100%\\))\\s*,\\s*1fr\\s*\\)\\s*\\)"
+    },
+    {
+      "type": "style",
+      "selector": ".grid",
+      "property": "column-gap",
+      "equals": "16px"
+    },
+    {
+      "type": "spans",
+      "selector": ".wide",
+      "compare": ".grid article:nth-child(3)",
+      "columns": 2
+    },
+    {
+      "type": "source",
+      "in": "css",
+      "excludes": "@media"
+    }
+  ]
+}

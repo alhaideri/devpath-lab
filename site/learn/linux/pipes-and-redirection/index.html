@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Pipes and redirection (Linux &amp; Bash) | DevPath Lab</title>
+  <meta name="description" content="Save output to files and connect commands so each one does a single job.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/linux/pipes-and-redirection/">
+  <meta property="og:title" content="Pipes and redirection (Linux &amp; Bash) | DevPath Lab">
+  <meta property="og:description" content="Save output to files and connect commands so each one does a single job.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/linux/pipes-and-redirection/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-linux" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-linux" aria-hidden="true">L</span> <a href="../../../learn/linux/">Linux &amp; Bash</a>
+        <span>Stop 5 of 9</span>
+      </p>
+      <h1>Pipes and redirection</h1>
+      <p>Save output to files and connect commands so each one does a single job.</p>
+      <p class="field-meta">
+        <span>Intermediate</span> <span>25 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="linux/pipes-and-redirection" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Send output to a file</li>
+            <li>Separate errors from results</li>
+            <li>Build a pipeline step by step</li>
+          </ul>
+        </section>
+        <section aria-labelledby="three-streams">
+          <h2 id="three-streams">Three streams</h2>
+          <p>
+            Every command has one input and two outputs: standard input (0), standard output (1) and standard error (2).
+            Normally both outputs appear on the screen, but you can send each of them somewhere else.
+          </p>
+          <ul>
+            <li><code>&gt;</code> writes output to a file and <strong>replaces</strong> its content</li>
+            <li><code>&gt;&gt;</code> adds output to the end of a file</li>
+            <li><code>2&gt;</code> redirects error messages</li>
+            <li><code>&lt;</code> reads input from a file</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Saving output</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Saving output"><code class="language-bash">$ echo "First line" &gt; log.txt
+$ echo "Second line" &gt;&gt; log.txt
+$ cat log.txt
+First line
+Second line
+$ cat missing.txt 2&gt; errors.txt
+$ cat errors.txt
+cat: missing.txt: No such file or directory</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="pipes">
+          <h2 id="pipes">Pipes</h2>
+          <p>
+            A pipe, <code>|</code>, connects the output of one command to the input of the next. This is the great idea
+            of Unix: small programs that each do one job well, joined into something powerful.
+          </p>
+          <p>Build a pipeline one step at a time. Run the first command, look at the result, then add the next.</p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Which addresses visit most often?</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Which addresses visit most often?"><code class="language-bash">$ cut -d ' ' -f 1 logs/access.log | sort | uniq -c | sort -rn
+      6 203.0.113.5
+      4 198.51.100.7
+      2 192.0.2.44</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="a-toolbox-for-text">
+          <h2 id="a-toolbox-for-text">A toolbox for text</h2>
+          <ul>
+            <li>
+              <code>sort</code> sorts lines. Use <code>-n</code> for numbers and <code>-r</code> for reverse order
+            </li>
+            <li>
+              <code>uniq</code> removes repeated lines that follow each other, so sort first. <code>-c</code> counts
+              them
+            </li>
+            <li>
+              <code>cut</code> picks columns: <code>-d</code> sets the separator and <code>-f</code> the number of the
+              column
+            </li>
+            <li><code>tr</code> replaces or deletes characters</li>
+            <li><code>sed 's/old/new/g'</code> replaces text</li>
+            <li><code>tee</code> writes to a file and passes the text on at the same time</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Small transformations</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Small transformations"><code class="language-bash">$ echo "HTML CSS PHP" | tr ' ' '\n' | sort
+CSS
+HTML
+PHP
+$ echo "version 1.0" | sed 's/1.0/2.0/'
+version 2.0</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="success-and-failure">
+          <h2 id="success-and-failure">Success and failure</h2>
+          <p>
+            Each command ends with an exit code. Zero means success, and any other number means that something went
+            wrong. The variable <code>$?</code> holds the last one.
+          </p>
+          <ul>
+            <li><code>a &amp;&amp; b</code> runs <code>b</code> only when <code>a</code> succeeded</li>
+            <li><code>a || b</code> runs <code>b</code> only when <code>a</code> failed</li>
+            <li><code>a ; b</code> always runs both</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Chaining commands</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Chaining commands"><code class="language-bash">$ mkdir build &amp;&amp; echo "Created"
+Created
+$ cat missing.txt 2&gt; /dev/null || echo "File not found"
+File not found</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Reading and writing the same file</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">sort names.txt &gt; names.txt</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">sort names.txt &gt; sorted.txt &amp;&amp; mv sorted.txt names.txt</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>The shell empties the file before <code>sort</code> starts, so all names are lost.</p>
+          </section>
+          <section class="mistake">
+            <h3>Using uniq without sort</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">cut -d , -f 2 orders.csv | uniq</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">cut -d , -f 2 orders.csv | sort | uniq</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p><code>uniq</code> only compares neighbouring lines. Equal lines that are apart remain.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Create a report</h2>
+          <p>Turn the web server log into a short report with a pipeline.</p>
+          <ol>
+            <li>Take the last column of <code>logs/access.log</code>, which is the status code.</li>
+            <li>Count how often each code occurs, with the most frequent one first.</li>
+            <li>Save the result in <code>report.txt</code>.</li>
+            <li>Add a last line that says "Report finished", but only if the pipeline succeeded.</li>
+          </ol>
+          <p><a class="button" href="../../../terminal/">Open the terminal simulator</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>The columns are separated by spaces and the status is column 4.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-bash">cut -d ' ' -f 4 logs/access.log | sort | uniq -c | sort -rn &gt; report.txt &amp;&amp; echo "Report finished" &gt;&gt; report.txt
+cat report.txt</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="linux/pipes-and-redirection">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>What is the difference between <code>&gt;</code> and
+                <code>&gt;&gt;</code>?
+              </legend>
+              <label><input type="radio" name="q0" value="0" data-correct><span><code>&gt;</code> replaces the file, <code>&gt;&gt;</code> adds to it</span></label>
+              <label><input type="radio" name="q0" value="1"><span>There is none</span></label>
+              <label><input type="radio" name="q0" value="2"><span><code>&gt;</code> adds to the file, <code>&gt;&gt;</code> replaces it</span></label>
+              <label><input type="radio" name="q0" value="3"><span><code>&gt;&gt;</code> is for errors</span></label>
+              <p class="quiz-why" hidden>One arrow starts the file again. Two arrows continue at the end.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>When does <code>b</code> run in <code>a || b</code>?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>Always</span></label>
+              <label><input type="radio" name="q1" value="1"><span>When a succeeds</span></label>
+              <label><input type="radio" name="q1" value="2"><span>Never</span></label>
+              <label><input type="radio" name="q1" value="3" data-correct><span>When a fails</span></label>
+              <p class="quiz-why" hidden>It is an "or": the second command is the alternative.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>What does <code>2&gt; /dev/null</code> do?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>It runs the command twice</span></label>
+              <label><input type="radio" name="q2" value="1"><span>It deletes the output file</span></label>
+              <label><input type="radio" name="q2" value="2" data-correct><span>It hides error messages</span></label>
+              <label><input type="radio" name="q2" value="3"><span>It saves the errors</span></label>
+              <p class="quiz-why" hidden>
+                Stream 2 carries the errors, and <code>/dev/null</code> throws away everything it receives.
+              </p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:linux/pipes-and-redirection" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/linux/permissions/"><small>Previous stop</small>File permissions</a>
+            <a rel="next" href="../../../learn/linux/processes/"><small>Next stop</small>Process management</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#three-streams">Three streams</a></li>
+          <li><a href="#pipes">Pipes</a></li>
+          <li><a href="#a-toolbox-for-text">A toolbox for text</a></li>
+          <li><a href="#success-and-failure">Success and failure</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

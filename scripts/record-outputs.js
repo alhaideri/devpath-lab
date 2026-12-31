@@ -1,10 +1,12 @@
 /*
- * Runs every combination of the PHP Lab exercises with PHP and stores the output in the content files.
+ * Runs every combination of the PHP Lab exercises with PHP and stores the output in data/.
+ * The code and its options are read from the HTML pages.
  * Usage: npm run record   (set PHP_BIN if php is not on the PATH)
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, joinLines } from './content.js';
+import { ROOT } from './build.js';
+import { loadContent } from './content.js';
 import { combinations, fillSlots } from '../site/assets/js/lib/slots.js';
 import { phpAvailable, runPhp } from './php.js';
 
@@ -13,17 +15,24 @@ if (!phpAvailable()) {
   process.exit(1);
 }
 
-for (const name of ['exercises', 'challenges']) {
-  const file = join(ROOT, 'content', `${name}.json`);
-  const items = JSON.parse(readFileSync(file, 'utf8'));
-  for (const [id, item] of Object.entries(items)) {
-    if (!item.slots) continue;
-    const { code } = joinLines(item);
-    item.results = Object.fromEntries(
-      combinations(item.slots).map((key) => [key, runPhp(fillSlots(code, item.slots, key))]),
-    );
-    const solutions = Object.values(item.results).filter((output) => output === item.results[item.answer]).length;
-    console.log(`${id}: ${Object.keys(item.results).length} combinations, ${solutions} with the right output`);
-  }
-  writeFileSync(file, `${JSON.stringify(items, null, 2)}\n`);
+function record({ id, code, slots, answer }) {
+  const results = Object.fromEntries(combinations(slots).map((key) => [key, runPhp(fillSlots(code, slots, key))]));
+  const solutions = Object.values(results).filter((output) => output === results[answer]).length;
+  console.log(`${id}: ${Object.keys(results).length} combinations, ${solutions} with the right output`);
+  return results;
+}
+
+function update(name, change) {
+  const file = join(ROOT, 'data', `${name}.json`);
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  change(data);
+  writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+}
+
+const { exercises, challenges } = loadContent();
+update('php-lab', (data) => {
+  for (const exercise of exercises) data[exercise.id].results = record(exercise);
+});
+for (const challenge of challenges.filter(({ type }) => type === 'slots')) {
+  update(`challenges/${challenge.id}`, (data) => { data.results = record(challenge); });
 }

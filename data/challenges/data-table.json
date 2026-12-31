@@ -1,0 +1,31 @@
+{
+  "id": "data-table",
+  "type": "web",
+  "checks": [
+    {
+      "type": "text",
+      "selector": "table > caption",
+      "includes": "Visitors per month"
+    },
+    {
+      "type": "count",
+      "selector": "thead th[scope=\"col\"]",
+      "equals": 3
+    },
+    {
+      "type": "count",
+      "selector": "tbody tr",
+      "equals": 2
+    },
+    {
+      "type": "count",
+      "selector": "tbody th[scope=\"row\"]",
+      "equals": 2
+    },
+    {
+      "type": "count",
+      "selector": "tbody td",
+      "equals": 4
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Dashboard | DevPath Lab</title>
+  <meta name="description" content="Your progress, quiz results and badges, saved in your own browser.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/dashboard/">
+  <meta property="og:title" content="Dashboard | DevPath Lab">
+  <meta property="og:description" content="Your progress, quiz results and badges, saved in your own browser.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/dashboard/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../assets/js/pages/dashboard.js"></script>
+</head>
+<body class="app" data-root="../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head">
+      <h1>Dashboard</h1>
+      <p>Everything here is saved in this browser only. Nothing is sent to a server.</p>
+    </header>
+    <noscript>
+      <p>The dashboard needs JavaScript to read your progress.</p>
+    </noscript>
+    <section class="next-card" aria-labelledby="next-title">
+      <div>
+        <h2 id="next-title">Continue learning</h2>
+        <p class="next-lesson" data-next-title></p>
+        <p data-next-meta></p>
+      </div>
+      <a class="button" data-continue href="../learn/html/elements-and-attributes/">Start with HTML</a>
+    </section>
+    <dl class="figures">
+      <div>
+        <dt>Lessons</dt>
+        <dd data-figure="lessons"></dd>
+      </div>
+      <div>
+        <dt>Quizzes with full marks</dt>
+        <dd data-figure="quizzes"></dd>
+      </div>
+      <div>
+        <dt>Practice solved</dt>
+        <dd data-figure="practice"></dd>
+      </div>
+      <div>
+        <dt>Day streak</dt>
+        <dd data-figure="streak"></dd>
+      </div>
+    </dl>
+    <div class="dash">
+      <section aria-labelledby="dash-paths">
+        <h2 id="dash-paths">Paths</h2>
+        <ul class="dash-paths">
+          <li class="line-html">
+            <a href="../learn/html/"><span class="sign line-html" aria-hidden="true">H</span>HTML</a>
+            <div class="meter" data-track-meter="html">
+              <progress max="7" value="0" aria-label="HTML progress"></progress>
+              <span></span>
+            </div>
+          </li>
+          <li class="line-css">
+            <a href="../learn/css/"><span class="sign line-css" aria-hidden="true">C</span>CSS</a>
+            <div class="meter" data-track-meter="css">
+              <progress max="7" value="0" aria-label="CSS progress"></progress>
+              <span></span>
+            </div>
+          </li>
+          <li class="line-php">
+            <a href="../learn/php/"><span class="sign line-php" aria-hidden="true">P</span>PHP</a>
+            <div class="meter" data-track-meter="php">
+              <progress max="9" value="0" aria-label="PHP progress"></progress>
+              <span></span>
+            </div>
+          </li>
+          <li class="line-linux">
+            <a href="../learn/linux/"><span class="sign line-linux" aria-hidden="true">L</span>Linux &amp; Bash</a>
+            <div class="meter" data-track-meter="linux">
+              <progress max="9" value="0" aria-label="Linux &amp; Bash progress"></progress>
+              <span></span>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="dash-activity">
+        <h2 id="dash-activity">Last 12 weeks</h2>
+        <div class="activity" role="img" data-activity></div>
+        <p class="note" data-activity-summary></p>
+      </section>
+      <section aria-labelledby="dash-quizzes">
+        <h2 id="dash-quizzes">Recent quizzes</h2>
+        <ul class="quiz-list" data-quizzes></ul>
+      </section>
+      <section class="dash-wide" aria-labelledby="dash-badges">
+        <h2 id="dash-badges">Badges</h2>
+        <ul class="badges">
+          <li class="badge" data-badge="first-stop">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#flag"></use></svg></span>
+            <div>
+              <h3>First stop</h3>
+              <p>Complete your first lesson.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="regular">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#route"></use></svg></span>
+            <div>
+              <h3>Regular traveller</h3>
+              <p>Complete 10 lessons.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="explorer">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#compass"></use></svg></span>
+            <div>
+              <h3>Explorer</h3>
+              <p>Complete a lesson in every learning path.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="html-line">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#html"></use></svg></span>
+            <div>
+              <h3>HTML complete</h3>
+              <p>Complete all HTML lessons.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="css-line">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#css"></use></svg></span>
+            <div>
+              <h3>CSS complete</h3>
+              <p>Complete all CSS lessons.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="php-line">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#php"></use></svg></span>
+            <div>
+              <h3>PHP complete</h3>
+              <p>Complete all PHP lessons.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="linux-line">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#linux"></use></svg></span>
+            <div>
+              <h3>Linux complete</h3>
+              <p>Complete all Linux and Bash lessons.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="full-marks">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#check"></use></svg></span>
+            <div>
+              <h3>Full marks</h3>
+              <p>Answer every question of a quiz correctly.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="quiz-expert">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#star"></use></svg></span>
+            <div>
+              <h3>Quiz expert</h3>
+              <p>Get full marks in 10 quizzes.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="problem-solver">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#puzzle"></use></svg></span>
+            <div>
+              <h3>Problem solver</h3>
+              <p>Solve 5 coding challenges.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="shell-operator">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#terminal"></use></svg></span>
+            <div>
+              <h3>Shell operator</h3>
+              <p>Complete all terminal missions.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="lab-assistant">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#flask"></use></svg></span>
+            <div>
+              <h3>Lab assistant</h3>
+              <p>Solve all PHP Lab exercises.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="three-days">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#calendar"></use></svg></span>
+            <div>
+              <h3>On a roll</h3>
+              <p>Learn on 3 days in a row.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+          <li class="badge" data-badge="builder">
+            <span class="badge-art"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#hammer"></use></svg></span>
+            <div>
+              <h3>Builder</h3>
+              <p>Finish a final project.</p>
+              <p class="badge-state"></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="dash-wide data-tools" aria-labelledby="dash-data">
+        <h2 id="dash-data">Preferences and data</h2>
+        <div class="setting">
+          <label for="theme-choice">Theme</label>
+          <select id="theme-choice">
+            <option value="system">Same as my system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="setting">
+          <p>Move your progress to another browser, or keep a copy.</p>
+          <button type="button" class="button button-quiet" id="export">Export progress</button>
+          <button type="button" class="button button-quiet" id="import">Import progress</button>
+          <input type="file" id="import-file" accept="application/json,.json" aria-label="Progress file" hidden>
+        </div>
+        <div class="setting">
+          <p>Delete all lessons, results, bookmarks and badges from this browser.</p>
+          <button type="button" class="button button-quiet" id="reset">Delete progress</button>
+        </div>
+      </section>
+    </div>
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+      <h2 id="reset-title">Delete all progress?</h2>
+      <p>
+        This removes your lessons, quiz results, bookmarks and badges from this browser. You cannot undo it. Export your
+        progress first if you want to keep a copy.
+      </p>
+      <form method="dialog">
+        <button class="button button-line" value="cancel">Keep my progress</button>
+        <button class="button button-danger" value="delete">Delete progress</button>
+      </form>
+    </dialog>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

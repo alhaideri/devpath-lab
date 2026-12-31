@@ -1,6 +1,6 @@
 /* Small helpers for the page. */
 
-/** The JSON that the build script added to this page. */
+/** The data for the script of this page. The build script adds it from data/. */
 export const readPageData = () => JSON.parse(document.getElementById('page-data').textContent);
 
 /** Show a short message. Screen readers announce it, because the container is a live region. */

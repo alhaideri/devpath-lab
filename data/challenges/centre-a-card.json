@@ -1,0 +1,27 @@
+{
+  "id": "centre-a-card",
+  "type": "web",
+  "checks": [
+    {
+      "type": "centred",
+      "selector": ".card",
+      "within": ".stage"
+    },
+    {
+      "type": "width",
+      "selector": ".card",
+      "equals": 200
+    },
+    {
+      "type": "width",
+      "selector": ".stage",
+      "property": "height",
+      "equals": 260
+    },
+    {
+      "type": "source",
+      "in": "css",
+      "excludes": "position\\s*:\\s*absolute|margin[\\w-]*\\s*:[^;]*\\dpx"
+    }
+  ]
+}

@@ -4,14 +4,14 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { build } from './build.js';
+import { ROOT, build } from './build.js';
 import { launchChrome } from './chrome.js';
-import { ROOT, catalogOf, loadContent } from './content.js';
+import { loadContent } from './content.js';
 import { startServer } from './serve.js';
+import { catalog } from '../site/assets/js/catalog.js';
 import { dayOf, emptyState, newAchievements } from '../site/assets/js/lib/progress.js';
 
 const content = loadContent();
-const catalog = catalogOf(content);
 
 /** Example progress, so the dashboard shows what it looks like in use. */
 function exampleState() {

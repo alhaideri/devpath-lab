@@ -11,5 +11,6 @@ Some conventions:
 
 - Content is written in short, clear English. Every new command, attribute or function is explained the first time it appears.
 - Code examples must work. The output of PHP examples and terminal sessions is tested.
+- Pages are plain HTML in `site/`. Use semantic elements, and JavaScript only when HTML and CSS cannot do it.
 - After changing a PHP Lab exercise, run `npm run record`.
 - The project has no dependencies, and that should stay so.

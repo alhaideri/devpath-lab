@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>DevPath Lab: Learn HTML, CSS, PHP and Linux</title>
+  <meta name="description" content="A free interactive platform with 32 lessons, a code playground, a Linux terminal simulator, challenges and portfolio projects. No account needed.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/">
+  <meta property="og:title" content="DevPath Lab: Learn HTML, CSS, PHP and Linux">
+  <meta property="og:description" content="A free interactive platform with 32 lessons, a code playground, a Linux terminal simulator, challenges and portfolio projects. No account needed.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="./assets/js/pages/terminal.js"></script>
+</head>
+<body class="landing" data-root="./">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Learn web development from first tag to finished project</h1>
+        <p>Four paths, 32 lessons, and tools to practise in your browser. Free, with no account.</p>
+        <p class="hero-actions">
+          <a class="button" data-continue href="./learn/html/elements-and-attributes/">Start with HTML</a>
+          <a class="button button-line" href="./learn/">Compare the paths</a>
+        </p>
+      </div>
+      <div class="map" role="group" aria-label="Map of all lessons">
+        <div class="map-zones" aria-hidden="true">
+          <span>Beginner</span>
+          <span>Intermediate</span>
+          <span>Advanced</span>
+        </div>
+        <svg class="map-fan" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+          <path class="line-html" d="M0 200 C60 200 40 50 100 50"/>
+          <path class="line-css" d="M0 200 C60 200 40 150 100 150"/>
+          <path class="line-php" d="M0 200 C60 200 40 250 100 250"/>
+          <path class="line-linux" d="M0 200 C60 200 40 350 100 350"/>
+        </svg>
+        <svg class="map-fan map-join" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+          <path class="line-html" d="M0 50 C60 50 40 200 100 200"/>
+          <path class="line-css" d="M0 150 C60 150 40 200 100 200"/>
+          <path class="line-php" d="M0 250 C60 250 40 200 100 200"/>
+          <path class="line-linux" d="M0 350 C60 350 40 200 100 200"/>
+        </svg>
+        <section class="map-line line-html">
+          <h2><a href="./learn/html/"><span class="sign line-html" aria-hidden="true">H</span><span>HTML</span></a></h2>
+          <ol>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:html/elements-and-attributes">
+                  <a href="./learn/html/elements-and-attributes/">Elements and attributes</a>
+                </li>
+                <li class="map-stop" data-item="lesson:html/links-and-images">
+                  <a href="./learn/html/links-and-images/">Links and images</a>
+                </li>
+                <li class="map-stop" data-item="lesson:html/lists-and-tables">
+                  <a href="./learn/html/lists-and-tables/">Lists and tables</a>
+                </li>
+              </ol>
+            </li>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:html/semantic-html">
+                  <a href="./learn/html/semantic-html/">Semantic HTML</a>
+                </li>
+                <li class="map-stop" data-item="lesson:html/forms">
+                  <a href="./learn/html/forms/">Forms and validation</a>
+                </li>
+              </ol>
+            </li>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:html/accessibility">
+                  <a href="./learn/html/accessibility/">Accessibility</a>
+                </li>
+                <li class="map-stop" data-item="lesson:html/native-interactive">
+                  <a href="./learn/html/native-interactive/">Native interactive elements</a>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </section>
+        <section class="map-line line-css">
+          <h2><a href="./learn/css/"><span class="sign line-css" aria-hidden="true">C</span><span>CSS</span></a></h2>
+          <ol>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:css/selectors-and-properties">
+                  <a href="./learn/css/selectors-and-properties/">Selectors and properties</a>
+                </li>
+                <li class="map-stop" data-item="lesson:css/box-model">
+                  <a href="./learn/css/box-model/">The box model</a>
+                </li>
+              </ol>
+            </li>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:css/flexbox"><a href="./learn/css/flexbox/">Flexbox</a></li>
+                <li class="map-stop" data-item="lesson:css/grid"><a href="./learn/css/grid/">Grid</a></li>
+                <li class="map-stop" data-item="lesson:css/responsive-design">
+                  <a href="./learn/css/responsive-design/">Responsive design</a>
+                </li>
+              </ol>
+            </li>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:css/transitions-and-animations">
+                  <a href="./learn/css/transitions-and-animations/">Transitions and animations</a>
+                </li>
+                <li class="map-stop" data-item="lesson:css/custom-properties">
+                  <a href="./learn/css/custom-properties/">Custom properties and themes</a>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </section>
+        <section class="map-line line-php">
+          <h2><a href="./learn/php/"><span class="sign line-php" aria-hidden="true">P</span><span>PHP</span></a></h2>
+          <ol>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:php/variables-and-types">
+                  <a href="./learn/php/variables-and-types/">Variables and data types</a>
+                </li>
+                <li class="map-stop" data-item="lesson:php/conditions-and-loops">
+                  <a href="./learn/php/conditions-and-loops/">Conditions and loops</a>
+                </li>
+                <li class="map-stop" data-item="lesson:php/arrays-and-functions">
+                  <a href="./learn/php/arrays-and-functions/">Arrays and functions</a>
+                </li>
+              </ol>
+            </li>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:php/forms"><a href="./learn/php/forms/">Handling forms</a></li>
+                <li class="map-stop" data-item="lesson:php/sessions">
+                  <a href="./learn/php/sessions/">Sessions and cookies</a>
+                </li>
+                <li class="map-stop" data-item="lesson:php/object-oriented-php">
+                  <a href="./learn/php/object-oriented-php/">Object-oriented PHP</a>
+                </li>
+              </ol>
+            </li>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:php/databases-with-pdo">
+                  <a href="./learn/php/databases-with-pdo/">Databases with PDO</a>
+                </li>
+                <li class="map-stop" data-item="lesson:php/crud"><a href="./learn/php/crud/">CRUD operations</a></li>
+                <li class="map-stop" data-item="lesson:php/security-fundamentals">
+                  <a href="./learn/php/security-fundamentals/">Security fundamentals</a>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </section>
+        <section class="map-line line-linux">
+          <h2>
+            <a href="./learn/linux/"><span class="sign line-linux" aria-hidden="true">L</span><span>Linux &amp; Bash</span></a>
+          </h2>
+          <ol>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:linux/terminal-fundamentals">
+                  <a href="./learn/linux/terminal-fundamentals/">Terminal fundamentals</a>
+                </li>
+                <li class="map-stop" data-item="lesson:linux/files-and-directories">
+                  <a href="./learn/linux/files-and-directories/">Files and directories</a>
+                </li>
+                <li class="map-stop" data-item="lesson:linux/viewing-and-searching">
+                  <a href="./learn/linux/viewing-and-searching/">Viewing and searching text</a>
+                </li>
+              </ol>
+            </li>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:linux/permissions">
+                  <a href="./learn/linux/permissions/">File permissions</a>
+                </li>
+                <li class="map-stop" data-item="lesson:linux/pipes-and-redirection">
+                  <a href="./learn/linux/pipes-and-redirection/">Pipes and redirection</a>
+                </li>
+                <li class="map-stop" data-item="lesson:linux/processes">
+                  <a href="./learn/linux/processes/">Process management</a>
+                </li>
+              </ol>
+            </li>
+            <li class="map-zone">
+              <ol>
+                <li class="map-stop" data-item="lesson:linux/networking">
+                  <a href="./learn/linux/networking/">Networking commands</a>
+                </li>
+                <li class="map-stop" data-item="lesson:linux/bash-basics">
+                  <a href="./learn/linux/bash-basics/">Bash scripting basics</a>
+                </li>
+                <li class="map-stop" data-item="lesson:linux/bash-automation">
+                  <a href="./learn/linux/bash-automation/">Bash automation</a>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </section>
+        <a class="map-end" href="./projects/"><span>Final projects</span></a>
+      </div>
+    </section>
+    <section class="band band-ink" aria-labelledby="try-terminal">
+      <div class="band-inner split">
+        <div>
+          <h2 id="try-terminal">A Linux shell you cannot break</h2>
+          <p>
+            This terminal is a simulator with its own files, processes and network. It supports pipes, redirection,
+            permissions and Bash scripts, and it never leaves your browser.
+          </p>
+          <p><a class="button button-light" href="./terminal/">Start a terminal mission</a></p>
+        </div>
+        <div class="terminal" data-terminal data-intro="Try: ls, cat documents/notes.txt or ps aux">
+          <div class="terminal-bar">
+            <span>learner@devpath</span>
+            <button type="button" data-terminal-reset>Reset</button>
+          </div>
+          <div class="terminal-screen" role="log" aria-label="Terminal demo output" tabindex="0">
+            <noscript>The terminal simulator needs JavaScript.</noscript>
+          </div>
+          <form class="terminal-line">
+            <label><span class="terminal-prompt">~$</span><span class="visually-hidden">Command</span> <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></label>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="practice">
+      <div class="band-inner">
+        <h2 id="practice">Practise what you read</h2>
+        <ul class="tools">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="./assets/img/icons.svg#code"></use></svg>
+            <h3><a href="./playground/">Playground</a></h3>
+            <p>Write HTML and CSS with a live preview at desktop, tablet and phone width.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="./assets/img/icons.svg#flask"></use></svg>
+            <h3><a href="./php-lab/">PHP Lab</a></h3>
+            <p>Complete real PHP code and see what each choice prints, warnings included.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="./assets/img/icons.svg#puzzle"></use></svg>
+            <h3><a href="./challenges/">Challenges</a></h3>
+            <p>Solve realistic problems that are checked at once, with hints and solutions.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="./assets/img/icons.svg#book"></use></svg>
+            <h3><a href="./cheatsheets/">Cheat sheets</a></h3>
+            <p>Search syntax and commands for all four paths, and copy them with one click.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="band band-panel" aria-labelledby="projects">
+      <div class="band-inner">
+        <h2 id="projects">End each path with a project you can show</h2>
+        <ul class="project-strip">
+          <li class="line-html">
+            <span class="sign line-html" aria-hidden="true">H</span>
+            <h3><a href="./projects/html/">Accessible event website</a></h3>
+            <p>7 requirements, about 6 hours</p>
+          </li>
+          <li class="line-css">
+            <span class="sign line-css" aria-hidden="true">C</span>
+            <h3><a href="./projects/css/">Responsive product page</a></h3>
+            <p>7 requirements, about 10 hours</p>
+          </li>
+          <li class="line-php">
+            <span class="sign line-php" aria-hidden="true">P</span>
+            <h3><a href="./projects/php/">Task manager with accounts</a></h3>
+            <p>7 requirements, about 20 hours</p>
+          </li>
+          <li class="line-linux">
+            <span class="sign line-linux" aria-hidden="true">L</span>
+            <h3><a href="./projects/linux/">Automated backup and health check</a></h3>
+            <p>7 requirements, about 8 hours</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

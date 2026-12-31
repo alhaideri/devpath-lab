@@ -2,7 +2,9 @@ import { buildDocument, createWorkspace } from '../editor.js';
 import { getPreference, setPreference } from '../store.js';
 import { readPageData, showToast } from '../ui.js';
 
-const { snippets } = readPageData();
+// Each example is a list of lines, because JSON has no line breaks in texts.
+const snippets = Object.fromEntries(Object.entries(readPageData())
+  .map(([id, { html, css }]) => [id, { html: html.join('\n'), css: css.join('\n') }]));
 const picker = document.getElementById('snippet');
 const widths = document.querySelectorAll('[data-width]');
 

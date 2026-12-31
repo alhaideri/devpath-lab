@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { describe, test } from 'node:test';
-import { renderSite } from '../scripts/build.js';
-import { ROOT } from '../scripts/content.js';
-import config from '../site.config.js';
+import { ROOT, pageNames, renderPage } from '../scripts/build.js';
+import { parseHtml } from '../scripts/html.js';
 
-const files = renderSite();
-const pages = [...files].filter(([name]) => name.endsWith('.html'));
-const base = new URL(config.url).pathname;
+const { homepage } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const files = new Map(pageNames().map((name) => [name, renderPage(name)]));
+const pages = [...files];
+const documents = new Map(pages.map(([name, body]) => [name, parseHtml(body)]));
+const base = new URL(homepage).pathname;
 const SITE = join(ROOT, 'site');
 const listFiles = (directory) => readdirSync(directory, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name));
@@ -34,12 +35,49 @@ test('every page has a title, a description, one h1 and no skipped heading level
   }
 });
 
-test('ids are unique and every reference to an id works', () => {
+test('every page is well-formed, with one main element and no placeholder left', () => {
   for (const [name, body] of pages) {
-    const ids = [...body.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+    assert.equal(documents.get(name).all('main').length, 1, name);
+    assert.doesNotMatch(body, /<!-- include|\{\{root/, name);
+  }
+});
+
+test('addresses in the head, the links to the root and the sitemap are right', () => {
+  const sitemap = readFileSync(join(SITE, 'sitemap.xml'), 'utf8');
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, address]) => address);
+  const addresses = pages.map(([name]) => homepage + name.replace(/index\.html$/, '')).filter((address) => !address.endsWith('404.html'));
+  assert.deepEqual(listed.sort(), addresses.sort());
+  for (const [name, body] of pages) {
+    const address = homepage + name.replace(/index\.html$/, '');
+    assert.ok(body.includes(`<link rel="canonical" href="${address}">`), name);
+    assert.ok(body.includes(`<meta property="og:url" content="${address}">`), name);
+    const root = name === '404.html' ? base : '../'.repeat(name.split('/').length - 1) || './';
+    assert.ok(body.includes(`data-root="${root}"`), name);
+    for (const property of ['title', 'description']) {
+      const value = new RegExp(`<meta property="og:${property}" content="([^"]+)">`).exec(body)[1];
+      assert.ok(body.includes(property === 'title' ? `<title>${value}</title>` : `<meta name="description" content="${value}">`), `${name}: ${property}`);
+    }
+  }
+});
+
+test('the menu marks the open page and its section', () => {
+  const marked = (name) => [...files.get(name).split('</nav>')[0].matchAll(/<a href="([^"]+)" aria-current="(\w+)"/g)].map(([, link, value]) => `${link} ${value}`);
+  assert.deepEqual(marked('index.html'), []);
+  assert.deepEqual(marked('learn/index.html'), ['../learn/ page']);
+  assert.deepEqual(marked('learn/css/index.html'), ['../../learn/css/ page']);
+  assert.deepEqual(marked('learn/css/grid/index.html'), ['../../../learn/css/ true', '../../../learn/css/grid/ page']);
+  assert.deepEqual(marked('projects/php/index.html'), ['../../projects/ true']);
+});
+
+test('ids are unique and every reference to an id works', () => {
+  const references = ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'popovertarget'];
+  for (const [name, document] of documents) {
+    const ids = document.all('[id]').map(({ attributes }) => attributes.id);
     assert.equal(new Set(ids).size, ids.length, `${name}: ${ids.filter((id, index) => ids.indexOf(id) !== index)}`);
-    for (const [, list] of body.matchAll(/\s(?:for|aria-labelledby|aria-describedby|aria-controls|popovertarget)="([^"]+)"/g)) {
-      for (const id of list.split(' ')) assert.ok(ids.includes(id), `${name}: #${id}`);
+    for (const reference of references) {
+      for (const { attributes } of document.all(`[${reference}]`)) {
+        for (const id of attributes[reference].split(' ')) assert.ok(ids.includes(id), `${name}: #${id}`);
+      }
     }
   }
 });
@@ -47,43 +85,47 @@ test('ids are unique and every reference to an id works', () => {
 test('all internal links, scripts, styles and icons exist', () => {
   const icons = readFileSync(join(SITE, 'assets/img/icons.svg'), 'utf8');
   let count = 0;
-  for (const [name, body] of pages) {
-    // Code examples contain links as escaped text, so only real attributes match.
-    for (const [, link] of body.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, '').matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+  for (const [name, document] of documents) {
+    const links = ['href', 'src'].flatMap((key) => document.all(`[${key}]`).map(({ attributes }) => attributes[key]));
+    for (const link of links) {
       if (/^https?:/.test(link)) continue;
       const [path, hash] = link.replace(/\?[^#]*/, '').split('#');
       const target = path === '' ? name : path.startsWith('/')
         ? path.slice(base.length) : posix.normalize(posix.join(posix.dirname(name), path)).replace(/^\.\/?/, '');
       const file = target === '' || target.endsWith('/') ? `${target}index.html` : target;
-      assert.ok(files.has(file) || existsSync(join(SITE, file)), `${name}: ${link}`);
+      assert.ok(existsSync(join(SITE, file)), `${name}: ${link}`);
       if (hash && file.endsWith('icons.svg')) assert.ok(icons.includes(`id="${hash}"`), `${name}: ${link}`);
-      else if (hash) assert.ok(files.get(file).includes(`id="${hash}"`), `${name}: ${link}`);
+      else if (hash) assert.ok(documents.get(file).first(`#${hash}`), `${name}: ${link}`);
       count += 1;
     }
   }
   assert.ok(count > 1000);
 });
 
-test('links to playground examples have an example', () => {
-  const data = JSON.parse(/<script type="application\/json" id="page-data">([\s\S]*?)<\/script>/.exec(files.get('playground/index.html'))[1]);
-  for (const [name, body] of pages) {
-    for (const [, id] of body.matchAll(/playground\/\?load=([^"&]+)"/g)) {
-      assert.ok(Object.hasOwn(data.snippets, decodeURIComponent(id)), `${name}: ${id}`);
+test('playground examples and links to them match', () => {
+  const playground = documents.get('playground/index.html');
+  const examples = Object.keys(JSON.parse(playground.first('#page-data').text));
+  assert.deepEqual(playground.first('#snippet').all('option').map(({ attributes }) => attributes.value).filter(Boolean).sort(), [...examples].sort());
+  for (const [name, document] of documents) {
+    for (const { attributes } of document.all('a')) {
+      const id = attributes.href.split('playground/?load=')[1];
+      if (id) assert.ok(examples.includes(id), `${name}: ${id}`);
     }
   }
 });
 
 test('form fields and buttons have a name', () => {
-  for (const [name, body] of pages) {
-    for (const [button, content] of body.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)) {
-      const text = content.replace(/<[^>]+>/g, '').trim();
-      assert.ok(text || /aria-label="[^"]+"/.test(button), `${name}: ${button}`);
+  for (const [name, document] of documents) {
+    for (const button of document.all('button')) {
+      assert.ok(button.line || button.attributes['aria-label'], `${name}: ${button.attributes.class}`);
     }
-    for (const [field, , attributes] of body.matchAll(/<(input|select|textarea)([^>]*)>/g)) {
-      const id = /\sid="([^"]+)"/.exec(attributes)?.[1];
-      const start = body.indexOf(field);
-      const isInLabel = body.lastIndexOf('<label', start) > body.lastIndexOf('</label>', start);
-      assert.ok(isInLabel || /aria-label=/.test(attributes) || (id && body.includes(`for="${id}"`)), `${name}: ${field}`);
+    const fields = (element) => ['input', 'select', 'textarea'].flatMap((tag) => element.all(tag));
+    const labels = document.all('label');
+    const labelled = new Set(labels.flatMap(fields));
+    for (const field of fields(document)) {
+      const { id } = field.attributes;
+      assert.ok(labelled.has(field) || field.attributes['aria-label']
+        || (id && labels.some(({ attributes }) => attributes.for === id)), `${name}: ${field.tag} ${id}`);
     }
   }
 });
@@ -111,7 +153,7 @@ describe('security', () => {
       assert.doesNotMatch(source, /\beval\(|new Function|document\.write|\bfetch\(|XMLHttpRequest/, file);
       for (const [, path] of source.matchAll(/\bfrom '([^']+)'/g)) {
         assert.match(path, /^\.\.?\//, file);
-        assert.ok(path.endsWith('catalog.js') || existsSync(join(file, '..', path)), `${file}: ${path}`);
+        assert.ok(existsSync(join(file, '..', path)), `${file}: ${path}`);
       }
     }
   });

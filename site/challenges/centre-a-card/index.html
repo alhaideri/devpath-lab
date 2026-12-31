@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security-preview.html -->
+  <title>Centre a card | DevPath Lab</title>
+  <meta name="description" content="Place a card exactly in the middle of its container, in both directions.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/centre-a-card/">
+  <meta property="og:title" content="Centre a card | DevPath Lab">
+  <meta property="og:description" content="Place a card exactly in the middle of its container, in both directions.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/centre-a-card/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-css" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-css" aria-hidden="true">C</span> Beginner
+      </p>
+      <h1 data-item="challenge:centre-a-card">Centre a card</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          Centre the card horizontally and vertically inside the stage. Do not change the HTML, and do not use fixed
+          margins or positions. The card must keep a width of 200 pixels, including its padding.
+        </p>
+        <ul class="checks" aria-label="Goals">
+          <li data-check>Card is centred in both directions</li>
+          <li data-check>Card is 200 pixels wide</li>
+          <li data-check>Stage keeps its height</li>
+          <li data-check>No absolute position or pixel margins</li>
+        </ul>
+        <details>
+          <summary>Hint 1</summary>
+          <p>Grid can do this with two declarations on the stage.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p>Padding counts towards the width when you use <code>box-sizing: border-box</code>.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One possible solution</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-css">.stage {
+  display: grid;
+  place-items: center;
+  height: 260px;
+  background: #dfeafa;
+}
+
+.card {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 24px;
+  color: white;
+  background: #1763c0;
+}</code></pre>
+          </figure>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/navigation-bar/">Build a navigation bar</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="Editor">
+        <div class="playground compact">
+          <div class="editors">
+            <div class="editor" data-editor="html">
+              <label for="html">HTML</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="html" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">&lt;div class="stage"&gt;
+  &lt;article class="card"&gt;Centre me&lt;/article&gt;
+&lt;/div&gt;</textarea>
+              </div>
+            </div>
+            <div class="editor" data-editor="css">
+              <label for="css">CSS</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="css" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">.stage {
+  height: 260px;
+  background: #dfeafa;
+}
+
+.card {
+  padding: 24px;
+  color: white;
+  background: #1763c0;
+}
+</textarea>
+              </div>
+            </div>
+            <p class="note" id="editor-help">
+              Tab indents the code. To leave an editor with the keyboard, press Escape and then Tab.
+            </p>
+          </div>
+          <div class="preview">
+            <div class="preview-bar">
+              <span>Preview</span>
+              <output class="preview-size"></output>
+            </div>
+            <div class="preview-frame"><iframe title="Preview of your code" sandbox="allow-same-origin"></iframe></div>
+          </div>
+        </div>
+        <div class="slots-foot">
+          <button type="button" class="button" id="check">Check solution</button>
+          <button type="button" class="button button-quiet" id="reset">Start over</button>
+          <p role="status" class="slots-status"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/centre-a-card.json --></script>
+</body>
+</html>

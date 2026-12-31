@@ -1,83 +1,124 @@
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
-
-export const ROOT = fileURLToPath(new URL('..', import.meta.url));
-
-/**
- * JSON strings cannot contain line breaks, so long texts and code are stored as a list of lines.
- * The values of these keys become one string again when a file is loaded.
+/*
+ * Reads the lessons, exercises and other content back from the HTML pages, so that tests and tools
+ * can work with it. The pages are the only place where this content is written down.
  */
-const TEXT_KEYS = new Set(['body', 'source', 'output', 'markup', 'wrong', 'right', 'html', 'css', 'code', 'brief', 'files', 'shell']);
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT, pageNames } from './build.js';
+import { parseHtml } from './html.js';
 
-export function joinLines(value, key = '') {
-  if (Array.isArray(value)) {
-    return TEXT_KEYS.has(key) && typeof value[0] === 'string'
-      ? value.join('\n')
-      : value.map((item) => joinLines(item));
-  }
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, joinLines(item, name)]));
-  }
-  return value;
+const page = (path) => parseHtml(readFileSync(join(ROOT, 'site', path, 'index.html'), 'utf8')).first('main');
+const data = (name) => JSON.parse(readFileSync(join(ROOT, 'data', `${name}.json`), 'utf8'));
+const folders = (path) => pageNames().filter((name) => name.startsWith(path) && name !== `${path}index.html`)
+  .map((name) => name.slice(path.length).replace('/index.html', ''));
+
+/** A code example: its language, title, text and, for PHP, the output below it. */
+function readCode(figure) {
+  const code = figure.first('pre').first('code');
+  return {
+    lang: code.attributes.class?.replace('language-', '') ?? 'text',
+    title: figure.first('.code-title').line,
+    source: code.text,
+    output: figure.first('.code-output')?.first('samp').text,
+    example: figure.all('a').map(({ attributes }) => attributes.href.split('?load=')[1])[0],
+  };
 }
 
-const load = (name) => joinLines(JSON.parse(readFileSync(join(ROOT, 'content', `${name}.json`), 'utf8')));
+const readQuestion = (question) => ({
+  question: question.first('legend').line,
+  options: question.all('label').map(({ line }) => line),
+  answers: question.all('input').flatMap((input, index) => (input.has('data-correct') ? [index] : [])),
+  why: question.first('.quiz-why').line,
+});
 
-const withIds = (items) => Object.entries(items).map(([id, item]) => ({ id, ...item }));
+/** The lists of options in a PHP exercise, and the code with {{0}}, {{1}} in their place. */
+export function readSlots(form) {
+  const selects = form.all('select');
+  let code = '';
+  for (const child of form.first('code').children) code += typeof child === 'string' ? child : `{{${selects.indexOf(child)}}}`;
+  return { code, slots: selects.map((select) => select.all('option').map(({ text }) => text)) };
+}
 
-/** Read all learning material and connect the parts. */
+const readGoals = (element) => element.all('[data-check]').map(({ line }) => line);
+
+function readLesson(id) {
+  const main = page(`learn/${id}`);
+  const article = main.first('article');
+  const parts = article.children.filter(({ tag }) => tag === 'section');
+  const named = (name) => parts.find(({ attributes }) => attributes['aria-labelledby'] === name);
+  const exercise = named('exercise');
+  return {
+    id,
+    track: id.split('/')[0],
+    title: main.first('h1').line,
+    level: main.first('.field-meta').first('span').line.toLowerCase(),
+    minutes: Number.parseInt(main.first('.field-meta').all('span')[1].line, 10),
+    objectives: named('objectives').all('li').map(({ line }) => line),
+    sections: parts.slice(1, parts.indexOf(named('mistakes'))).map((section) => ({
+      title: section.first('h2').line,
+      code: section.first('figure') && readCode(section.first('figure')),
+    })),
+    mistakes: named('mistakes').all('.mistake').map((mistake) => mistake.all('figure').map(readCode)),
+    exercise: { title: exercise.first('h2').line, solution: readCode(exercise.first('figure')) },
+    quiz: named('quiz').all('fieldset').map(readQuestion),
+  };
+}
+
+function readChallenge(id) {
+  const main = page(`challenges/${id}`);
+  const solution = main.all('details').at(-1).all('figure').map(readCode)[0];
+  const form = main.first('.slots');
+  return {
+    title: main.first('h1').line,
+    track: main.first('.sign').attributes.class.replace('sign line-', ''),
+    goals: readGoals(main),
+    solution,
+    ...(form && readSlots(form)),
+    ...data(`challenges/${id}`),
+  };
+}
+
+/** All learning material, in the order of the pages that list it. */
 export function loadContent() {
-  const tracks = Object.entries(load('tracks')).map(([slug, { levels, ...track }]) => {
-    const lessons = Object.entries(levels).flatMap(([level, items]) =>
-      Object.entries(items).map(([lessonSlug, info]) => ({
-        id: `${slug}/${lessonSlug}`,
-        slug: lessonSlug,
-        track: slug,
-        level,
-        ...info,
-        ...load(`lessons/${slug}/${lessonSlug}`),
-      })));
-    lessons.forEach((lesson, index) => {
-      lesson.number = index + 1;
-      lesson.previous = lessons[index - 1] ?? null;
-      lesson.next = lessons[index + 1] ?? null;
-    });
-    return { slug, ...track, lessons };
+  const tracks = page('learn').all('.path').map((item) => {
+    const slug = item.first('a').attributes.href.split('/').at(-2);
+    const lessons = page(`learn/${slug}`).all('[data-item]')
+      .map(({ attributes }) => readLesson(attributes['data-item'].replace('lesson:', '')));
+    return { slug, name: item.first('h2').line, lessons };
   });
+  const missions = data('missions');
+  const exercises = data('php-lab');
 
   return {
     tracks,
-    lessons: tracks.flatMap((track) => track.lessons),
-    challenges: withIds(load('challenges')),
-    missions: withIds(load('missions')),
-    exercises: withIds(load('exercises')),
-    projects: Object.entries(load('projects')).map(([track, project]) => ({ track, ...project })),
-    achievements: withIds(load('achievements')),
-    cheatsheets: load('cheatsheets'),
-    snippets: withIds(load('snippets')),
+    lessons: tracks.flatMap(({ lessons }) => lessons),
+    lessonPages: folders('learn/').filter((id) => id.includes('/')),
+    challenges: page('challenges').all('[data-item]')
+      .map(({ attributes }) => readChallenge(attributes['data-item'].replace('challenge:', ''))),
+    challengePages: folders('challenges/'),
+    missions: page('terminal').all('.mission').map((mission) => ({
+      id: mission.attributes['data-mission'],
+      title: mission.first('summary').first('span').line,
+      goals: readGoals(mission),
+      checks: missions[mission.attributes['data-mission']],
+      solution: readCode(mission.first('figure')),
+    })),
+    exercises: page('php-lab').all('.lab-item').map((item) => ({
+      id: item.attributes.id,
+      ...readSlots(item.first('form')),
+      ...exercises[item.attributes.id],
+    })),
+    projects: folders('projects/').map((track) => ({
+      track,
+      requirements: page(`projects/${track}`).all('[data-requirement]').map(({ attributes }) => attributes['data-requirement']),
+    })),
+    badges: page('dashboard').all('.badge').map((badge) => ({
+      id: badge.attributes['data-badge'],
+      title: badge.first('h3').line,
+      description: badge.first('p').line,
+    })),
+    cheatsheets: Object.fromEntries(page('cheatsheets').all('[data-sheet]')
+      .map((sheet) => [sheet.attributes['data-sheet'], sheet.all('[data-entry]').map((entry) => entry.first('code').text)])),
+    examples: data('playground'),
   };
 }
-
-/** What the browser needs to calculate progress, on every page. */
-export function catalogOf(content) {
-  return {
-    lessons: Object.fromEntries(content.tracks.map((track) => [
-      track.slug,
-      track.lessons.map(({ id, title, minutes }) => ({ id, title, minutes })),
-    ])),
-    projects: Object.fromEntries(content.projects.map((project) => [
-      project.track,
-      Object.keys(project.requirements).map((key) => `${project.track}/${key}`),
-    ])),
-    practice: {
-      challenge: content.challenges.length,
-      mission: content.missions.length,
-      exercise: content.exercises.length,
-    },
-    achievements: content.achievements,
-  };
-}
-
-/** Whether the playground can show a code example. */
-export const hasPreview = (code) => Boolean(code?.markup) || (code?.lang === 'html' && code.playground !== false);

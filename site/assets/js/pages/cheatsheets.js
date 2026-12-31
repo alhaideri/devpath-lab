@@ -1,6 +1,12 @@
 const search = document.getElementById('q');
 const tracks = document.querySelectorAll('button[data-track]');
 const parameters = new URLSearchParams(location.search);
+const textOf = new Map([...document.querySelectorAll('[data-entry]')].map((entry) => [
+  entry,
+  ['code', 'p'].map((part) => entry.querySelector(part).textContent)
+    .concat(entry.closest('.sheet-group').querySelector('h3').textContent)
+    .join(' ').replace(/\s+/g, ' ').toLowerCase(),
+]));
 let track = [...tracks].some((button) => button.dataset.track === parameters.get('path')) ? parameters.get('path') : '';
 
 function show() {
@@ -12,7 +18,7 @@ function show() {
     for (const group of sheet.querySelectorAll('.sheet-group')) {
       let inGroup = 0;
       for (const entry of group.querySelectorAll('[data-entry]')) {
-        entry.hidden = !isChosen || !words.every((word) => entry.dataset.entry.includes(word));
+        entry.hidden = !isChosen || !words.every((word) => textOf.get(entry).includes(word));
         inGroup += Number(!entry.hidden);
       }
       group.hidden = inGroup === 0;

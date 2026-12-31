@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Elements and attributes (HTML) | DevPath Lab</title>
+  <meta name="description" content="How tags, attributes and nesting form a document, and what every page needs in its head.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/html/elements-and-attributes/">
+  <meta property="og:title" content="Elements and attributes (HTML) | DevPath Lab">
+  <meta property="og:description" content="How tags, attributes and nesting form a document, and what every page needs in its head.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/html/elements-and-attributes/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-html" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-html" aria-hidden="true">H</span> <a href="../../../learn/html/">HTML</a> <span>Stop 1 of
+        7</span>
+      </p>
+      <h1>Elements and attributes</h1>
+      <p>How tags, attributes and nesting form a document, and what every page needs in its head.</p>
+      <p class="field-meta">
+        <span>Beginner</span> <span>15 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="html/elements-and-attributes" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Name the parts of an element</li>
+            <li>Add attributes correctly</li>
+            <li>Write a complete, valid page</li>
+          </ul>
+        </section>
+        <section aria-labelledby="anatomy-of-an-element">
+          <h2 id="anatomy-of-an-element">Anatomy of an element</h2>
+          <p>
+            HTML describes what content <strong>is</strong>. You wrap content in an element, and the browser gives it a
+            default behaviour and meaning. Most elements have an opening tag, content and a closing tag.
+          </p>
+          <p>
+            Some elements never have content. They are called void elements, and they have no closing tag. Common
+            examples are <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;input&gt;</code>,
+            <code>&lt;meta&gt;</code> and <code>&lt;link&gt;</code>.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A paragraph with a nested element</span>
+              <a href="../../../playground/?load=html/elements-and-attributes/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A paragraph with a nested element"><code class="language-html">&lt;p&gt;HTML has &lt;strong&gt;one job&lt;/strong&gt;: describing content.&lt;/p&gt;
+
+&lt;!-- A void element: no content and no closing tag --&gt;
+&lt;hr&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="attributes-add-information">
+          <h2 id="attributes-add-information">Attributes add information</h2>
+          <p>
+            Attributes go in the opening tag as <code>name="value"</code>. Always quote the value. Some attributes work
+            on every element, and these are called global attributes:
+          </p>
+          <ul>
+            <li><code>id</code> names one element. Each id can be used once per page</li>
+            <li>
+              <code>class</code> groups elements for CSS and JavaScript. An element can have several classes, separated
+              by spaces
+            </li>
+            <li><code>lang</code> states the language of the content</li>
+            <li>
+              <code>title</code> adds a tooltip, but touch and keyboard users rarely see it, so never put important text
+              there
+            </li>
+          </ul>
+          <p>
+            Boolean attributes such as <code>required</code> or <code>disabled</code> are true when they are present,
+            whatever their value is.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Global and boolean attributes</span>
+              <a href="../../../playground/?load=html/elements-and-attributes/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Global and boolean attributes"><code class="language-html">&lt;p id="intro" class="lead highlighted" lang="en"&gt;
+  Welcome to the course.
+&lt;/p&gt;
+
+&lt;!-- Disabled, because the attribute is present --&gt;
+&lt;button type="button" disabled&gt;Send&lt;/button&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="a-complete-document">
+          <h2 id="a-complete-document">A complete document</h2>
+          <p>
+            Every page needs the same outer structure. <code>&lt;!doctype html&gt;</code> tells the browser to use
+            modern rules. The <code>&lt;head&gt;</code> holds information about the page, and the
+            <code>&lt;body&gt;</code> holds what people see.
+          </p>
+          <p>
+            The two <code>&lt;meta&gt;</code> elements matter more than they look. Without <code>charset</code>,
+            characters such as é may appear broken. Without <code>viewport</code>, phones shrink the page to a tiny
+            desktop layout.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">index.html</span>
+              <a href="../../../playground/?load=html/elements-and-attributes/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="index.html"><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;My first page&lt;/title&gt;
+    &lt;meta name="description" content="A short page about my projects."&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, web&lt;/h1&gt;
+    &lt;p&gt;This page is valid HTML.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Closing elements in the wrong order</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;p&gt;This is &lt;strong&gt;important.&lt;/p&gt;&lt;/strong&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;p&gt;This is &lt;strong&gt;important.&lt;/strong&gt;&lt;/p&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              The element that was opened last must be closed first. Browsers try to repair wrong nesting, but the
+              result can differ from what you meant.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Using the same id twice</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;li id="item"&gt;Tea&lt;/li&gt;
+&lt;li id="item"&gt;Coffee&lt;/li&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;li class="item"&gt;Tea&lt;/li&gt;
+&lt;li class="item"&gt;Coffee&lt;/li&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Links, labels and scripts that point to an id only find the first match. Use a class for things that
+              repeat.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Build a profile page</h2>
+          <p>Turn the plain text in the playground into a structured page about you.</p>
+          <ol>
+            <li>Make your name an <code>h1</code> heading.</li>
+            <li>Put your introduction in a paragraph and mark one important phrase with <code>strong</code>.</li>
+            <li>Add an <code>h2</code> heading called "Skills" with a second paragraph below it.</li>
+            <li>Give the introduction the class <code>intro</code>.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=html/elements-and-attributes/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              Work from the outside in: decide which text is a heading and which is a paragraph before you add inline
+              elements.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-html">&lt;h1&gt;Sam Rivera&lt;/h1&gt;
+&lt;p class="intro"&gt;
+  I am an ICT graduate who likes to build &lt;strong&gt;useful websites&lt;/strong&gt;.
+&lt;/p&gt;
+
+&lt;h2&gt;Skills&lt;/h2&gt;
+&lt;p&gt;I work with HTML, CSS and PHP.&lt;/p&gt;</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="html/elements-and-attributes">
+            <fieldset data-question="0">
+              <legend><span class="quiz-number">Question 1 of 3</span>Which of these is a void element?</legend>
+              <label><input type="radio" name="q0" value="0" data-correct><span>&lt;img&gt;</span></label>
+              <label><input type="radio" name="q0" value="1"><span>&lt;p&gt;</span></label>
+              <label><input type="radio" name="q0" value="2"><span>&lt;strong&gt;</span></label>
+              <label><input type="radio" name="q0" value="3"><span>&lt;title&gt;</span></label>
+              <p class="quiz-why" hidden>
+                An image has no content between tags, so <code>&lt;img&gt;</code> has no closing tag.
+              </p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>A button has the attribute
+                <code>disabled="false"</code>. What happens?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>It works normally</span></label>
+              <label><input type="radio" name="q1" value="1"><span>It becomes hidden</span></label>
+              <label><input type="radio" name="q1" value="2"><span>The page shows an error</span></label>
+              <label><input type="radio" name="q1" value="3" data-correct><span>It is disabled</span></label>
+              <p class="quiz-why" hidden>
+                A boolean attribute is true when it is present. Remove the attribute to enable the button.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend><span class="quiz-number">Question 3 of 3</span>What does the viewport meta element do?</legend>
+              <label><input type="radio" name="q2" value="0"><span>It sets the page language</span></label>
+              <label><input type="radio" name="q2" value="1"><span>It loads the stylesheet</span></label>
+              <label><input type="radio" name="q2" value="2" data-correct><span>It makes the layout use the real width of the device</span></label>
+              <label><input type="radio" name="q2" value="3"><span>It improves the search ranking</span></label>
+              <p class="quiz-why" hidden>
+                Without it, mobile browsers pretend to be about 980 pixels wide and zoom out.
+              </p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:html/elements-and-attributes" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="next" href="../../../learn/html/links-and-images/"><small>Next stop</small>Links and images</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#anatomy-of-an-element">Anatomy of an element</a></li>
+          <li><a href="#attributes-add-information">Attributes add information</a></li>
+          <li><a href="#a-complete-document">A complete document</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

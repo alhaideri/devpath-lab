@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Clean up a project | DevPath Lab</title>
+  <meta name="description" content="Sort loose files into folders without losing anything.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/clean-up/">
+  <meta property="og:title" content="Clean up a project | DevPath Lab">
+  <meta property="og:description" content="Sort loose files into folders without losing anything.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/clean-up/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-linux" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-linux" aria-hidden="true">L</span> Beginner
+      </p>
+      <h1 data-item="challenge:clean-up">Clean up a project</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          Create the directory <code>archive</code>. Move every <code>.log</code> file from <code>logs</code> into it.
+          Then delete the empty <code>logs</code> directory.
+        </p>
+        <ul class="checks" aria-label="Goals">
+          <li data-check><code>access.log</code> is in the archive</li>
+          <li data-check><code>app.log</code> is in the archive</li>
+          <li data-check><code>logs</code> is deleted</li>
+        </ul>
+        <details>
+          <summary>Hint 1</summary>
+          <p>A wildcard moves several files with one command.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p><code>rmdir</code> only removes empty directories, which makes it a safe choice.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One possible solution</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-bash">mkdir archive
+mv logs/*.log archive/
+rmdir logs</code></pre>
+          </figure>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/error-report/">Write an error report</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="Terminal">
+        <div class="terminal" data-terminal>
+          <div class="terminal-bar">
+            <span>learner@devpath</span>
+            <button type="button" data-terminal-reset>Reset</button>
+          </div>
+          <div class="terminal-screen" role="log" aria-label="Clean up a project output" tabindex="0">
+            <noscript>The terminal simulator needs JavaScript.</noscript>
+          </div>
+          <form class="terminal-line">
+            <label><span class="terminal-prompt">~$</span><span class="visually-hidden">Command</span> <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></label>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/clean-up.json --></script>
+</body>
+</html>

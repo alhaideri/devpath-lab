@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Task manager with accounts | DevPath Lab</title>
+  <meta name="description" content="Build a complete CRUD application with sign-in, a database and tests, without a framework.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/projects/php/">
+  <meta property="og:title" content="Task manager with accounts | DevPath Lab">
+  <meta property="og:description" content="Build a complete CRUD application with sign-in, a database and tests, without a framework.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/projects/php/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../learn/php/">PHP</a> <span>Final
+        project</span>
+      </p>
+      <h1>Task manager with accounts</h1>
+      <p>Build a complete CRUD application with sign-in, a database and tests, without a framework.</p>
+      <div class="meter on-field" data-project-meter="php">
+        <progress max="7" value="0" aria-label="Requirements met"></progress>
+        <span>7 requirements</span>
+      </div>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section aria-labelledby="brief">
+          <h2 id="brief">The assignment</h2>
+          <p>
+            Create an application in which people sign up and manage their own tasks. Every part of the PHP path comes
+            together here: classes, forms, sessions, PDO and security.
+          </p>
+          <p>
+            Keep the structure simple. A front controller, a few controllers, repositories and templates are enough.
+          </p>
+        </section>
+        <section aria-labelledby="requirements">
+          <h2 id="requirements">Requirements</h2>
+          <p>Tick a requirement when you have checked it yourself. Your list is saved in this browser.</p>
+          <ul class="requirements">
+            <li>
+              <label><input type="checkbox" data-requirement="php/accounts"><span>People can register, sign in and sign out. Passwords are stored with <code>password_hash</code></span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="php/crud"><span>Tasks can be created, listed, edited, completed and deleted</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="php/ownership"><span>Nobody can see or change the tasks of another user, not even by editing the address</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="php/prepared"><span>All queries with values use prepared statements</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="php/escaping"><span>All output is escaped, and all POST forms have a CSRF token</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="php/validation"><span>Invalid input shows a message next to the field and keeps the values that were entered</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="php/tests"><span>Automated tests cover the repositories with an in-memory database</span></label>
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="structure">
+          <h2 id="structure">A possible structure</h2>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Files</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Files"><code>task-manager/
+  public/index.php
+  src/
+    TaskRepository.php
+    UserRepository.php
+  templates/
+  database/schema.sql
+  tests/
+  README.md</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="stretch">
+          <h2 id="stretch">Going further</h2>
+          <ul>
+            <li>Add categories with a many-to-many relation.</li>
+            <li>Limit the number of failed sign-in attempts.</li>
+            <li>Offer the tasks as a JSON API.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="interview">
+          <h2 id="interview">Questions you may get in an interview</h2>
+          <ul>
+            <li>What happens between the click on "Save" and the response?</li>
+            <li>Which attack did you find the most difficult to prevent?</li>
+          </ul>
+        </section>
+      </article>
+      <aside class="toc">
+        <h2>Skills you show</h2>
+        <ul class="ticks">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>OOP</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>PDO</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Sessions</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Security</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Testing</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

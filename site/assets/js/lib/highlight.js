@@ -1,11 +1,13 @@
-import { escapeHtml, raw } from './html.js';
-
 /*
  * A small syntax highlighter for the four languages of the site.
  *
- * Each language is a list of named patterns, tried in order at every position. The build script uses it
- * for lessons and the playground uses it while typing. All text is escaped as it is written.
+ * Each language is a list of named patterns, tried in order at every position.
+ * The result is HTML, in which all text is escaped.
  */
+
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+
+const escapeHtml = (text) => text.replace(/[&<>]/g, (character) => ENTITIES[character]);
 
 const PHP = {
   comment: /\/\*[\s\S]*?\*\/|\/\/[^\n]*|#(?!\[)[^\n]*/,
@@ -102,4 +104,4 @@ const LANGUAGES = {
   bash: highlightBash,
 };
 
-export const highlight = (code, language) => raw((LANGUAGES[language] ?? escapeHtml)(code));
+export const highlight = (code, language) => (LANGUAGES[language] ?? escapeHtml)(code);

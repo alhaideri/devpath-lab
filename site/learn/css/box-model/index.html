@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>The box model (CSS) | DevPath Lab</title>
+  <meta name="description" content="See how content, padding, border and margin add up to the size of an element.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/css/box-model/">
+  <meta property="og:title" content="The box model (CSS) | DevPath Lab">
+  <meta property="og:description" content="See how content, padding, border and margin add up to the size of an element.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/css/box-model/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-css" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-css" aria-hidden="true">C</span> <a href="../../../learn/css/">CSS</a> <span>Stop 2 of
+        7</span>
+      </p>
+      <h1>The box model</h1>
+      <p>See how content, padding, border and margin add up to the size of an element.</p>
+      <p class="field-meta">
+        <span>Beginner</span> <span>15 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="css/box-model" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Calculate the size of an element</li>
+            <li>Explain what border-box changes</li>
+            <li>Predict when margins collapse</li>
+          </ul>
+        </section>
+        <section aria-labelledby="four-layers">
+          <h2 id="four-layers">Four layers</h2>
+          <p>
+            Every element is a rectangular box with four layers, from the inside out: <strong>content</strong>,
+            <strong>padding</strong>, <strong>border</strong> and <strong>margin</strong>. The background fills the
+            content and the padding. The margin is always transparent and creates distance to other elements.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">All four layers</span>
+              <a href="../../../playground/?load=css/box-model/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="All four layers"><code class="language-css">.box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid #1763c0;
+  margin: 30px;
+  background: #dfeafa;
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="how-wide-is-it-really">
+          <h2 id="how-wide-is-it-really">How wide is it really?</h2>
+          <p>
+            By default, <code>width</code> sets the width of the <strong>content</strong> only. The box above is 200 + 2
+            × 20 + 2 × 5 = 250 pixels wide.
+          </p>
+          <p>
+            With <code>box-sizing: border-box</code>, the width includes padding and border. The same box is then
+            exactly 200 pixels wide, and the content shrinks to 150. This is easier to work with, so most projects
+            switch every element to it.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">The usual reset</span>
+              <a href="../../../playground/?load=css/box-model/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="The usual reset"><code class="language-css">*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.column {
+  width: 50%;
+  padding: 24px; /* No longer makes the column wider */
+  float: left;
+  border: 1px solid #1763c0;
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="collapsing-margins">
+          <h2 id="collapsing-margins">Collapsing margins</h2>
+          <p>
+            When the bottom margin of one block meets the top margin of the next, they do not add up. The larger one is
+            used. This keeps spacing between paragraphs even, but it surprises people who expect a sum.
+          </p>
+          <p>
+            Margins do not collapse in flex and grid containers. There, <code>gap</code> is the clearer way to create
+            space.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">The distance is 40 pixels, not 60</span>
+              <a href="../../../playground/?load=css/box-model/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="The distance is 40 pixels, not 60"><code class="language-css">.first {
+  margin-bottom: 40px;
+}
+
+.second {
+  margin-top: 20px;
+}
+
+p {
+  background: #dfeafa;
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Fixing the height of text</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">.card {
+  height: 180px;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">.card {
+  min-height: 180px;
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Text grows when people enlarge the font or when a translation is longer. A fixed height lets it spill out
+              of the box.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Setting width to 100 percent on a block</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-css">.panel {
+  width: 100%;
+  margin: 0 20px;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-css">.panel {
+  margin: 0 20px;
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              A block element already fills its container. With an explicit 100 percent, the margins are added on top
+              and it overflows.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Build a price card</h2>
+          <p>Create a card that is exactly 280 pixels wide, whatever its padding is.</p>
+          <ol>
+            <li>Apply <code>border-box</code> to every element.</li>
+            <li>Make the card 280 pixels wide with 24 pixels of padding and a border of 2 pixels.</li>
+            <li>Centre the card horizontally in the page.</li>
+            <li>Remove the margin above the heading so the space at the top equals the space at the sides.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=css/box-model/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>A block with a width can be centred with <code>margin-inline: auto</code>.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-css">*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 280px;
+  margin-inline: auto;
+  padding: 24px;
+  border: 2px solid #15181a;
+}
+
+.card h2 {
+  margin-top: 0;
+}</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="css/box-model">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>A box has <code>width: 300px</code>,
+                <code>padding: 10px</code> and <code>border: 5px</code>, with the default box-sizing. How wide is it?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>300px</span></label>
+              <label><input type="radio" name="q0" value="1"><span>315px</span></label>
+              <label><input type="radio" name="q0" value="2"><span>340px</span></label>
+              <label><input type="radio" name="q0" value="3" data-correct><span>330px</span></label>
+              <p class="quiz-why" hidden>300 + 2 × 10 + 2 × 5 = 330 pixels.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>The same box now has
+                <code>box-sizing: border-box</code>. How wide is it?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>270px</span></label>
+              <label><input type="radio" name="q1" value="1"><span>330px</span></label>
+              <label><input type="radio" name="q1" value="2" data-correct><span>300px</span></label>
+              <label><input type="radio" name="q1" value="3"><span>360px</span></label>
+              <p class="quiz-why" hidden>With border-box, the width includes padding and border.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>A block with a bottom margin of 30px is followed by one
+                with a top margin of 10px. What is the distance?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>10px</span></label>
+              <label><input type="radio" name="q2" value="1" data-correct><span>30px</span></label>
+              <label><input type="radio" name="q2" value="2"><span>20px</span></label>
+              <label><input type="radio" name="q2" value="3"><span>40px</span></label>
+              <p class="quiz-why" hidden>Vertical margins between blocks collapse, and the larger one is used.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:css/box-model" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/css/selectors-and-properties/"><small>Previous stop</small>Selectors and properties</a>
+            <a rel="next" href="../../../learn/css/flexbox/"><small>Next stop</small>Flexbox</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#four-layers">Four layers</a></li>
+          <li><a href="#how-wide-is-it-really">How wide is it really?</a></li>
+          <li><a href="#collapsing-margins">Collapsing margins</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

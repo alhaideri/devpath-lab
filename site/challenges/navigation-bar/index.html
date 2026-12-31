@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security-preview.html -->
+  <title>Build a navigation bar | DevPath Lab</title>
+  <meta name="description" content="Use Flexbox to push the links to the end and keep everything aligned.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/navigation-bar/">
+  <meta property="og:title" content="Build a navigation bar | DevPath Lab">
+  <meta property="og:description" content="Use Flexbox to push the links to the end and keep everything aligned.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/navigation-bar/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-css" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-css" aria-hidden="true">C</span> Intermediate
+      </p>
+      <h1 data-item="challenge:navigation-bar">Build a navigation bar</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          Place the logo at the start and the links at the end of one row. Centre them vertically, and put 24 pixels
+          between the links with <code>gap</code>. Remove the list markers and the padding of the list.
+        </p>
+        <ul class="checks" aria-label="Goals">
+          <li data-check>Bar is a flex container</li>
+          <li data-check>Items are centred vertically</li>
+          <li data-check>Links sit at the end of the bar</li>
+          <li data-check>Links share one row</li>
+          <li data-check>Gap of 24 pixels between the links</li>
+          <li data-check>No list markers</li>
+        </ul>
+        <details>
+          <summary>Hint 1</summary>
+          <p>You need two flex containers: the bar and the list.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p><code>justify-content: space-between</code> moves two items to opposite ends.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One possible solution</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-css">.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-family: system-ui, sans-serif;
+  background: #dfeafa;
+}
+
+.logo {
+  font-size: 24px;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}</code></pre>
+          </figure>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/responsive-grid/">A grid that adapts</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="Editor">
+        <div class="playground compact">
+          <div class="editors">
+            <div class="editor" data-editor="html">
+              <label for="html">HTML</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="html" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">&lt;header class="bar"&gt;
+  &lt;a class="logo" href="#"&gt;DevPath&lt;/a&gt;
+  &lt;ul class="links"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Learn&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Practice&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/header&gt;</textarea>
+              </div>
+            </div>
+            <div class="editor" data-editor="css">
+              <label for="css">CSS</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="css" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">.bar {
+  padding: 12px 16px;
+  font-family: system-ui, sans-serif;
+  background: #dfeafa;
+}
+
+.logo {
+  font-size: 24px;
+}
+</textarea>
+              </div>
+            </div>
+            <p class="note" id="editor-help">
+              Tab indents the code. To leave an editor with the keyboard, press Escape and then Tab.
+            </p>
+          </div>
+          <div class="preview">
+            <div class="preview-bar">
+              <span>Preview</span>
+              <output class="preview-size"></output>
+            </div>
+            <div class="preview-frame"><iframe title="Preview of your code" sandbox="allow-same-origin"></iframe></div>
+          </div>
+        </div>
+        <div class="slots-foot">
+          <button type="button" class="button" id="check">Check solution</button>
+          <button type="button" class="button button-quiet" id="reset">Start over</button>
+          <p role="status" class="slots-status"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/navigation-bar.json --></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Viewing and searching text (Linux &amp; Bash) | DevPath Lab</title>
+  <meta name="description" content="Read files, find lines with grep and locate files with find.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/linux/viewing-and-searching/">
+  <meta property="og:title" content="Viewing and searching text (Linux &amp; Bash) | DevPath Lab">
+  <meta property="og:description" content="Read files, find lines with grep and locate files with find.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/linux/viewing-and-searching/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-linux" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-linux" aria-hidden="true">L</span> <a href="../../../learn/linux/">Linux &amp; Bash</a>
+        <span>Stop 3 of 9</span>
+      </p>
+      <h1>Viewing and searching text</h1>
+      <p>Read files, find lines with grep and locate files with find.</p>
+      <p class="field-meta">
+        <span>Beginner</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="linux/viewing-and-searching" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Choose a tool to read a file</li>
+            <li>Search text with grep</li>
+            <li>Find files by name and type</li>
+          </ul>
+        </section>
+        <section aria-labelledby="reading-files">
+          <h2 id="reading-files">Reading files</h2>
+          <ul>
+            <li><code>cat</code> prints a whole file. Good for short ones</li>
+            <li>
+              <code>less</code> shows one screen at a time. Search with <code>/</code> and leave with <code>q</code>
+            </li>
+            <li>
+              <code>head</code> and <code>tail</code> show the first or last 10 lines, and <code>-n</code> changes the
+              number
+            </li>
+            <li><code>tail -f</code> keeps running and shows new lines as they arrive, which is ideal for logs</li>
+            <li><code>wc -l</code> counts lines</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Parts of a log</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Parts of a log"><code class="language-bash">$ head -n 1 logs/access.log
+203.0.113.5 GET /index.html 200
+$ tail -n 1 logs/access.log
+203.0.113.5 GET /contact 500
+$ wc -l logs/access.log
+12 logs/access.log</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="searching-with-grep">
+          <h2 id="searching-with-grep">Searching with grep</h2>
+          <p><code>grep</code> prints the lines that contain a pattern. These options cover most needs:</p>
+          <ul>
+            <li><code>-i</code> ignores upper and lower case</li>
+            <li><code>-n</code> shows line numbers</li>
+            <li><code>-v</code> shows the lines that do <strong>not</strong> match</li>
+            <li><code>-c</code> counts the matching lines</li>
+            <li><code>-r</code> searches all files in a directory</li>
+          </ul>
+          <p>
+            The pattern is a regular expression. <code>^</code> stands for the start of a line and <code>$</code> for
+            the end. Put the pattern in single quotes so that the shell leaves it alone.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Finding errors</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Finding errors"><code class="language-bash">$ grep ' 404$' logs/access.log
+198.51.100.7 GET /old-page 404
+198.51.100.7 GET /favicon.ico 404
+$ grep -c ' 500$' logs/access.log
+2</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="finding-files">
+          <h2 id="finding-files">Finding files</h2>
+          <p>
+            <code>find</code> walks through a directory and everything below it. First say where to start, then what to
+            look for: <code>-name</code> for the name, <code>-type f</code> for files, <code>-type d</code> for
+            directories, <code>-size +10M</code> for large files and <code>-mtime -7</code> for files that changed in
+            the last week.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Searching by name</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Searching by name"><code class="language-bash">$ find . -name '*.txt'
+./documents/notes.txt
+./documents/todo.txt
+$ find logs -type f
+logs/access.log
+logs/app.log</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Using a wildcard in find without quotes</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">find . -name *.txt</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">find . -name '*.txt'</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Without quotes, the shell replaces the wildcard with the files in the current directory before
+              <code>find</code> sees it.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Mixing up wildcards and regular expressions</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">grep '*.php' files.txt</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">grep '\.php$' files.txt</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>In a regular expression, a dot means "any character" and <code>*</code> repeats what comes before it.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Investigate a log file</h2>
+          <p>The simulator contains the file <code>logs/access.log</code>. Find out what happened on the website.</p>
+          <ol>
+            <li>Show the first five lines.</li>
+            <li>Count how many requests were made in total.</li>
+            <li>Show all requests that did not end with status 200, with line numbers.</li>
+            <li>Find all files in your home directory that end in <code>.log</code>.</li>
+          </ol>
+          <p><a class="button" href="../../../terminal/">Open the terminal simulator</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              Combine <code>-v</code> and <code>-n</code> for the third step:
+              <code>grep -vn ' 200$' logs/access.log</code>.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-bash">head -n 5 logs/access.log
+wc -l logs/access.log
+grep -vn ' 200$' logs/access.log
+find ~ -name '*.log'</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="linux/viewing-and-searching">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>Which command follows a log file while it grows?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>cat -f</span></label>
+              <label><input type="radio" name="q0" value="1"><span>head -f</span></label>
+              <label><input type="radio" name="q0" value="2" data-correct><span>tail -f</span></label>
+              <label><input type="radio" name="q0" value="3"><span>less -n</span></label>
+              <p class="quiz-why" hidden>The option <code>-f</code> stands for "follow".</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>What does <code>grep -v error app.log</code> show?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>Lines with the word error</span></label>
+              <label><input type="radio" name="q1" value="1" data-correct><span>Lines without the word error</span></label>
+              <label><input type="radio" name="q1" value="2"><span>The number of errors</span></label>
+              <label><input type="radio" name="q1" value="3"><span>The version of grep</span></label>
+              <p class="quiz-why" hidden><code>-v</code> inverts the match.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>Which command finds directories named
+                <code>cache</code>?
+              </legend>
+              <label><input type="radio" name="q2" value="0" data-correct><span>find . -type d -name cache</span></label>
+              <label><input type="radio" name="q2" value="1"><span>find . -type f -name cache</span></label>
+              <label><input type="radio" name="q2" value="2"><span>grep -r cache</span></label>
+              <label><input type="radio" name="q2" value="3"><span>ls cache</span></label>
+              <p class="quiz-why" hidden><code>-type d</code> limits the result to directories.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:linux/viewing-and-searching" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/linux/files-and-directories/"><small>Previous stop</small>Files and directories</a>
+            <a rel="next" href="../../../learn/linux/permissions/"><small>Next stop</small>File permissions</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#reading-files">Reading files</a></li>
+          <li><a href="#searching-with-grep">Searching with grep</a></li>
+          <li><a href="#finding-files">Finding files</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

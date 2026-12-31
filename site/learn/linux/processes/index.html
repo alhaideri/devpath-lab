@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Process management (Linux &amp; Bash) | DevPath Lab</title>
+  <meta name="description" content="See what is running, stop a process politely and keep a service alive.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/linux/processes/">
+  <meta property="og:title" content="Process management (Linux &amp; Bash) | DevPath Lab">
+  <meta property="og:description" content="See what is running, stop a process politely and keep a service alive.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/linux/processes/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-linux" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-linux" aria-hidden="true">L</span> <a href="../../../learn/linux/">Linux &amp; Bash</a>
+        <span>Stop 6 of 9</span>
+      </p>
+      <h1>Process management</h1>
+      <p>See what is running, stop a process politely and keep a service alive.</p>
+      <p class="field-meta">
+        <span>Intermediate</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="linux/processes" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>List running processes</li>
+            <li>Stop a process in the right way</li>
+            <li>Manage services with systemctl</li>
+          </ul>
+        </section>
+        <section aria-labelledby="what-is-running">
+          <h2 id="what-is-running">What is running?</h2>
+          <p>
+            Every running program is a process with its own number, the <strong>PID</strong>. <code>ps aux</code> shows
+            all processes with their owner and their use of processor and memory. <code>top</code> shows the same list
+            live, sorted by activity. Leave it with <code>q</code>.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Finding a process</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Finding a process"><code class="language-bash">$ ps aux | grep nginx
+root       612  0.0  0.4  nginx: master process
+www-data   613  0.1  0.6  nginx: worker process</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="stopping-a-process">
+          <h2 id="stopping-a-process">Stopping a process</h2>
+          <p>
+            <code>kill</code> sends a signal to a process. The default is <strong>TERM</strong>, a polite request. The
+            program can save its data and close its files.
+          </p>
+          <p>
+            Signal 9, <strong>KILL</strong>, ends a process at once and gives it no chance to clean up. Use it only when
+            TERM has no effect.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Polite first</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Polite first"><code class="language-bash">$ kill 1337
+$ ps -p 1337
+
+# Only if it is still running after a few seconds:
+$ kill -9 1337</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="background-jobs">
+          <h2 id="background-jobs">Background jobs</h2>
+          <p>
+            An <code>&amp;</code> at the end of a command starts it in the background, so you can go on working.
+            <code>jobs</code> lists these commands and <code>fg</code> brings one back. Ctrl+Z pauses the running
+            command, and <code>bg</code> lets it continue in the background.
+          </p>
+          <p>
+            Background jobs may end when you close the terminal. <code>nohup</code> prevents that, but a real service is
+            the better solution for anything permanent.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Working in parallel</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Working in parallel"><code class="language-bash">$ ./long-backup.sh &amp;
+[1] 2041
+$ jobs
+[1]+  Running    ./long-backup.sh &amp;
+$ fg %1</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="services">
+          <h2 id="services">Services</h2>
+          <p>
+            Web servers and databases run as services. On most distributions <code>systemd</code> starts them at boot
+            and restarts them after a crash. You control it with <code>systemctl</code> and read its logs with
+            <code>journalctl</code>.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Looking after a web server</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Looking after a web server"><code class="language-bash">sudo systemctl status nginx    # Is it running?
+sudo systemctl reload nginx    # Read the new configuration
+sudo systemctl enable nginx    # Start it at boot
+sudo journalctl -u nginx -n 50 # Show the last 50 log lines</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Reaching for kill -9 first</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">kill -9 "$(pgrep mysqld)"</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">sudo systemctl stop mysql</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              A database that is cut off in the middle of writing may need a repair. Let the service manager stop it
+              properly.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Restarting without a check</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">sudo systemctl restart nginx</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              A typing error in the configuration would take the site offline. Test the file first and reload only if it
+              is correct.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Stop a runaway process</h2>
+          <p>One process in the simulator uses far too much processor time. Find it and stop it.</p>
+          <ol>
+            <li>List all processes and look at the CPU column.</li>
+            <li>Note the PID of the process with the highest value.</li>
+            <li>Stop it politely.</li>
+            <li>Check that it is gone.</li>
+          </ol>
+          <p><a class="button" href="../../../terminal/">Open the terminal simulator</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>You can sort the list by the third column: <code>ps aux | sort -k 3 -rn | head -n 3</code>.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-bash">ps aux
+kill 1337
+ps aux</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="linux/processes">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>Which signal does <code>kill 500</code> send?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>KILL (9)</span></label>
+              <label><input type="radio" name="q0" value="1"><span>HUP (1)</span></label>
+              <label><input type="radio" name="q0" value="2"><span>STOP (19)</span></label>
+              <label><input type="radio" name="q0" value="3" data-correct><span>TERM (15)</span></label>
+              <p class="quiz-why" hidden>TERM is the default and lets the process clean up.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>What does the <code>&amp;</code> at the end of a command
+                do?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>It runs the command as root</span></label>
+              <label><input type="radio" name="q1" value="1"><span>It repeats the command</span></label>
+              <label><input type="radio" name="q1" value="2" data-correct><span>It runs the command in the background</span></label>
+              <label><input type="radio" name="q1" value="3"><span>It hides the output</span></label>
+              <p class="quiz-why" hidden>The prompt returns at once while the command keeps running.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>You changed the nginx configuration. Which command
+                applies it without dropping visitors?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>systemctl stop nginx</span></label>
+              <label><input type="radio" name="q2" value="1" data-correct><span>systemctl reload nginx</span></label>
+              <label><input type="radio" name="q2" value="2"><span>kill -9 nginx</span></label>
+              <label><input type="radio" name="q2" value="3"><span>reboot</span></label>
+              <p class="quiz-why" hidden>
+                A reload reads the new configuration while open connections are finished normally.
+              </p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:linux/processes" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/linux/pipes-and-redirection/"><small>Previous stop</small>Pipes and redirection</a>
+            <a rel="next" href="../../../learn/linux/networking/"><small>Next stop</small>Networking commands</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#what-is-running">What is running?</a></li>
+          <li><a href="#stopping-a-process">Stopping a process</a></li>
+          <li><a href="#background-jobs">Background jobs</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

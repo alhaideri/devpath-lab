@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Responsive product page | DevPath Lab</title>
+  <meta name="description" content="Design a product page with a small design system, a dark theme and a layout for every screen.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/projects/css/">
+  <meta property="og:title" content="Responsive product page | DevPath Lab">
+  <meta property="og:description" content="Design a product page with a small design system, a dark theme and a layout for every screen.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/projects/css/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-css" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-css" aria-hidden="true">C</span> <a href="../../learn/css/">CSS</a> <span>Final
+        project</span>
+      </p>
+      <h1>Responsive product page</h1>
+      <p>Design a product page with a small design system, a dark theme and a layout for every screen.</p>
+      <div class="meter on-field" data-project-meter="css">
+        <progress max="7" value="0" aria-label="Requirements met"></progress>
+        <span>7 requirements</span>
+      </div>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section aria-labelledby="brief">
+          <h2 id="brief">The assignment</h2>
+          <p>
+            Choose a product you know well and design its page: a hero section, a feature grid, a price comparison and a
+            footer. Start with design tokens for colours, spacing and type, then build the components with them.
+          </p>
+          <p>Do not use a CSS framework. The point is to show that you understand what a framework does.</p>
+        </section>
+        <section aria-labelledby="requirements">
+          <h2 id="requirements">Requirements</h2>
+          <p>Tick a requirement when you have checked it yourself. Your list is saved in this browser.</p>
+          <ul class="requirements">
+            <li>
+              <label><input type="checkbox" data-requirement="css/tokens"><span>Colours, spacing and font sizes are custom properties. No component contains a fixed colour</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="css/mobile-first"><span>The base styles suit a screen of 320 pixels, and <code>min-width</code> queries extend them</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="css/grid"><span>The feature section adapts its number of columns without a media query</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="css/theme"><span>A dark theme follows the system setting</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="css/contrast"><span>Text has a contrast ratio of at least 4.5:1 in both themes</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="css/states"><span>All links and buttons have visible hover, focus and active states</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="css/motion"><span>There is at least one useful transition, and it respects <code>prefers-reduced-motion</code></span></label>
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="structure">
+          <h2 id="structure">A possible structure</h2>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Files</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Files"><code>product-page/
+  index.html
+  css/
+    tokens.css
+    base.css
+    components.css
+  README.md</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="stretch">
+          <h2 id="stretch">Going further</h2>
+          <ul>
+            <li>Let people switch the theme with <code>:has()</code> and a checkbox.</li>
+            <li>Use a container query for the feature cards.</li>
+            <li>Reach at least 95 points for accessibility in Lighthouse.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="interview">
+          <h2 id="interview">Questions you may get in an interview</h2>
+          <ul>
+            <li>Why did you choose Grid or Flexbox for each section?</li>
+            <li>How would another developer add a third theme?</li>
+          </ul>
+        </section>
+      </article>
+      <aside class="toc">
+        <h2>Skills you show</h2>
+        <ul class="ticks">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Grid</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Flexbox</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Custom
+            properties</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Responsive
+            design</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Animation</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

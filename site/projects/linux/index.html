@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Automated backup and health check | DevPath Lab</title>
+  <meta name="description" content="Write two Bash scripts that back up a website and report when it is down.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/projects/linux/">
+  <meta property="og:title" content="Automated backup and health check | DevPath Lab">
+  <meta property="og:description" content="Write two Bash scripts that back up a website and report when it is down.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/projects/linux/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-linux" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-linux" aria-hidden="true">L</span> <a href="../../learn/linux/">Linux &amp; Bash</a>
+        <span>Final project</span>
+      </p>
+      <h1>Automated backup and health check</h1>
+      <p>Write two Bash scripts that back up a website and report when it is down.</p>
+      <div class="meter on-field" data-project-meter="linux">
+        <progress max="7" value="0" aria-label="Requirements met"></progress>
+        <span>7 requirements</span>
+      </div>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section aria-labelledby="brief">
+          <h2 id="brief">The assignment</h2>
+          <p>
+            The first script creates a compressed backup with a date and removes old ones. The second checks a list of
+            websites and writes the results to a log. Both run on a schedule.
+          </p>
+          <p>Work on a virtual machine or in WSL, and never test a script that deletes files on data you need.</p>
+        </section>
+        <section aria-labelledby="requirements">
+          <h2 id="requirements">Requirements</h2>
+          <p>Tick a requirement when you have checked it yourself. Your list is saved in this browser.</p>
+          <ul class="requirements">
+            <li>
+              <label><input type="checkbox" data-requirement="linux/strict"><span>Both scripts start with a shebang and <code>set -euo pipefail</code></span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="linux/arguments"><span>Both scripts check their arguments and print instructions when something is missing</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="linux/backup"><span>The backup is a <code>.tar.gz</code> file with the date in its name, and only the owner can read it</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="linux/rotation"><span>Backups older than seven days are deleted, and nothing else is</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="linux/health"><span>The health check records the time, the address and the status code of each website</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="linux/schedule"><span>Both scripts run with cron, and their output is saved in a log file</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" data-requirement="linux/shellcheck"><span>ShellCheck reports no warnings</span></label>
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="structure">
+          <h2 id="structure">A possible structure</h2>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Files</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Files"><code>server-tools/
+  backup.sh
+  check-sites.sh
+  sites.txt
+  crontab.example
+  README.md</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="stretch">
+          <h2 id="stretch">Going further</h2>
+          <ul>
+            <li>Copy the backup to a second computer with <code>rsync</code>.</li>
+            <li>Restore a backup and describe the steps in the README.</li>
+            <li>Send a message when a website is down twice in a row.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="interview">
+          <h2 id="interview">Questions you may get in an interview</h2>
+          <ul>
+            <li>How do you know that a backup can be restored?</li>
+            <li>What happens when the disk is full?</li>
+          </ul>
+        </section>
+      </article>
+      <aside class="toc">
+        <h2>Skills you show</h2>
+        <ul class="ticks">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Bash</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>cron</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>curl</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Permissions</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="../../assets/img/icons.svg#check"></use></svg><span>Error
+            handling</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

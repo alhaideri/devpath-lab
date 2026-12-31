@@ -137,7 +137,7 @@ export function cleanState(input) {
 }
 
 /** Compare the chosen option numbers with the answers. */
-export function gradeQuiz(quiz, chosen) {
-  const correct = quiz.map((question, index) => question.answer === chosen[index]);
-  return { correct, score: correct.filter(Boolean).length, total: quiz.length };
+export function gradeQuiz(answers, chosen) {
+  const correct = answers.map((answer, index) => answer === chosen[index]);
+  return { correct, score: correct.filter(Boolean).length, total: answers.length };
 }

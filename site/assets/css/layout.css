@@ -154,8 +154,14 @@ html:not(.js) [data-theme-toggle] {
   color: var(--muted);
 }
 
+/* The menu lists all lessons, and shows those of the path that is open. */
 .nav-stops {
+  display: none;
   margin: 2px 0 10px 19px;
+}
+
+a[aria-current] + .nav-stops {
+  display: block;
 }
 
 .nav-stops li {

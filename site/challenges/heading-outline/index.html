@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security-preview.html -->
+  <title>Repair the outline | DevPath Lab</title>
+  <meta name="description" content="Turn styled text into a page with real headings and landmarks.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/challenges/heading-outline/">
+  <meta property="og:title" content="Repair the outline | DevPath Lab">
+  <meta property="og:description" content="Turn styled text into a page with real headings and landmarks.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/challenges/heading-outline/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../../assets/js/pages/challenge.js"></script>
+</head>
+<body class="app line-html" data-root="../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head challenge-head">
+      <p class="crumbs">
+        <a href="../../challenges/">Challenges</a> <span class="sign line-html" aria-hidden="true">H</span> Beginner
+      </p>
+      <h1 data-item="challenge:heading-outline">Repair the outline</h1>
+    </header>
+    <div class="challenge-layout">
+      <div class="challenge-brief">
+        <p>
+          This recipe looks acceptable but has no structure. Give it one <code>h1</code>, an <code>h2</code> for each
+          part, a <code>main</code> element and proper lists.
+        </p>
+        <ul class="checks" aria-label="Goals">
+          <li data-check>One <code>main</code> element</li>
+          <li data-check>One <code>h1</code> inside it</li>
+          <li data-check>Two <code>h2</code> headings</li>
+          <li data-check>Three ingredients in an unordered list</li>
+          <li data-check>Three steps in an ordered list</li>
+          <li data-check>No <code>div</code> elements left</li>
+        </ul>
+        <details>
+          <summary>Hint 1</summary>
+          <p>Ask which list would still make sense if you shuffled it.</p>
+        </details>
+        <details>
+          <summary>Hint 2</summary>
+          <p>The numbers and dashes come from the list elements, so remove them from the text.</p>
+        </details>
+        <details>
+          <summary>Show a solution</summary>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">One possible solution</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-html">&lt;main&gt;
+  &lt;h1&gt;Tomato soup&lt;/h1&gt;
+
+  &lt;h2&gt;Ingredients&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;6 tomatoes&lt;/li&gt;
+    &lt;li&gt;1 onion&lt;/li&gt;
+    &lt;li&gt;500 ml stock&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Method&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Chop the vegetables.&lt;/li&gt;
+    &lt;li&gt;Simmer them for 20 minutes.&lt;/li&gt;
+    &lt;li&gt;Blend and serve.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/main&gt;</code></pre>
+          </figure>
+        </details>
+        <div class="solved" hidden>
+          <strong>Challenge solved</strong>
+          <p>Next: <a href="../../challenges/accessible-form/">An accessible sign-up form</a></p>
+        </div>
+      </div>
+      <div class="challenge-work" data-type="Editor">
+        <div class="playground compact">
+          <div class="editors">
+            <div class="editor" data-editor="html">
+              <label for="html">HTML</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="html" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">&lt;div class="big"&gt;Tomato soup&lt;/div&gt;
+&lt;div class="medium"&gt;Ingredients&lt;/div&gt;
+&lt;div&gt;- 6 tomatoes&lt;/div&gt;
+&lt;div&gt;- 1 onion&lt;/div&gt;
+&lt;div&gt;- 500 ml stock&lt;/div&gt;
+&lt;div class="medium"&gt;Method&lt;/div&gt;
+&lt;div&gt;1. Chop the vegetables.&lt;/div&gt;
+&lt;div&gt;2. Simmer them for 20 minutes.&lt;/div&gt;
+&lt;div&gt;3. Blend and serve.&lt;/div&gt;</textarea>
+              </div>
+            </div>
+            <div class="editor" data-editor="css">
+              <label for="css">CSS</label>
+              <div class="editor-area">
+                <pre aria-hidden="true"><code></code></pre>
+                <textarea id="css" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help">body {
+  font-family: system-ui, sans-serif;
+}
+</textarea>
+              </div>
+            </div>
+            <p class="note" id="editor-help">
+              Tab indents the code. To leave an editor with the keyboard, press Escape and then Tab.
+            </p>
+          </div>
+          <div class="preview">
+            <div class="preview-bar">
+              <span>Preview</span>
+              <output class="preview-size"></output>
+            </div>
+            <div class="preview-frame"><iframe title="Preview of your code" sandbox="allow-same-origin"></iframe></div>
+          </div>
+        </div>
+        <div class="slots-foot">
+          <button type="button" class="button" id="check">Check solution</button>
+          <button type="button" class="button button-quiet" id="reset">Start over</button>
+          <p role="status" class="slots-status"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/challenges/heading-outline.json --></script>
+</body>
+</html>

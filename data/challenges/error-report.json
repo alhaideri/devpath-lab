@@ -1,0 +1,16 @@
+{
+  "id": "error-report",
+  "type": "shell",
+  "checks": [
+    {
+      "type": "file",
+      "path": "~/errors.txt",
+      "kind": "file"
+    },
+    {
+      "type": "file",
+      "path": "~/errors.txt",
+      "matches": "^/contact\\n/favicon\\.ico\\n/old-page\\n$"
+    }
+  ]
+}

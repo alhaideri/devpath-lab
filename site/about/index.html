@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>How this site is built | DevPath Lab</title>
+  <meta name="description" content="The technology, structure and design decisions behind DevPath Lab.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/about/">
+  <meta property="og:title" content="How this site is built | DevPath Lab">
+  <meta property="og:description" content="The technology, structure and design decisions behind DevPath Lab.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/about/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app" data-root="../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head">
+      <h1>How this site is built</h1>
+      <p>
+        DevPath Lab is a static website written in HTML, CSS and JavaScript, without a framework or any other
+        dependency.
+      </p>
+    </header>
+    <div class="prose about">
+      <h2>HTML first</h2>
+      <p>
+        Every page is a hand-editable HTML file with semantic elements, and four stylesheets contain the design. A small
+        build script only adds the parts that all pages share, such as the menu. The text is therefore readable at once,
+        and search engines can find it. JavaScript is used for the interactive tools.
+      </p>
+      <h2>Your progress stays with you</h2>
+      <p>
+        There is no server, database, account or tracking. Completed lessons, quiz results, bookmarks and settings are
+        kept in the LocalStorage of your browser. You can export them as a file on the
+        <a href="../dashboard/">dashboard</a>.
+      </p>
+      <h2>Running code safely</h2>
+      <ul>
+        <li><strong>Playground:</strong> your page is shown in a sandboxed frame in which scripts cannot run.</li>
+        <li>
+          <strong>Terminal:</strong> a shell written in JavaScript works on a file system in memory. It has no access to
+          your computer.
+        </li>
+        <li>
+          <strong>PHP Lab:</strong> GitHub Pages cannot run PHP. The output of every possible combination was recorded
+          with a real PHP interpreter, and automated tests repeat that recording to check it.
+        </li>
+      </ul>
+      <h2>The design</h2>
+      <p>
+        The site borrows from transit maps. Each path is a line, each lesson is a stop and each level is a zone. Strong
+        colour always means a learning path, and everything else stays neutral.
+      </p>
+      <h2>Read the code</h2>
+      <p>
+        The <a href="https://github.com/alhaideri/devpath-lab">repository on GitHub</a> contains the source, the tests
+        and a description of the architecture.
+      </p>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

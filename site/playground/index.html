@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security-preview.html -->
+  <title>Playground | DevPath Lab</title>
+  <meta name="description" content="Write HTML and CSS and see the result while you type. Your code is saved in your browser.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/playground/">
+  <meta property="og:title" content="Playground | DevPath Lab">
+  <meta property="og:description" content="Write HTML and CSS and see the result while you type. Your code is saved in your browser.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/playground/">
+  <!-- include: partials/head.html -->
+  <script type="module" src="../assets/js/pages/playground.js"></script>
+</head>
+<body class="app" data-root="../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="page-head">
+      <h1>Playground</h1>
+      <p>
+        Write HTML and CSS. The preview follows as you type, and your code is saved in this browser. Scripts are
+        switched off in the preview.
+      </p>
+    </header>
+    <div class="toolbar">
+      <label for="snippet">Load an example</label>
+      <select id="snippet">
+        <option value="">Your saved code</option>
+        <optgroup label="Starters">
+          <option value="blank">Empty page</option>
+          <option value="profile-card">Profile card</option>
+          <option value="layout">Page layout with Grid</option>
+        </optgroup>
+        <optgroup label="HTML exercises">
+          <option value="html/elements-and-attributes/exercise">Build a profile page</option>
+          <option value="html/links-and-images/exercise">Repair a small gallery</option>
+          <option value="html/lists-and-tables/exercise">Publish a timetable</option>
+          <option value="html/semantic-html/exercise">Give a blog page meaning</option>
+          <option value="html/forms/exercise">Create a contact form</option>
+          <option value="html/accessibility/exercise">Fix an inaccessible card</option>
+          <option value="html/native-interactive/exercise">Build a help section</option>
+        </optgroup>
+        <optgroup label="HTML examples">
+          <option value="html/elements-and-attributes/0">Elements and attributes: Anatomy of an element</option>
+          <option value="html/elements-and-attributes/1">Elements and attributes: Attributes add information</option>
+          <option value="html/elements-and-attributes/2">Elements and attributes: A complete document</option>
+          <option value="html/links-and-images/0">Links and images: Three kinds of link</option>
+          <option value="html/links-and-images/1">Links and images: Link text that makes sense alone</option>
+          <option value="html/links-and-images/2">Links and images: Images that load well</option>
+          <option value="html/lists-and-tables/0">Lists and tables: Three types of list</option>
+          <option value="html/lists-and-tables/1">Lists and tables: Nested lists</option>
+          <option value="html/lists-and-tables/2">Lists and tables: Tables for data</option>
+          <option value="html/semantic-html/0">Semantic HTML: Landmarks</option>
+          <option value="html/semantic-html/1">Semantic HTML: Article, section or div?</option>
+          <option value="html/semantic-html/2">Semantic HTML: Headings form an outline</option>
+          <option value="html/forms/0">Forms and validation: How a form sends data</option>
+          <option value="html/forms/1">Forms and validation: Labels, types and autocomplete</option>
+          <option value="html/forms/2">Forms and validation: Groups and choices</option>
+          <option value="html/forms/3">Forms and validation: Validation in the browser is a convenience</option>
+          <option value="html/accessibility/0">Accessibility: What accessible means in practice</option>
+          <option value="html/accessibility/1">Accessibility: Every control needs a name</option>
+          <option value="html/accessibility/2">Accessibility: ARIA: use it last</option>
+          <option value="html/native-interactive/0">Native interactive elements: Show and hide with details</option>
+          <option value="html/native-interactive/2">Native interactive elements: Popovers</option>
+        </optgroup>
+        <optgroup label="CSS exercises">
+          <option value="css/selectors-and-properties/exercise">Style a task list</option>
+          <option value="css/box-model/exercise">Build a price card</option>
+          <option value="css/flexbox/exercise">Lay out a media card</option>
+          <option value="css/grid/exercise">Design a course overview</option>
+          <option value="css/responsive-design/exercise">Make a landing section responsive</option>
+          <option value="css/transitions-and-animations/exercise">Animate a toggle switch</option>
+          <option value="css/custom-properties/exercise">Add a theme to a card</option>
+        </optgroup>
+        <optgroup label="CSS examples">
+          <option value="css/selectors-and-properties/0">Selectors and properties: A rule has two parts</option>
+          <option value="css/selectors-and-properties/1">Selectors and properties: States and positions</option>
+          <option value="css/selectors-and-properties/2">Selectors and properties: Which rule wins?</option>
+          <option value="css/box-model/0">The box model: Four layers</option>
+          <option value="css/box-model/1">The box model: How wide is it really?</option>
+          <option value="css/box-model/2">The box model: Collapsing margins</option>
+          <option value="css/flexbox/0">Flexbox: One container, two axes</option>
+          <option value="css/flexbox/1">Flexbox: Growing and shrinking</option>
+          <option value="css/flexbox/2">Flexbox: Wrapping</option>
+          <option value="css/grid/0">Grid: Rows and columns together</option>
+          <option value="css/grid/1">Grid: Responsive without a media query</option>
+          <option value="css/grid/2">Grid: Named areas</option>
+          <option value="css/responsive-design/0">Responsive design: Start small</option>
+          <option value="css/responsive-design/1">Responsive design: Fluid sizes</option>
+          <option value="css/responsive-design/2">Responsive design: Components that know their own width</option>
+          <option value="css/responsive-design/3">Responsive design: Images and overflow</option>
+          <option value="css/transitions-and-animations/0">Transitions and animations: Transitions</option>
+          <option value="css/transitions-and-animations/1">Transitions and animations: Keyframe animations</option>
+          <option value="css/transitions-and-animations/2">Transitions and animations: Smooth and considerate</option>
+          <option value="css/custom-properties/0">Custom properties and themes: Values with a name</option>
+          <option value="css/custom-properties/1">Custom properties and themes: They follow the cascade</option>
+          <option value="css/custom-properties/2">Custom properties and themes: Dark mode</option>
+          <option value="css/custom-properties/3">
+            Custom properties and themes: Layers keep large stylesheets calm
+          </option>
+        </optgroup>
+      </select>
+      <div class="segmented" role="group" aria-label="Preview width">
+        <button type="button" data-width="full" aria-pressed="true">Full</button>
+        <button type="button" data-width="tablet" aria-pressed="false">Tablet</button>
+        <button type="button" data-width="phone" aria-pressed="false">Phone</button>
+      </div>
+      <button type="button" class="button button-quiet" id="download">Download HTML</button>
+      <button type="button" class="button button-quiet" id="reset">Start over</button>
+    </div>
+    <div class="playground">
+      <div class="editors">
+        <div class="editor" data-editor="html">
+          <label for="html">HTML</label>
+          <div class="editor-area">
+            <pre aria-hidden="true"><code></code></pre>
+            <textarea id="html" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help"></textarea>
+          </div>
+        </div>
+        <div class="editor" data-editor="css">
+          <label for="css">CSS</label>
+          <div class="editor-area">
+            <pre aria-hidden="true"><code></code></pre>
+            <textarea id="css" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help"></textarea>
+          </div>
+        </div>
+        <p class="note" id="editor-help">
+          Tab indents the code. To leave an editor with the keyboard, press Escape and then Tab.
+        </p>
+      </div>
+      <div class="preview">
+        <div class="preview-bar">
+          <span>Preview</span>
+          <output class="preview-size"></output>
+        </div>
+        <div class="preview-frame"><iframe title="Preview of your code" sandbox="allow-same-origin"></iframe></div>
+      </div>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+  <script type="application/json" id="page-data"><!-- include: data/playground.json --></script>
+</body>
+</html>

@@ -1,29 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadContent, catalogOf } from '../scripts/content.js';
+import { loadContent } from '../scripts/content.js';
+import { catalog } from '../site/assets/js/catalog.js';
 import { highlight } from '../site/assets/js/lib/highlight.js';
-import { html, raw } from '../site/assets/js/lib/html.js';
 import {
   cleanState, currentStreak, dayOf, emptyState, gradeQuiz, longestStreak, newAchievements, nextLesson, ruleProgress,
 } from '../site/assets/js/lib/progress.js';
 import { combinations, fillSlots } from '../site/assets/js/lib/slots.js';
-import { blocks, inline } from '../site/assets/js/lib/text.js';
 
-const catalog = catalogOf(loadContent());
 const complete = (state, ids, kind = 'lesson') => {
   for (const id of ids) state.completions[kind][id] = '2026-01-01T10:00:00.000Z';
   return state;
 };
-
-test('html escapes values and keeps safe pieces', () => {
-  assert.equal(String(html`<p title="${'"x"'}">${'<b>'}</p>`), '<p title="&quot;x&quot;">&lt;b&gt;</p>');
-  assert.equal(String(html`${raw('<i>')}${[html`<b>1</b>`, '&']}${false}${null}${0}`), '<i><b>1</b>&amp;0');
-});
-
-test('text formatting escapes HTML inside and outside code', () => {
-  assert.doesNotMatch(String(inline('<script> and `<script>`')), /<script/);
-  assert.match(String(blocks('One `a`\n\nTwo')), /<p>One <code>a<\/code><\/p>/);
-});
 
 test('the highlighter never changes or loses text', () => {
   const decode = (text) => text.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&');
@@ -90,10 +78,10 @@ test('damaged or foreign progress data becomes a valid state', () => {
 });
 
 test('quizzes are graded by option number', () => {
-  assert.deepEqual(gradeQuiz([{ answer: 1 }, { answer: 0 }], [1, 2]), { correct: [true, false], score: 1, total: 2 });
+  assert.deepEqual(gradeQuiz([1, 0], [1, 2]), { correct: [true, false], score: 1, total: 2 });
 });
 
 test('slot helpers list all combinations and fill the code', () => {
-  assert.deepEqual(combinations({ a: ['x', 'y'], b: ['1', '2'] }), ['0,0', '0,1', '1,0', '1,1']);
-  assert.equal(fillSlots('{{a}} $& {{b}} {{a}}', { a: ['x', '$1'], b: ['1'] }, '1,0'), '$1 $& 1 $1');
+  assert.deepEqual(combinations([['x', 'y'], ['1', '2']]), ['0,0', '0,1', '1,0', '1,1']);
+  assert.equal(fillSlots('{{0}} $& {{1}} {{0}}', [['x', '$1'], ['1']], '1,0'), '$1 $& 1 $1');
 });

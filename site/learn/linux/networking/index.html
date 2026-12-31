@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Networking commands (Linux &amp; Bash) | DevPath Lab</title>
+  <meta name="description" content="Test connections, inspect DNS and ports, and debug HTTP from the terminal.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/linux/networking/">
+  <meta property="og:title" content="Networking commands (Linux &amp; Bash) | DevPath Lab">
+  <meta property="og:description" content="Test connections, inspect DNS and ports, and debug HTTP from the terminal.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/linux/networking/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-linux" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-linux" aria-hidden="true">L</span> <a href="../../../learn/linux/">Linux &amp; Bash</a>
+        <span>Stop 7 of 9</span>
+      </p>
+      <h1>Networking commands</h1>
+      <p>Test connections, inspect DNS and ports, and debug HTTP from the terminal.</p>
+      <p class="field-meta">
+        <span>Advanced</span> <span>25 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="linux/networking" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Check a connection layer by layer</li>
+            <li>Inspect HTTP with curl</li>
+            <li>Log in to a server with SSH</li>
+          </ul>
+        </section>
+        <section aria-labelledby="from-cable-to-website">
+          <h2 id="from-cable-to-website">From cable to website</h2>
+          <p>
+            When a website does not load, test one layer at a time. The first step that fails shows you where the
+            problem is.
+          </p>
+          <ul>
+            <li>Do I have an address? <code>ip addr</code></li>
+            <li>Can I reach the other computer? <code>ping -c 3 example.com</code></li>
+            <li>Is the name translated correctly? <code>dig +short example.com</code></li>
+            <li>Does the web server answer? <code>curl -I https://example.com</code></li>
+          </ul>
+          <p>
+            Some servers ignore <code>ping</code> on purpose, so a missing reply alone does not prove that a server is
+            down.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Name and connection</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Name and connection"><code class="language-bash">$ dig +short example.com
+192.0.2.10
+$ ping -c 2 example.com
+PING example.com (192.0.2.10) 56 data bytes
+64 bytes from 192.0.2.10: icmp_seq=1 ttl=56 time=11.8 ms
+64 bytes from 192.0.2.10: icmp_seq=2 ttl=56 time=12.1 ms</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="talking-http-with-curl">
+          <h2 id="talking-http-with-curl">Talking HTTP with curl</h2>
+          <p>
+            <code>curl</code> sends a request and prints the response. It shows exactly what the server sends, without a
+            browser in between.
+          </p>
+          <ul>
+            <li><code>-I</code> asks for the headers only</li>
+            <li><code>-L</code> follows redirects</li>
+            <li><code>-o file</code> saves the response</li>
+            <li><code>-d</code> sends form data with POST</li>
+            <li><code>-v</code> shows every detail of the connection</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Headers of a page</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Headers of a page"><code class="language-bash">$ curl -I https://example.com
+HTTP/2 200
+content-type: text/html; charset=utf-8
+cache-control: max-age=3600</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="ports">
+          <h2 id="ports">Ports</h2>
+          <p>
+            A port is a numbered door of a computer. Web servers listen on 80 and 443, SSH on 22 and MySQL on 3306.
+            <code>ss -tlnp</code> lists all TCP ports on which a program is listening.
+          </p>
+          <p>
+            Look at the address in front of the port. <code>127.0.0.1:3306</code> can only be reached from the machine
+            itself. <code>0.0.0.0:3306</code> can be reached from the whole network, which is rarely right for a
+            database.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Who is listening?</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Who is listening?"><code class="language-bash">$ ss -tln
+State   Local Address:Port
+LISTEN  0.0.0.0:22
+LISTEN  0.0.0.0:80
+LISTEN  127.0.0.1:3306</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="working-on-a-server-with-ssh">
+          <h2 id="working-on-a-server-with-ssh">Working on a server with SSH</h2>
+          <p>
+            <code>ssh</code> opens a shell on another computer over an encrypted connection. Sign in with a key pair
+            instead of a password: the <strong>private</strong> key stays on your computer and the
+            <strong>public</strong> key goes to the server.
+          </p>
+          <p>
+            <code>scp</code> copies single files over the same connection, and <code>rsync</code> only transfers what
+            has changed.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">From key to deployment</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="From key to deployment"><code class="language-bash">ssh-keygen -t ed25519
+ssh-copy-id deploy@server.example.com
+ssh deploy@server.example.com
+rsync -av --delete ./dist/ deploy@server.example.com:/var/www/site/</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Ignoring certificate errors</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">curl -k https://api.example.com/login</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">curl -v https://api.example.com/login</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              <code>-k</code> switches off the check that you are talking to the right server. Use <code>-v</code> to
+              find out what is wrong with the certificate.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Copying the private key to a server</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-bash">scp ~/.ssh/id_ed25519 deploy@server.example.com:</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-bash">ssh-copy-id deploy@server.example.com</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Whoever has the private key can sign in as you. Only the public key, which ends in <code>.pub</code>, may
+              leave your computer.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Diagnose a website</h2>
+          <p>
+            The simulator answers for the fictional hosts <code>example.com</code>, <code>shop.example.com</code> and
+            <code>old.example.com</code>. Find out which one has a problem and on which layer.
+          </p>
+          <ol>
+            <li>Look up the address of each host.</li>
+            <li>Send a <code>ping</code> to each host.</li>
+            <li>Request the headers of each website.</li>
+            <li>Write your conclusion in the file <code>diagnosis.txt</code>.</li>
+          </ol>
+          <p><a class="button" href="../../../terminal/">Open the terminal simulator</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>A host can answer a ping and still have a broken web server. Look at the status codes.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-bash">dig +short shop.example.com
+ping -c 2 shop.example.com
+curl -I https://shop.example.com
+dig +short old.example.com
+echo "shop answers with status 503, old has no address" &gt; diagnosis.txt</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="linux/networking">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span><code>ping</code> works, but <code>curl</code> reports
+                "connection refused". What is the likely cause?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>The cable is unplugged</span></label>
+              <label><input type="radio" name="q0" value="1"><span>The name cannot be resolved</span></label>
+              <label><input type="radio" name="q0" value="2" data-correct><span>No program is listening on that port</span></label>
+              <label><input type="radio" name="q0" value="3"><span>The browser is out of date</span></label>
+              <p class="quiz-why" hidden>
+                The computer can be reached, but nothing accepts the connection. Check the web server.
+              </p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>A database listens on <code>127.0.0.1:3306</code>. Who
+                can connect?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>Everyone</span></label>
+              <label><input type="radio" name="q1" value="1" data-correct><span>Only programs on the same machine</span></label>
+              <label><input type="radio" name="q1" value="2"><span>The local network</span></label>
+              <label><input type="radio" name="q1" value="3"><span>Nobody</span></label>
+              <p class="quiz-why" hidden>127.0.0.1 is the loopback address, which never leaves the computer.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend><span class="quiz-number">Question 3 of 3</span>Which file may you put on a server?</legend>
+              <label><input type="radio" name="q2" value="0" data-correct><span>id_ed25519.pub</span></label>
+              <label><input type="radio" name="q2" value="1"><span>id_ed25519</span></label>
+              <label><input type="radio" name="q2" value="2"><span>Both files</span></label>
+              <label><input type="radio" name="q2" value="3"><span>Neither file</span></label>
+              <p class="quiz-why" hidden>The public key only allows the server to recognise you.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:linux/networking" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/linux/processes/"><small>Previous stop</small>Process management</a>
+            <a rel="next" href="../../../learn/linux/bash-basics/"><small>Next stop</small>Bash scripting basics</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#from-cable-to-website">From cable to website</a></li>
+          <li><a href="#talking-http-with-curl">Talking HTTP with curl</a></li>
+          <li><a href="#ports">Ports</a></li>
+          <li><a href="#working-on-a-server-with-ssh">Working on a server with SSH</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>CRUD operations (PHP) | DevPath Lab</title>
+  <meta name="description" content="Create, read, update and delete records through a repository and a redirect after each change.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/php/crud/">
+  <meta property="og:title" content="CRUD operations (PHP) | DevPath Lab">
+  <meta property="og:description" content="Create, read, update and delete records through a repository and a redirect after each change.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/php/crud/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../../learn/php/">PHP</a> <span>Stop 8 of
+        9</span>
+      </p>
+      <h1>CRUD operations</h1>
+      <p>Create, read, update and delete records through a repository and a redirect after each change.</p>
+      <p class="field-meta">
+        <span>Advanced</span> <span>30 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="php/crud" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Put database code in a repository</li>
+            <li>Map each action to a route</li>
+            <li>Check ownership before every change</li>
+          </ul>
+        </section>
+        <section aria-labelledby="four-operations">
+          <h2 id="four-operations">Four operations</h2>
+          <p>
+            Most business applications are built around four operations: <strong>create, read, update and
+            delete</strong>. Each has an SQL statement and a natural HTTP request.
+          </p>
+          <ul>
+            <li>Create: <code>INSERT</code>, with <code>POST /tasks</code></li>
+            <li>Read: <code>SELECT</code>, with <code>GET /tasks</code> or <code>GET /tasks/5</code></li>
+            <li>Update: <code>UPDATE</code>, with <code>POST /tasks/5</code></li>
+            <li>Delete: <code>DELETE</code>, with <code>POST /tasks/5/delete</code></li>
+          </ul>
+          <p>
+            HTML forms only support GET and POST. An API would use <code>PUT</code> or <code>PATCH</code> and
+            <code>DELETE</code> for the last two.
+          </p>
+        </section>
+        <section aria-labelledby="a-repository-class">
+          <h2 id="a-repository-class">A repository class</h2>
+          <p>
+            A repository keeps all SQL for one table in one place. The rest of the application calls methods with clear
+            names and does not need to know how the data is stored.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">TaskRepository.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="TaskRepository.php"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+final class TaskRepository
+{
+    public function __construct(private readonly PDO $db)
+    {
+    }
+
+    public function create(string $title): int
+    {
+        $this-&gt;db-&gt;prepare('INSERT INTO tasks (title) VALUES (?)')-&gt;execute([$title]);
+
+        return (int) $this-&gt;db-&gt;lastInsertId();
+    }
+
+    public function all(): array
+    {
+        return $this-&gt;db-&gt;query('SELECT * FROM tasks ORDER BY id')-&gt;fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function rename(int $id, string $title): bool
+    {
+        $statement = $this-&gt;db-&gt;prepare('UPDATE tasks SET title = ? WHERE id = ?');
+        $statement-&gt;execute([$title, $id]);
+
+        return $statement-&gt;rowCount() === 1;
+    }
+
+    public function delete(int $id): bool
+    {
+        $statement = $this-&gt;db-&gt;prepare('DELETE FROM tasks WHERE id = ?');
+        $statement-&gt;execute([$id]);
+
+        return $statement-&gt;rowCount() === 1;
+    }
+}
+
+$db = new PDO('sqlite::memory:');
+$db-&gt;exec('CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL)');
+
+$tasks = new TaskRepository($db);
+$first = $tasks-&gt;create('Learn PDO');
+$tasks-&gt;create('Build a project');
+$tasks-&gt;rename($first, 'Master PDO');
+var_dump($tasks-&gt;delete(99));
+
+foreach ($tasks-&gt;all() as $task) {
+    echo $task['id'], '. ', $task['title'], "\n";
+}</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>bool(false)
+1. Master PDO
+2. Build a project
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="from-request-to-repository">
+          <h2 id="from-request-to-repository">From request to repository</h2>
+          <p>
+            A controller connects HTTP with your repository. It reads the input, validates it, calls the repository and
+            sends a response. Each step can stop the request with a suitable status code, such as 404 for a record that
+            does not exist or 422 for invalid input.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">update-task.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="update-task.php"><code class="language-php">&lt;?php
+
+$id = (int) $params['id'];
+$title = trim($_POST['title'] ?? '');
+
+if ($title === '' || mb_strlen($title) &gt; 120) {
+    http_response_code(422);
+    render('tasks/edit', ['error' =&gt; 'Enter a title of at most 120 characters.']);
+    exit;
+}
+
+if ($tasks-&gt;findForUser($id, $currentUserId) === null) {
+    http_response_code(404);
+    render('not-found');
+    exit;
+}
+
+$tasks-&gt;rename($id, $title);
+header('Location: /tasks', response_code: 303);
+exit;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="whose-record-is-it">
+          <h2 id="whose-record-is-it">Whose record is it?</h2>
+          <p>
+            Being signed in is not enough. If <code>/tasks/5</code> belongs to someone else, changing the number in the
+            address must not show it. This error is called an <strong>insecure direct object reference</strong>, and it
+            is one of the most common security problems on the web.
+          </p>
+          <p>
+            The safest solution is to put the owner into the query, so that a record of another user simply does not
+            exist.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Ownership as part of the query</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Ownership as part of the query"><code class="language-php">&lt;?php
+
+$statement = $db-&gt;prepare(
+    'SELECT * FROM tasks WHERE id = :id AND user_id = :user'
+);
+$statement-&gt;execute(['id' =&gt; $id, 'user' =&gt; $_SESSION['user_id']]);
+
+$task = $statement-&gt;fetch() ?: null;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Deleting with a link</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;a href="/tasks/5/delete"&gt;Delete&lt;/a&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;form action="/tasks/5/delete" method="post"&gt;
+  &lt;input type="hidden" name="token" value="..."&gt;
+  &lt;button&gt;Delete&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Search engines and browsers that load pages in advance follow links. A GET request must never change data.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Forgetting WHERE</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">$db-&gt;exec('DELETE FROM tasks');</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$db-&gt;prepare('DELETE FROM tasks WHERE id = ?')-&gt;execute([$id]);</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Without a condition, every row is changed or deleted. Write the WHERE part first, then the rest.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Extend the repository</h2>
+          <p>Give tasks a status and count how many are open.</p>
+          <ol>
+            <li>Add a column <code>done</code> that is 0 by default.</li>
+            <li>Write <code>complete(int $id): bool</code>.</li>
+            <li>Write <code>countOpen(): int</code> with an SQL <code>COUNT</code>.</li>
+            <li>Make sure that completing a task that does not exist returns false.</li>
+          </ol>
+          <p><a class="button" href="../../../php-lab/">Practise in the PHP Lab</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>Let the database count. Fetching all rows only to count them in PHP wastes time and memory.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+final class TaskRepository
+{
+    public function __construct(private readonly PDO $db)
+    {
+    }
+
+    public function create(string $title): int
+    {
+        $this-&gt;db-&gt;prepare('INSERT INTO tasks (title) VALUES (?)')-&gt;execute([$title]);
+
+        return (int) $this-&gt;db-&gt;lastInsertId();
+    }
+
+    public function complete(int $id): bool
+    {
+        $statement = $this-&gt;db-&gt;prepare('UPDATE tasks SET done = 1 WHERE id = ?');
+        $statement-&gt;execute([$id]);
+
+        return $statement-&gt;rowCount() === 1;
+    }
+
+    public function countOpen(): int
+    {
+        return (int) $this-&gt;db-&gt;query('SELECT COUNT(*) FROM tasks WHERE done = 0')-&gt;fetchColumn();
+    }
+}
+
+$db = new PDO('sqlite::memory:');
+$db-&gt;exec('CREATE TABLE tasks (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    done INTEGER NOT NULL DEFAULT 0
+)');
+
+$tasks = new TaskRepository($db);
+$id = $tasks-&gt;create('Write tests');
+$tasks-&gt;create('Deploy');
+
+var_dump($tasks-&gt;complete($id));
+var_dump($tasks-&gt;complete(99));
+echo $tasks-&gt;countOpen(), "\n";</code></pre>
+              <div class="code-output">
+                <span>Output</span>
+                <pre><samp>bool(true)
+bool(false)
+1
+</samp></pre>
+              </div>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="php/crud">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>Which HTTP method suits an HTML form that deletes a
+                task?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>GET</span></label>
+              <label><input type="radio" name="q0" value="1" data-correct><span>POST</span></label>
+              <label><input type="radio" name="q0" value="2"><span>HEAD</span></label>
+              <label><input type="radio" name="q0" value="3"><span>Any method</span></label>
+              <p class="quiz-why" hidden>HTML forms support GET and POST only, and GET must not change data.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>User 7 opens <code>/tasks/5</code>, which belongs to
+                user 3. What should happen?
+              </legend>
+              <label><input type="radio" name="q1" value="0" data-correct><span>Show a 404 page</span></label>
+              <label><input type="radio" name="q1" value="1"><span>Show the task as read-only</span></label>
+              <label><input type="radio" name="q1" value="2"><span>Show the task</span></label>
+              <label><input type="radio" name="q1" value="3"><span>Delete the session</span></label>
+              <p class="quiz-why" hidden>
+                For user 7 the task does not exist. A 404 does not even reveal that the number is in use.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>What is the purpose of a repository class?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>It stores the Git history</span></label>
+              <label><input type="radio" name="q2" value="1"><span>It validates forms</span></label>
+              <label><input type="radio" name="q2" value="2"><span>It renders HTML</span></label>
+              <label><input type="radio" name="q2" value="3" data-correct><span>It keeps the SQL for a type of data in one place</span></label>
+              <p class="quiz-why" hidden>When a table changes, you only need to adapt one class.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:php/crud" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/php/databases-with-pdo/"><small>Previous stop</small>Databases with PDO</a>
+            <a rel="next" href="../../../learn/php/security-fundamentals/"><small>Next stop</small>Security fundamentals</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#four-operations">Four operations</a></li>
+          <li><a href="#a-repository-class">A repository class</a></li>
+          <li><a href="#from-request-to-repository">From request to repository</a></li>
+          <li><a href="#whose-record-is-it">Whose record is it?</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

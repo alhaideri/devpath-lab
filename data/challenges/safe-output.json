@@ -1,0 +1,13 @@
+{
+  "id": "safe-output",
+  "type": "slots",
+  "answer": "0,2",
+  "results": {
+    "0,0": "<p title=\"&lt;script&gt;alert('hi')&lt;/script&gt;\">",
+    "0,1": "<p title=\"&lt;script&gt;alert('hi')&lt;/script&gt;\">",
+    "0,2": "<p title=\"&lt;script&gt;alert(&#039;hi&#039;)&lt;/script&gt;\">",
+    "1,0": "<p title=\"<script>alert('hi')</script>\">",
+    "1,1": "<p title=\"<script>alert('hi')</script>\">",
+    "1,2": "<p title=\"<script>alert('hi')</script>\">"
+  }
+}

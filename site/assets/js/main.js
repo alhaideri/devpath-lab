@@ -1,11 +1,12 @@
 import { catalog } from './catalog.js';
+import { colorCode } from './code-colors.js';
 import { gradeQuiz, nextLesson, trackProgress } from './lib/progress.js';
 import {
   getState, onProgress, recordQuiz, setBookmarked, setCompleted, setPreference,
 } from './store.js';
-import { readPageData, showToast } from './ui.js';
+import { showToast } from './ui.js';
 
-/* Runs on every page: theme, copy buttons, progress marks, bookmarks and quizzes. */
+/* Runs on every page: theme, code colours, copy buttons, progress marks, bookmarks and quizzes. */
 
 const root = document.body.dataset.root;
 
@@ -20,6 +21,10 @@ document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
   setPreference('theme', html.dataset.theme);
   document.dispatchEvent(new Event('themechange'));
 });
+
+/* Code colours */
+
+colorCode();
 
 /* Copy buttons */
 
@@ -36,8 +41,8 @@ async function copy(text, button) {
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-copy], [data-copy-text]');
   if (!button) return;
-  if (button.dataset.copyText !== undefined) {
-    copy(button.dataset.copyText, button);
+  if (button.matches('[data-copy-text]')) {
+    copy(button.closest('[data-entry]').querySelector('code').textContent, button);
     return;
   }
   const code = button.closest('.code').querySelector('pre code').textContent;
@@ -148,10 +153,10 @@ showProgress();
 /* Quiz */
 
 for (const form of document.querySelectorAll('[data-quiz]')) {
-  const { quiz } = readPageData();
   const result = form.querySelector('.quiz-result');
   const button = form.querySelector('button');
   const questions = [...form.querySelectorAll('[data-question]')];
+  const answers = questions.map((question) => Number(question.querySelector('[data-correct]').value));
 
   const clear = () => {
     for (const label of form.querySelectorAll('label')) label.classList.remove('is-right', 'is-wrong');
@@ -184,14 +189,12 @@ for (const form of document.querySelectorAll('[data-quiz]')) {
       return;
     }
 
-    const { score, total } = gradeQuiz(quiz, chosen);
+    const { score, total } = gradeQuiz(answers, chosen);
     questions.forEach((question, index) => {
       const labels = question.querySelectorAll('label');
-      if (chosen[index] !== quiz[index].answer) labels[chosen[index]].classList.add('is-wrong');
-      labels[quiz[index].answer].classList.add('is-right');
-      const why = question.querySelector('.quiz-why');
-      why.innerHTML = quiz[index].why; // Escaped by the build script
-      why.hidden = false;
+      if (chosen[index] !== answers[index]) labels[chosen[index]].classList.add('is-wrong');
+      labels[answers[index]].classList.add('is-right');
+      question.querySelector('.quiz-why').hidden = false;
       for (const input of question.querySelectorAll('input')) input.disabled = true;
     });
     result.textContent = score === total

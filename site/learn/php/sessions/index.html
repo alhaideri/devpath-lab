@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Sessions and cookies (PHP) | DevPath Lab</title>
+  <meta name="description" content="Remember visitors between requests and configure session cookies safely.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/php/sessions/">
+  <meta property="og:title" content="Sessions and cookies (PHP) | DevPath Lab">
+  <meta property="og:description" content="Remember visitors between requests and configure session cookies safely.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/php/sessions/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../../learn/php/">PHP</a> <span>Stop 5 of
+        9</span>
+      </p>
+      <h1>Sessions and cookies</h1>
+      <p>Remember visitors between requests and configure session cookies safely.</p>
+      <p class="field-meta">
+        <span>Intermediate</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="php/sessions" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Explain how a session works</li>
+            <li>Store and remove session data</li>
+            <li>Protect the session cookie</li>
+          </ul>
+        </section>
+        <section aria-labelledby="http-forgets-everything">
+          <h2 id="http-forgets-everything">HTTP forgets everything</h2>
+          <p>
+            Every HTTP request stands alone. The server does not know that two requests come from the same person. A
+            session solves this with a <strong>cookie</strong> that contains a random id. The data itself stays on the
+            server.
+          </p>
+          <p>
+            <code>session_start()</code> reads the id, loads the data into <code>$_SESSION</code> and saves your changes
+            at the end of the request. Call it before any output, because cookies travel in the headers.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">visits.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="visits.php"><code class="language-php">&lt;?php
+
+session_start();
+
+$_SESSION['visits'] = ($_SESSION['visits'] ?? 0) + 1;
+
+echo 'Number of visits: ' . $_SESSION['visits'];</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="messages-that-appear-once">
+          <h2 id="messages-that-appear-once">Messages that appear once</h2>
+          <p>
+            After a redirect you often want to show "Your changes are saved". The variables of the first request are
+            gone by then, so keep the message in the session and delete it as soon as it is shown. This is called a
+            flash message.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">flash.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="flash.php"><code class="language-php">&lt;?php
+
+$_SESSION = []; // Stands in for a real session
+
+function flash(string $message): void
+{
+    $_SESSION['flash'] = $message;
+}
+
+function takeFlash(): ?string
+{
+    $message = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
+
+    return $message;
+}
+
+flash('Profile saved.');
+var_dump(takeFlash());
+var_dump(takeFlash());</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>string(14) "Profile saved."
+NULL
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="protecting-the-cookie">
+          <h2 id="protecting-the-cookie">Protecting the cookie</h2>
+          <p>Anyone who knows the session id can act as that visitor. These settings make it hard to steal:</p>
+          <ul>
+            <li><code>httponly</code> hides the cookie from JavaScript</li>
+            <li><code>secure</code> sends it over HTTPS only</li>
+            <li><code>samesite</code> keeps it out of most requests that start on other websites</li>
+            <li><code>use_strict_mode</code> refuses ids that the server did not create</li>
+          </ul>
+          <p>
+            Call <code>session_regenerate_id(true)</code> when someone signs in. An id that was known before then
+            becomes worthless. This prevents <strong>session fixation</strong>.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">login.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="login.php"><code class="language-php">&lt;?php
+
+session_start([
+    'cookie_httponly' =&gt; true,
+    'cookie_secure' =&gt; true,
+    'cookie_samesite' =&gt; 'Lax',
+    'use_strict_mode' =&gt; true,
+]);
+
+if (credentialsAreCorrect($email, $password)) {
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $user-&gt;id;
+}</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="cookies-of-your-own">
+          <h2 id="cookies-of-your-own">Cookies of your own</h2>
+          <p>
+            Use a separate cookie for a preference that is not secret and should outlive the session, such as a colour
+            theme. Visitors can read and edit cookies, so never store a role, a price or a password in one.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">theme.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="theme.php"><code class="language-php">&lt;?php
+
+setcookie('theme', 'dark', [
+    'expires' =&gt; time() + 60 * 60 * 24 * 365,
+    'path' =&gt; '/',
+    'samesite' =&gt; 'Lax',
+]);
+
+// Check the value against a list when you read it
+$theme = $_COOKIE['theme'] ?? 'light';
+$theme = in_array($theme, ['light', 'dark'], true) ? $theme : 'light';</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Output before session_start</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;?php session_start(); ?&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">&lt;?php session_start(); ?&gt;
+&lt;h1&gt;Welcome&lt;/h1&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              The first output sends the headers. After that, PHP cannot set the cookie and reports "headers already
+              sent".
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Signing out by clearing one value</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">unset($_SESSION['user_id']);</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$_SESSION = [];
+session_regenerate_id(true);</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Other data of the user would stay in the session, and the old id would remain valid.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Plan a session-based cart</h2>
+          <p>
+            Write functions that keep a shopping cart in the session. Use a normal array for <code>$_SESSION</code>
+            while you test.
+          </p>
+          <ol>
+            <li>
+              Write <code>addToCart(int $productId, int $quantity)</code>. Adding the same product again increases the
+              quantity.
+            </li>
+            <li>Write <code>removeFromCart(int $productId)</code>.</li>
+            <li>Write <code>cartCount(): int</code>, which returns the total number of items.</li>
+            <li>Decide what should happen with a quantity below 1.</li>
+          </ol>
+          <p><a class="button" href="../../../php-lab/">Practise in the PHP Lab</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>Store the cart as a map from product id to quantity: <code>$_SESSION['cart'][$productId] = 2</code>.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+$_SESSION = [];
+
+function addToCart(int $productId, int $quantity): void
+{
+    if ($quantity &lt; 1) {
+        throw new InvalidArgumentException('The quantity must be at least 1.');
+    }
+    $_SESSION['cart'][$productId] = ($_SESSION['cart'][$productId] ?? 0) + $quantity;
+}
+
+function removeFromCart(int $productId): void
+{
+    unset($_SESSION['cart'][$productId]);
+}
+
+function cartCount(): int
+{
+    return array_sum($_SESSION['cart'] ?? []);
+}
+
+addToCart(7, 2);
+addToCart(7, 1);
+addToCart(9, 1);
+echo cartCount(), "\n";
+
+removeFromCart(7);
+echo cartCount(), "\n";</code></pre>
+              <div class="code-output">
+                <span>Output</span>
+                <pre><samp>4
+1
+</samp></pre>
+              </div>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="php/sessions">
+            <fieldset data-question="0">
+              <legend><span class="quiz-number">Question 1 of 3</span>What does the session cookie contain?</legend>
+              <label><input type="radio" name="q0" value="0" data-correct><span>A random id</span></label>
+              <label><input type="radio" name="q0" value="1"><span>All session data</span></label>
+              <label><input type="radio" name="q0" value="2"><span>The password hash</span></label>
+              <label><input type="radio" name="q0" value="3"><span>The user name</span></label>
+              <p class="quiz-why" hidden>
+                The data stays on the server. The browser only gets an id that refers to it.
+              </p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>Why do you call <code>session_regenerate_id(true)</code>
+                after a sign-in?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>To make the session faster</span></label>
+              <label><input type="radio" name="q1" value="1"><span>To delete the session data</span></label>
+              <label><input type="radio" name="q1" value="2"><span>To extend the session</span></label>
+              <label><input type="radio" name="q1" value="3" data-correct><span>To prevent session fixation</span></label>
+              <p class="quiz-why" hidden>An attacker who planted or saw the old id can no longer use it.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>Which value may you store in a normal cookie?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>The role of the user</span></label>
+              <label><input type="radio" name="q2" value="1"><span>The price of an order</span></label>
+              <label><input type="radio" name="q2" value="2" data-correct><span>The preferred colour theme</span></label>
+              <label><input type="radio" name="q2" value="3"><span>The password</span></label>
+              <p class="quiz-why" hidden>Visitors can change cookies, so only harmless preferences belong there.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:php/sessions" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/php/forms/"><small>Previous stop</small>Handling forms</a>
+            <a rel="next" href="../../../learn/php/object-oriented-php/"><small>Next stop</small>Object-oriented PHP</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#http-forgets-everything">HTTP forgets everything</a></li>
+          <li><a href="#messages-that-appear-once">Messages that appear once</a></li>
+          <li><a href="#protecting-the-cookie">Protecting the cookie</a></li>
+          <li><a href="#cookies-of-your-own">Cookies of your own</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

@@ -1,0 +1,1275 @@
+{
+  "blank": {
+    "html": [
+      "<h1>Hello, web</h1>",
+      "<p>Edit the HTML and CSS. The preview updates as you type.</p>"
+    ],
+    "css": [
+      "body {",
+      "  font-family: system-ui, sans-serif;",
+      "  line-height: 1.5;",
+      "}",
+      ""
+    ]
+  },
+  "profile-card": {
+    "html": [
+      "<article class=\"card\">",
+      "  <div class=\"avatar\" aria-hidden=\"true\">AL</div>",
+      "  <h1>Ada Lovelace</h1>",
+      "  <p>Wrote the first published computer program in 1843.</p>",
+      "  <ul>",
+      "    <li>Mathematics</li>",
+      "    <li>Algorithms</li>",
+      "    <li>Writing</li>",
+      "  </ul>",
+      "  <a href=\"#\">View profile</a>",
+      "</article>"
+    ],
+    "css": [
+      "* {",
+      "  box-sizing: border-box;",
+      "}",
+      "",
+      "body {",
+      "  display: grid;",
+      "  place-items: center;",
+      "  min-height: 90vh;",
+      "  font-family: system-ui, sans-serif;",
+      "  color: #15181a;",
+      "  background: #ffd447;",
+      "}",
+      "",
+      ".card {",
+      "  width: min(320px, 100%);",
+      "  padding: 28px;",
+      "  background: white;",
+      "  border: 3px solid #15181a;",
+      "  border-radius: 12px;",
+      "}",
+      "",
+      ".avatar {",
+      "  display: grid;",
+      "  place-items: center;",
+      "  width: 64px;",
+      "  height: 64px;",
+      "  font-size: 22px;",
+      "  font-weight: 700;",
+      "  color: white;",
+      "  background: #6746bd;",
+      "  border-radius: 50%;",
+      "}",
+      "",
+      "h1 {",
+      "  margin: 16px 0 4px;",
+      "  font-size: 26px;",
+      "}",
+      "",
+      "ul {",
+      "  display: flex;",
+      "  flex-wrap: wrap;",
+      "  gap: 8px;",
+      "  padding: 0;",
+      "  list-style: none;",
+      "}",
+      "",
+      "li {",
+      "  padding: 4px 10px;",
+      "  font-size: 14px;",
+      "  border: 1.5px solid #15181a;",
+      "  border-radius: 6px;",
+      "}",
+      "",
+      "a {",
+      "  display: block;",
+      "  padding: 12px;",
+      "  font-weight: 700;",
+      "  text-align: center;",
+      "  color: white;",
+      "  background: #15181a;",
+      "  border-radius: 8px;",
+      "  transition: background-color 150ms;",
+      "}",
+      "",
+      "a:hover {",
+      "  background: #6746bd;",
+      "}",
+      ""
+    ]
+  },
+  "layout": {
+    "html": [
+      "<header>Header</header>",
+      "<nav>Navigation</nav>",
+      "<main>",
+      "  <h1>Main content</h1>",
+      "  <p>Make the preview narrower to see one column.</p>",
+      "</main>",
+      "<footer>Footer</footer>"
+    ],
+    "css": [
+      "body {",
+      "  display: grid;",
+      "  gap: 8px;",
+      "  margin: 0;",
+      "  padding: 8px;",
+      "  font-family: system-ui, sans-serif;",
+      "}",
+      "",
+      "body > * {",
+      "  padding: 16px;",
+      "  background: #dfeafa;",
+      "}",
+      "",
+      "@media (min-width: 480px) {",
+      "  body {",
+      "    grid-template-columns: 140px 1fr;",
+      "  }",
+      "",
+      "  header,",
+      "  footer {",
+      "    grid-column: 1 / -1;",
+      "  }",
+      "}",
+      ""
+    ]
+  },
+  "html/elements-and-attributes/exercise": {
+    "html": [
+      "Sam Rivera",
+      "",
+      "I am an ICT graduate who likes to build useful websites.",
+      "",
+      "Skills",
+      "",
+      "I work with HTML, CSS and PHP."
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/links-and-images/exercise": {
+    "html": [
+      "<h1>Photo club</h1>",
+      "<p>To become a member click <a href=\"/join\">here</a>.</p>",
+      "",
+      "<h2>Gallery</h2>",
+      "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%231763c0'/%3E%3Ccircle cx='240' cy='60' r='28' fill='white'/%3E%3C/svg%3E\">",
+      "The moon above the harbour"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/lists-and-tables/exercise": {
+    "html": [
+      "Course timetable",
+      "",
+      "Monday - HTML forms - Room 2",
+      "Wednesday - CSS Grid - Room 4",
+      "",
+      "Bring: laptop, charger, notebook"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/semantic-html/exercise": {
+    "html": [
+      "<div class=\"header\">",
+      "  <div class=\"title\">Dev diary</div>",
+      "  <div class=\"nav\"><a href=\"/\">Home</a> <a href=\"/about\">About</a></div>",
+      "</div>",
+      "<div class=\"content\">",
+      "  <div class=\"post\">",
+      "    <div class=\"post-title\">Learning Grid</div>",
+      "    <div>4 May 2026</div>",
+      "    <div>Today I built my first grid layout.</div>",
+      "  </div>",
+      "</div>",
+      "<div class=\"footer\">Written by Sam</div>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/forms/exercise": {
+    "html": [
+      "<form action=\"/contact\" method=\"post\">",
+      "  <!-- Add your fields here -->",
+      "</form>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/accessibility/exercise": {
+    "html": [
+      "<div class=\"card\">",
+      "  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='100'%3E%3Crect width='240' height='100' fill='%231a7446'/%3E%3C/svg%3E\">",
+      "  <h2>Linux basics <span class=\"dot\"></span></h2>",
+      "  <div class=\"btn\">Join the waiting list</div>",
+      "  <button>&#9829;</button>",
+      "</div>"
+    ],
+    "css": [
+      ".card { width: 240px; padding: 16px; border: 1px solid #ccc; }",
+      ".dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: crimson; }",
+      ".btn { padding: 8px 12px; color: white; background: #15181a; border: 0; font: inherit; }"
+    ]
+  },
+  "html/native-interactive/exercise": {
+    "html": [
+      "<h1>Help</h1>",
+      "<!-- Three questions -->",
+      "",
+      "<!-- A button and a popover -->"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/elements-and-attributes/0": {
+    "html": [
+      "<p>HTML has <strong>one job</strong>: describing content.</p>",
+      "",
+      "<!-- A void element: no content and no closing tag -->",
+      "<hr>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/elements-and-attributes/1": {
+    "html": [
+      "<p id=\"intro\" class=\"lead highlighted\" lang=\"en\">",
+      "  Welcome to the course.",
+      "</p>",
+      "",
+      "<!-- Disabled, because the attribute is present -->",
+      "<button type=\"button\" disabled>Send</button>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/elements-and-attributes/2": {
+    "html": [
+      "<!doctype html>",
+      "<html lang=\"en\">",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <title>My first page</title>",
+      "    <meta name=\"description\" content=\"A short page about my projects.\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Hello, web</h1>",
+      "    <p>This page is valid HTML.</p>",
+      "  </body>",
+      "</html>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/links-and-images/0": {
+    "html": [
+      "<a href=\"https://developer.mozilla.org/\">MDN Web Docs</a>",
+      "<a href=\"/projects/weather-app.html\">Weather app</a>",
+      "<a href=\"#contact\">Contact details</a>",
+      "<a href=\"mailto:hello@example.com\">Email me</a>",
+      "",
+      "<h2 id=\"contact\">Contact</h2>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/links-and-images/1": {
+    "html": [
+      "<p>",
+      "  Read the <a href=\"/guide.html\">installation guide</a>",
+      "  before you start.",
+      "</p>",
+      "<p>",
+      "  <a href=\"/report.pdf\">Annual report 2025 (PDF, 2 MB)</a>",
+      "</p>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/links-and-images/2": {
+    "html": [
+      "<figure>",
+      "  <img",
+      "    src=\"/images/dashboard.png\"",
+      "    alt=\"Dashboard showing three completed courses\"",
+      "    width=\"960\"",
+      "    height=\"540\"",
+      "    loading=\"lazy\">",
+      "  <figcaption>The learner dashboard after one week.</figcaption>",
+      "</figure>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/lists-and-tables/0": {
+    "html": [
+      "<ol>",
+      "  <li>Clone the repository</li>",
+      "  <li>Start the server</li>",
+      "</ol>",
+      "",
+      "<ul>",
+      "  <li>HTML</li>",
+      "  <li>CSS</li>",
+      "</ul>",
+      "",
+      "<dl>",
+      "  <dt>Server</dt>",
+      "  <dd>A computer that answers requests.</dd>",
+      "  <dt>Client</dt>",
+      "  <dd>The program that sends them, often a browser.</dd>",
+      "</dl>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/lists-and-tables/1": {
+    "html": [
+      "<ul>",
+      "  <li>",
+      "    Front end",
+      "    <ul>",
+      "      <li>HTML</li>",
+      "      <li>CSS</li>",
+      "    </ul>",
+      "  </li>",
+      "  <li>Back end</li>",
+      "</ul>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/lists-and-tables/2": {
+    "html": [
+      "<table>",
+      "  <caption>Lessons completed this month</caption>",
+      "  <thead>",
+      "    <tr>",
+      "      <th scope=\"col\">Path</th>",
+      "      <th scope=\"col\">Completed</th>",
+      "    </tr>",
+      "  </thead>",
+      "  <tbody>",
+      "    <tr>",
+      "      <th scope=\"row\">HTML</th>",
+      "      <td>7</td>",
+      "    </tr>",
+      "    <tr>",
+      "      <th scope=\"row\">CSS</th>",
+      "      <td>4</td>",
+      "    </tr>",
+      "  </tbody>",
+      "</table>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/semantic-html/0": {
+    "html": [
+      "<header>",
+      "  <a href=\"/\">Harbour Library</a>",
+      "  <nav aria-label=\"Main\">",
+      "    <a href=\"/books\">Books</a>",
+      "    <a href=\"/events\">Events</a>",
+      "  </nav>",
+      "</header>",
+      "",
+      "<main>",
+      "  <h1>Events in March</h1>",
+      "  <p>All events are free for members.</p>",
+      "</main>",
+      "",
+      "<footer>",
+      "  <p>Open Monday to Saturday, 9:00 to 18:00</p>",
+      "</footer>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/semantic-html/1": {
+    "html": [
+      "<section aria-labelledby=\"news\">",
+      "  <h2 id=\"news\">Latest news</h2>",
+      "",
+      "  <article>",
+      "    <h3>New reading room</h3>",
+      "    <p>",
+      "      Opened on",
+      "      <time datetime=\"2026-03-02\">2 March 2026</time>.",
+      "    </p>",
+      "  </article>",
+      "",
+      "  <article>",
+      "    <h3>Longer opening hours</h3>",
+      "    <p>We now open on Saturday.</p>",
+      "  </article>",
+      "</section>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/semantic-html/2": {
+    "html": [
+      "<h1>Web development course</h1>",
+      "",
+      "<h2>Front end</h2>",
+      "<h3>HTML</h3>",
+      "<h3>CSS</h3>",
+      "",
+      "<h2>Back end</h2>",
+      "<h3>PHP</h3>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/forms/0": {
+    "html": [
+      "<form action=\"/search\" method=\"get\">",
+      "  <label for=\"q\">Search lessons</label>",
+      "  <input type=\"search\" id=\"q\" name=\"q\">",
+      "  <button type=\"submit\">Search</button>",
+      "</form>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/forms/1": {
+    "html": [
+      "<form action=\"/register\" method=\"post\">",
+      "  <p>",
+      "    <label for=\"email\">Email address</label>",
+      "    <input type=\"email\" id=\"email\" name=\"email\"",
+      "           autocomplete=\"email\" required>",
+      "  </p>",
+      "  <p>",
+      "    <label for=\"password\">Password</label>",
+      "    <input type=\"password\" id=\"password\" name=\"password\"",
+      "           autocomplete=\"new-password\" minlength=\"10\"",
+      "           aria-describedby=\"password-help\" required>",
+      "    <small id=\"password-help\">Use at least 10 characters.</small>",
+      "  </p>",
+      "  <button type=\"submit\">Create account</button>",
+      "</form>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/forms/2": {
+    "html": [
+      "<fieldset>",
+      "  <legend>How much experience do you have?</legend>",
+      "",
+      "  <input type=\"radio\" id=\"level-new\" name=\"level\" value=\"new\" checked>",
+      "  <label for=\"level-new\">I am new to this</label>",
+      "",
+      "  <input type=\"radio\" id=\"level-some\" name=\"level\" value=\"some\">",
+      "  <label for=\"level-some\">I have built a few pages</label>",
+      "</fieldset>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/forms/3": {
+    "html": [
+      "<label for=\"seats\">Seats (1 to 6)</label>",
+      "<input type=\"number\" id=\"seats\" name=\"seats\" min=\"1\" max=\"6\" required>",
+      "",
+      "<label for=\"postcode\">Postcode, for example 1234 AB</label>",
+      "<input type=\"text\" id=\"postcode\" name=\"postcode\"",
+      "       pattern=\"[0-9]{4} ?[A-Za-z]{2}\" autocomplete=\"postal-code\">"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/accessibility/0": {
+    "html": [
+      "<body>",
+      "  <a class=\"skip-link\" href=\"#content\">Skip to content</a>",
+      "  <nav aria-label=\"Main\">",
+      "    <a href=\"/\">Home</a>",
+      "    <a href=\"/courses\">Courses</a>",
+      "  </nav>",
+      "  <main id=\"content\" tabindex=\"-1\">",
+      "    <h1>Courses</h1>",
+      "  </main>",
+      "</body>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/accessibility/1": {
+    "html": [
+      "<button type=\"button\" aria-label=\"Close menu\">",
+      "  <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\">",
+      "    <path d=\"M2 2l12 12M14 2L2 14\" stroke=\"currentColor\"/>",
+      "  </svg>",
+      "</button>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/accessibility/2": {
+    "html": [
+      "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"filters\">",
+      "  Filters",
+      "</button>",
+      "<div id=\"filters\" hidden>Filter options go here</div>",
+      "",
+      "<!-- Text that a script puts here is read aloud -->",
+      "<p role=\"status\"></p>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/native-interactive/0": {
+    "html": [
+      "<details name=\"faq\" open>",
+      "  <summary>Do I need experience?</summary>",
+      "  <p>No. The first lesson starts from zero.</p>",
+      "</details>",
+      "",
+      "<details name=\"faq\">",
+      "  <summary>Is the course free?</summary>",
+      "  <p>Yes, all lessons are free.</p>",
+      "</details>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "html/native-interactive/2": {
+    "html": [
+      "<button type=\"button\" popovertarget=\"menu\">Menu</button>",
+      "",
+      "<nav id=\"menu\" popover aria-label=\"Account\">",
+      "  <a href=\"/profile\">Profile</a>",
+      "  <a href=\"/settings\">Settings</a>",
+      "</nav>"
+    ],
+    "css": [
+      ""
+    ]
+  },
+  "css/selectors-and-properties/exercise": {
+    "html": [
+      "<ul class=\"tasks\">",
+      "  <li><label><input type=\"checkbox\" checked> Learn selectors</label></li>",
+      "  <li><label><input type=\"checkbox\"> Learn the <a href=\"#\">box model</a></label></li>",
+      "  <li><label><input type=\"checkbox\"> Learn Flexbox</label></li>",
+      "  <li><label><input type=\"checkbox\"> Learn Grid</label></li>",
+      "</ul>"
+    ],
+    "css": [
+      ".tasks {",
+      "  padding: 0;",
+      "  list-style: none;",
+      "}",
+      "",
+      ".tasks li {",
+      "  padding: 12px;",
+      "  border-bottom: 1px solid #d5dad8;",
+      "}",
+      "",
+      "/* Your rules go here */",
+      ""
+    ]
+  },
+  "css/box-model/exercise": {
+    "html": [
+      "<article class=\"card\">",
+      "  <h2>Student plan</h2>",
+      "  <p>All lessons and projects.</p>",
+      "  <p><strong>Free</strong></p>",
+      "</article>"
+    ],
+    "css": [
+      ".card {",
+      "  border: 2px solid #15181a;",
+      "}",
+      ""
+    ]
+  },
+  "css/flexbox/exercise": {
+    "html": [
+      "<article class=\"media\">",
+      "  <div class=\"avatar\">SR</div>",
+      "  <div class=\"text\">",
+      "    <strong>Sam Rivera</strong>",
+      "    <p>Completed the Flexbox lesson.</p>",
+      "  </div>",
+      "  <button>Follow</button>",
+      "</article>"
+    ],
+    "css": [
+      ".avatar {",
+      "  width: 56px;",
+      "  height: 56px;",
+      "  line-height: 56px;",
+      "  text-align: center;",
+      "  color: white;",
+      "  background: #1763c0;",
+      "  border-radius: 50%;",
+      "}",
+      "",
+      ".text p {",
+      "  margin: 0;",
+      "}",
+      "",
+      ".media {",
+      "  ",
+      "}",
+      ""
+    ]
+  },
+  "css/grid/exercise": {
+    "html": [
+      "<div class=\"courses\">",
+      "  <article class=\"featured\">Full-stack project</article>",
+      "  <article>HTML</article>",
+      "  <article>CSS</article>",
+      "  <article>PHP</article>",
+      "  <article>Linux</article>",
+      "  <article>Bash</article>",
+      "</div>"
+    ],
+    "css": [
+      "article {",
+      "  padding: 24px;",
+      "  color: white;",
+      "  background: #1763c0;",
+      "}",
+      "",
+      ".featured {",
+      "  background: #15181a;",
+      "}",
+      "",
+      ".courses {",
+      "  ",
+      "}",
+      ""
+    ]
+  },
+  "css/responsive-design/exercise": {
+    "html": [
+      "<section class=\"hero\">",
+      "  <div>",
+      "    <h1>Learn web development</h1>",
+      "    <p>Short lessons with real projects.</p>",
+      "  </div>",
+      "  <div class=\"picture\"></div>",
+      "</section>"
+    ],
+    "css": [
+      ".hero {",
+      "  width: 900px;",
+      "  display: grid;",
+      "  grid-template-columns: 1fr 1fr;",
+      "}",
+      "",
+      "h1 {",
+      "  font-size: 48px;",
+      "}",
+      "",
+      ".picture {",
+      "  min-height: 160px;",
+      "  background: #1763c0;",
+      "}",
+      ""
+    ]
+  },
+  "css/transitions-and-animations/exercise": {
+    "html": [
+      "<label>",
+      "  <input type=\"checkbox\" class=\"switch\"> Dark mode",
+      "</label>"
+    ],
+    "css": [
+      ".switch {",
+      "  appearance: none;",
+      "  width: 52px;",
+      "  height: 28px;",
+      "  padding: 4px;",
+      "  vertical-align: middle;",
+      "  background: #8a9398;",
+      "  border-radius: 14px;",
+      "}",
+      "",
+      ".switch::before {",
+      "  content: \"\";",
+      "  display: block;",
+      "  width: 20px;",
+      "  height: 20px;",
+      "  background: white;",
+      "  border-radius: 50%;",
+      "}",
+      ""
+    ]
+  },
+  "css/custom-properties/exercise": {
+    "html": [
+      "<label><input type=\"checkbox\" id=\"dark\"> Dark theme</label>",
+      "<article class=\"card\">",
+      "  <h2>Custom properties</h2>",
+      "  <p>One set of rules, two themes.</p>",
+      "  <button>Continue</button>",
+      "</article>"
+    ],
+    "css": [
+      "body {",
+      "  color: #15181a;",
+      "  background: #ffffff;",
+      "}",
+      "",
+      ".card {",
+      "  padding: 24px;",
+      "  border: 1px solid #15181a;",
+      "}",
+      "",
+      "button {",
+      "  padding: 8px 16px;",
+      "  color: #ffffff;",
+      "  background: #1763c0;",
+      "  border: 0;",
+      "}",
+      ""
+    ]
+  },
+  "css/selectors-and-properties/0": {
+    "html": [
+      "<section class=\"card\">",
+      "  <h2>CSS course</h2>",
+      "  <p>Read the <a href=\"https://developer.mozilla.org/\">MDN guide</a>.</p>",
+      "</section>"
+    ],
+    "css": [
+      ".card {",
+      "  padding: 16px;",
+      "  border: 1px solid #d5dad8;",
+      "}",
+      "",
+      ".card > h2 {",
+      "  margin-top: 0;",
+      "  color: #1763c0;",
+      "}",
+      "",
+      ".card a[href^=\"https\"] {",
+      "  font-weight: 700;",
+      "}"
+    ]
+  },
+  "css/selectors-and-properties/1": {
+    "html": [
+      "<ul>",
+      "  <li><a href=\"#\">First</a></li>",
+      "  <li><a href=\"#\">Second</a></li>",
+      "  <li><a href=\"#\">Third</a></li>",
+      "</ul>",
+      "<label><input type=\"checkbox\"> Read this lesson</label>"
+    ],
+    "css": [
+      "li:nth-child(even) {",
+      "  background: #f2f4f3;",
+      "}",
+      "",
+      "a:is(:hover, :focus-visible) {",
+      "  text-decoration-thickness: 3px;",
+      "}",
+      "",
+      "/* A label whose checkbox is ticked */",
+      "label:has(:checked) {",
+      "  text-decoration: line-through;",
+      "}"
+    ]
+  },
+  "css/selectors-and-properties/2": {
+    "html": [
+      "<p class=\"lead\">Which colour am I?</p>",
+      "<p>And which colour am I?</p>"
+    ],
+    "css": [
+      "/* 0, 1, 0: wins, even though it comes first */",
+      ".lead {",
+      "  color: #1a7446;",
+      "}",
+      "",
+      "/* 0, 0, 1 */",
+      "p {",
+      "  color: #c23b14;",
+      "}"
+    ]
+  },
+  "css/box-model/0": {
+    "html": [
+      "<div class=\"box\">Inspect me with your developer tools.</div>"
+    ],
+    "css": [
+      ".box {",
+      "  width: 200px;",
+      "  padding: 20px;",
+      "  border: 5px solid #1763c0;",
+      "  margin: 30px;",
+      "  background: #dfeafa;",
+      "}"
+    ]
+  },
+  "css/box-model/1": {
+    "html": [
+      "<div class=\"column\">Left half</div>",
+      "<div class=\"column\">Right half</div>"
+    ],
+    "css": [
+      "*,",
+      "*::before,",
+      "*::after {",
+      "  box-sizing: border-box;",
+      "}",
+      "",
+      ".column {",
+      "  width: 50%;",
+      "  padding: 24px; /* No longer makes the column wider */",
+      "  float: left;",
+      "  border: 1px solid #1763c0;",
+      "}"
+    ]
+  },
+  "css/box-model/2": {
+    "html": [
+      "<p class=\"first\">First paragraph</p>",
+      "<p class=\"second\">Second paragraph</p>"
+    ],
+    "css": [
+      ".first {",
+      "  margin-bottom: 40px;",
+      "}",
+      "",
+      ".second {",
+      "  margin-top: 20px;",
+      "}",
+      "",
+      "p {",
+      "  background: #dfeafa;",
+      "}"
+    ]
+  },
+  "css/flexbox/0": {
+    "html": [
+      "<header class=\"site-header\">",
+      "  <strong>DevPath</strong>",
+      "  <nav>",
+      "    <a href=\"#\">Learn</a>",
+      "    <a href=\"#\">Practice</a>",
+      "  </nav>",
+      "</header>"
+    ],
+    "css": [
+      ".site-header {",
+      "  display: flex;",
+      "  justify-content: space-between;",
+      "  align-items: center;",
+      "  gap: 24px;",
+      "  padding: 16px;",
+      "  background: #dfeafa;",
+      "}",
+      "",
+      ".site-header nav {",
+      "  display: flex;",
+      "  gap: 16px;",
+      "}"
+    ]
+  },
+  "css/flexbox/1": {
+    "html": [
+      "<form class=\"search\">",
+      "  <input type=\"search\" aria-label=\"Search\">",
+      "  <button>Search</button>",
+      "</form>"
+    ],
+    "css": [
+      ".search {",
+      "  display: flex;",
+      "  gap: 8px;",
+      "}",
+      "",
+      ".search input {",
+      "  flex: 1;      /* Takes all remaining space */",
+      "  min-width: 0; /* Allows it to become narrow */",
+      "  padding: 8px;",
+      "}",
+      "",
+      ".search button {",
+      "  flex: none;   /* Keeps its natural size */",
+      "}"
+    ]
+  },
+  "css/flexbox/2": {
+    "html": [
+      "<div class=\"cards\">",
+      "  <article>HTML</article>",
+      "  <article>CSS</article>",
+      "  <article>PHP</article>",
+      "</div>"
+    ],
+    "css": [
+      ".cards {",
+      "  display: flex;",
+      "  flex-wrap: wrap;",
+      "  gap: 16px;",
+      "}",
+      "",
+      ".cards article {",
+      "  flex: 1 1 180px;",
+      "  padding: 16px;",
+      "  background: #dfeafa;",
+      "}"
+    ]
+  },
+  "css/grid/0": {
+    "html": [
+      "<div class=\"layout\">",
+      "  <aside>Navigation</aside>",
+      "  <main>Content</main>",
+      "</div>"
+    ],
+    "css": [
+      ".layout {",
+      "  display: grid;",
+      "  grid-template-columns: 160px 1fr;",
+      "  gap: 24px;",
+      "}",
+      "",
+      ".layout > * {",
+      "  padding: 16px;",
+      "  background: #dfeafa;",
+      "}"
+    ]
+  },
+  "css/grid/1": {
+    "html": [
+      "<div class=\"gallery\">",
+      "  <div></div><div></div><div></div>",
+      "  <div></div><div></div><div></div>",
+      "</div>"
+    ],
+    "css": [
+      ".gallery {",
+      "  display: grid;",
+      "  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));",
+      "  gap: 16px;",
+      "}",
+      "",
+      ".gallery > * {",
+      "  aspect-ratio: 4 / 3;",
+      "  background: #1763c0;",
+      "}"
+    ]
+  },
+  "css/grid/2": {
+    "html": [
+      "<div class=\"page\">",
+      "  <header>Header</header>",
+      "  <nav>Menu</nav>",
+      "  <main>Content</main>",
+      "  <footer>Footer</footer>",
+      "</div>"
+    ],
+    "css": [
+      ".page {",
+      "  display: grid;",
+      "  grid-template-columns: 140px 1fr;",
+      "  grid-template-areas:",
+      "    \"header header\"",
+      "    \"menu   content\"",
+      "    \"footer footer\";",
+      "  gap: 8px;",
+      "}",
+      "",
+      ".page header { grid-area: header; }",
+      ".page nav    { grid-area: menu; }",
+      ".page main   { grid-area: content; }",
+      ".page footer { grid-area: footer; }",
+      "",
+      ".page > * {",
+      "  padding: 16px;",
+      "  background: #dfeafa;",
+      "}"
+    ]
+  },
+  "css/responsive-design/0": {
+    "html": [
+      "<div class=\"layout\">",
+      "  <main>Article</main>",
+      "  <aside>Related lessons</aside>",
+      "</div>"
+    ],
+    "css": [
+      ".layout {",
+      "  display: grid;",
+      "  gap: 24px;",
+      "}",
+      "",
+      "@media (min-width: 45rem) {",
+      "  .layout {",
+      "    grid-template-columns: 2fr 1fr;",
+      "  }",
+      "}",
+      "",
+      ".layout > * {",
+      "  padding: 16px;",
+      "  background: #dfeafa;",
+      "}"
+    ]
+  },
+  "css/responsive-design/1": {
+    "html": [
+      "<article class=\"prose\">",
+      "  <h1>Designing for every screen</h1>",
+      "  <p>Lines of 45 to 75 characters are comfortable to read. Longer lines make it hard to find the start of the next one.</p>",
+      "</article>"
+    ],
+    "css": [
+      "h1 {",
+      "  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);",
+      "  line-height: 1.1;",
+      "}",
+      "",
+      ".prose {",
+      "  max-width: 65ch; /* About 65 characters per line */",
+      "  padding-inline: clamp(1rem, 4vw, 3rem);",
+      "}"
+    ]
+  },
+  "css/responsive-design/2": {
+    "html": [
+      "<div class=\"slot\">",
+      "  <article class=\"card\">",
+      "    <strong>Grid</strong>",
+      "    <p>Resize the preview to change my layout.</p>",
+      "  </article>",
+      "</div>"
+    ],
+    "css": [
+      ".slot {",
+      "  container-type: inline-size;",
+      "}",
+      "",
+      ".card {",
+      "  display: grid;",
+      "  gap: 12px;",
+      "  padding: 16px;",
+      "  background: #dfeafa;",
+      "}",
+      "",
+      "@container (min-width: 24rem) {",
+      "  .card {",
+      "    grid-template-columns: 96px 1fr;",
+      "  }",
+      "}"
+    ]
+  },
+  "css/responsive-design/3": {
+    "html": [
+      "<div class=\"table-wrapper\">",
+      "  <table>",
+      "    <tr><td>A</td><td>wide</td><td>table</td><td>can</td><td>scroll</td></tr>",
+      "  </table>",
+      "</div>"
+    ],
+    "css": [
+      "img,",
+      "video {",
+      "  max-width: 100%;",
+      "  height: auto;",
+      "}",
+      "",
+      ".table-wrapper {",
+      "  overflow-x: auto;",
+      "}"
+    ]
+  },
+  "css/transitions-and-animations/0": {
+    "html": [
+      "<button class=\"button\">Start lesson</button>"
+    ],
+    "css": [
+      ".button {",
+      "  padding: 12px 20px;",
+      "  color: white;",
+      "  background: #1763c0;",
+      "  border: 0;",
+      "  transition: background-color 150ms ease-out,",
+      "              transform 150ms ease-out;",
+      "}",
+      "",
+      ".button:hover {",
+      "  background: #0f4a94;",
+      "}",
+      "",
+      ".button:active {",
+      "  transform: translateY(2px);",
+      "}"
+    ]
+  },
+  "css/transitions-and-animations/1": {
+    "html": [
+      "<div class=\"loader\" role=\"img\" aria-label=\"Loading\"></div>"
+    ],
+    "css": [
+      "@keyframes spin {",
+      "  to {",
+      "    transform: rotate(1turn);",
+      "  }",
+      "}",
+      "",
+      ".loader {",
+      "  width: 40px;",
+      "  height: 40px;",
+      "  border: 5px solid #dfeafa;",
+      "  border-top-color: #1763c0;",
+      "  border-radius: 50%;",
+      "  animation: spin 800ms linear infinite;",
+      "}"
+    ]
+  },
+  "css/transitions-and-animations/2": {
+    "html": [
+      "<div class=\"panel\">I appear gently, or not at all.</div>"
+    ],
+    "css": [
+      ".panel {",
+      "  padding: 24px;",
+      "  background: #dfeafa;",
+      "}",
+      "",
+      "@media (prefers-reduced-motion: no-preference) {",
+      "  @keyframes rise {",
+      "    from {",
+      "      opacity: 0;",
+      "      transform: translateY(16px);",
+      "    }",
+      "  }",
+      "",
+      "  .panel {",
+      "    animation: rise 400ms ease-out both;",
+      "  }",
+      "}"
+    ]
+  },
+  "css/custom-properties/0": {
+    "html": [
+      "<p class=\"notice\"><strong>Tip:</strong> change the accent colour in one place.</p>"
+    ],
+    "css": [
+      ":root {",
+      "  --accent: #6746bd;",
+      "  --space: 8px;",
+      "}",
+      "",
+      ".notice {",
+      "  padding: calc(var(--space) * 2);",
+      "  border: 2px solid var(--accent);",
+      "}",
+      "",
+      ".notice strong {",
+      "  color: var(--accent);",
+      "}"
+    ]
+  },
+  "css/custom-properties/1": {
+    "html": [
+      "<span class=\"badge\">Draft</span>",
+      "<span class=\"badge success\">Published</span>",
+      "<span class=\"badge danger\">Rejected</span>"
+    ],
+    "css": [
+      ".badge {",
+      "  padding: 4px 12px;",
+      "  color: white;",
+      "  background: var(--badge-colour, #565e63);",
+      "  border-radius: 4px;",
+      "}",
+      "",
+      ".badge.success { --badge-colour: #1a7446; }",
+      ".badge.danger  { --badge-colour: #b02318; }"
+    ]
+  },
+  "css/custom-properties/2": {
+    "html": [
+      "<p>This text follows your <a href=\"#\">system theme</a>.</p>"
+    ],
+    "css": [
+      ":root {",
+      "  color-scheme: light dark;",
+      "  --ground: #ffffff;",
+      "  --ink: #15181a;",
+      "  --accent: #1763c0;",
+      "}",
+      "",
+      "@media (prefers-color-scheme: dark) {",
+      "  :root {",
+      "    --ground: #141618;",
+      "    --ink: #eceeed;",
+      "    --accent: #78b4ff;",
+      "  }",
+      "}",
+      "",
+      "body {",
+      "  color: var(--ink);",
+      "  background: var(--ground);",
+      "}",
+      "",
+      "a {",
+      "  color: var(--accent);",
+      "}"
+    ]
+  },
+  "css/custom-properties/3": {
+    "html": [
+      "<main id=\"content\">",
+      "  <a class=\"link\" href=\"#\">I am green</a>",
+      "</main>"
+    ],
+    "css": [
+      "@layer base, components;",
+      "",
+      "@layer components {",
+      "  .link {",
+      "    color: #1a7446; /* Wins */",
+      "  }",
+      "}",
+      "",
+      "@layer base {",
+      "  #content a.link {",
+      "    color: #c23b14;",
+      "  }",
+      "}"
+    ]
+  }
+}

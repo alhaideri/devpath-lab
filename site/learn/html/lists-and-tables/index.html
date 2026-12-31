@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Lists and tables (HTML) | DevPath Lab</title>
+  <meta name="description" content="Group related items and present data in rows and columns with proper headers.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/html/lists-and-tables/">
+  <meta property="og:title" content="Lists and tables (HTML) | DevPath Lab">
+  <meta property="og:description" content="Group related items and present data in rows and columns with proper headers.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/html/lists-and-tables/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-html" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-html" aria-hidden="true">H</span> <a href="../../../learn/html/">HTML</a> <span>Stop 3 of
+        7</span>
+      </p>
+      <h1>Lists and tables</h1>
+      <p>Group related items and present data in rows and columns with proper headers.</p>
+      <p class="field-meta">
+        <span>Beginner</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="html/lists-and-tables" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Pick the right type of list</li>
+            <li>Build a table with headers and a caption</li>
+            <li>Know when a table is the wrong tool</li>
+          </ul>
+        </section>
+        <section aria-labelledby="three-types-of-list">
+          <h2 id="three-types-of-list">Three types of list</h2>
+          <p>
+            Use <code>&lt;ul&gt;</code> when the order does not matter and <code>&lt;ol&gt;</code> when it does. A
+            useful test: would the meaning change if you shuffled the items?
+          </p>
+          <p>
+            A description list, <code>&lt;dl&gt;</code>, pairs terms with details. It suits glossaries, product
+            specifications and contact information.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Ordered, unordered and description lists</span>
+              <a href="../../../playground/?load=html/lists-and-tables/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Ordered, unordered and description lists"><code class="language-html">&lt;ol&gt;
+  &lt;li&gt;Clone the repository&lt;/li&gt;
+  &lt;li&gt;Start the server&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;Server&lt;/dt&gt;
+  &lt;dd&gt;A computer that answers requests.&lt;/dd&gt;
+  &lt;dt&gt;Client&lt;/dt&gt;
+  &lt;dd&gt;The program that sends them, often a browser.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="nested-lists">
+          <h2 id="nested-lists">Nested lists</h2>
+          <p>
+            A list inside a list belongs <strong>inside an item</strong> of the outer list, not between two items.
+            Navigation menus and file trees use this pattern.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A nested list</span>
+              <a href="../../../playground/?load=html/lists-and-tables/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A nested list"><code class="language-html">&lt;ul&gt;
+  &lt;li&gt;
+    Front end
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Back end&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="tables-for-data">
+          <h2 id="tables-for-data">Tables for data</h2>
+          <p>
+            Use a table when information has both rows <strong>and</strong> columns. A <code>&lt;caption&gt;</code>
+            names the table. Header cells use <code>&lt;th&gt;</code>, and <code>scope</code> says whether a header
+            belongs to its column or its row. A screen reader can then read "HTML, completed, 7" instead of only "7".
+          </p>
+          <p>Do not use tables to position things on a page. That is the job of CSS Grid and Flexbox.</p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">An accessible data table</span>
+              <a href="../../../playground/?load=html/lists-and-tables/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="An accessible data table"><code class="language-html">&lt;table&gt;
+  &lt;caption&gt;Lessons completed this month&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Path&lt;/th&gt;
+      &lt;th scope="col"&gt;Completed&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;HTML&lt;/th&gt;
+      &lt;td&gt;7&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;CSS&lt;/th&gt;
+      &lt;td&gt;4&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Putting other elements directly in a list</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;ul&gt;
+  &lt;p&gt;Milk&lt;/p&gt;
+  &lt;p&gt;Bread&lt;/p&gt;
+&lt;/ul&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;ul&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Bread&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              Only <code>li</code> elements may be direct children of <code>ul</code> and <code>ol</code>. Other content
+              goes inside an item.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Styling a data cell to look like a header</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;td&gt;&lt;strong&gt;Price&lt;/strong&gt;&lt;/td&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;th scope="col"&gt;Price&lt;/th&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>Bold text looks like a header but is not connected to the cells below it.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Publish a timetable</h2>
+          <p>Turn a plain-text timetable into a table that is easy to read and to navigate.</p>
+          <ol>
+            <li>Create a table with the caption "Course timetable".</li>
+            <li>Add column headers for Day, Topic and Room.</li>
+            <li>Make each day a row header.</li>
+            <li>Below the table, list three things to bring as an unordered list.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=html/lists-and-tables/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              Each data row has one <code>&lt;th scope="row"&gt;</code> for the day, followed by two
+              <code>&lt;td&gt;</code> cells.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-html">&lt;table&gt;
+  &lt;caption&gt;Course timetable&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Day&lt;/th&gt;
+      &lt;th scope="col"&gt;Topic&lt;/th&gt;
+      &lt;th scope="col"&gt;Room&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Monday&lt;/th&gt;
+      &lt;td&gt;HTML forms&lt;/td&gt;
+      &lt;td&gt;Room 2&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Wednesday&lt;/th&gt;
+      &lt;td&gt;CSS Grid&lt;/td&gt;
+      &lt;td&gt;Room 4&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;What to bring&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Laptop&lt;/li&gt;
+  &lt;li&gt;Charger&lt;/li&gt;
+  &lt;li&gt;Notebook&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="html/lists-and-tables">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>Which element suits the steps of a recipe?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>&lt;ul&gt;</span></label>
+              <label><input type="radio" name="q0" value="1"><span>&lt;dl&gt;</span></label>
+              <label><input type="radio" name="q0" value="2" data-correct><span>&lt;ol&gt;</span></label>
+              <label><input type="radio" name="q0" value="3"><span>&lt;table&gt;</span></label>
+              <p class="quiz-why" hidden>The order of the steps matters, so an ordered list is the right choice.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>What does <code>scope="row"</code> on a header cell
+                mean?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>The cell spans the whole row</span></label>
+              <label><input type="radio" name="q1" value="1" data-correct><span>The header describes the other cells in its row</span></label>
+              <label><input type="radio" name="q1" value="2"><span>The row stays visible while scrolling</span></label>
+              <label><input type="radio" name="q1" value="3"><span>The row can be sorted</span></label>
+              <p class="quiz-why" hidden>
+                <code>scope</code> connects a header with the cells it describes. It has no visual effect.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend><span class="quiz-number">Question 3 of 3</span>Where does a nested list belong?</legend>
+              <label><input type="radio" name="q2" value="0" data-correct><span>Inside an li element</span></label>
+              <label><input type="radio" name="q2" value="1"><span>Between two li elements</span></label>
+              <label><input type="radio" name="q2" value="2"><span>After the closing ul tag</span></label>
+              <label><input type="radio" name="q2" value="3"><span>Inside a p element</span></label>
+              <p class="quiz-why" hidden>The nested list is part of the item it explains.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:html/lists-and-tables" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/html/links-and-images/"><small>Previous stop</small>Links and images</a>
+            <a rel="next" href="../../../learn/html/semantic-html/"><small>Next stop</small>Semantic HTML</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#three-types-of-list">Three types of list</a></li>
+          <li><a href="#nested-lists">Nested lists</a></li>
+          <li><a href="#tables-for-data">Tables for data</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

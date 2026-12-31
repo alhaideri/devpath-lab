@@ -1,0 +1,39 @@
+{
+  "id": "navigation-bar",
+  "type": "web",
+  "checks": [
+    {
+      "type": "style",
+      "selector": ".bar",
+      "property": "display",
+      "equals": "flex"
+    },
+    {
+      "type": "style",
+      "selector": ".bar",
+      "property": "align-items",
+      "equals": "center"
+    },
+    {
+      "type": "atEnd",
+      "selector": ".links",
+      "within": ".bar"
+    },
+    {
+      "type": "sameRow",
+      "selector": ".links li"
+    },
+    {
+      "type": "style",
+      "selector": ".links",
+      "property": "column-gap",
+      "equals": "24px"
+    },
+    {
+      "type": "style",
+      "selector": ".links",
+      "property": "list-style-type",
+      "equals": "none"
+    }
+  ]
+}

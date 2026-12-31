@@ -1,0 +1,30 @@
+{
+  "id": "batch-rename",
+  "type": "shell",
+  "checks": [
+    {
+      "type": "file",
+      "path": "~/batch/2026-a.txt",
+      "kind": "file"
+    },
+    {
+      "type": "file",
+      "path": "~/batch/2026-b.txt",
+      "kind": "file"
+    },
+    {
+      "type": "file",
+      "path": "~/batch/2026-c.txt",
+      "kind": "file"
+    },
+    {
+      "type": "file",
+      "path": "~/batch/a.txt",
+      "exists": false
+    },
+    {
+      "type": "command",
+      "matches": "\\bfor\\s+\\w+\\s+in\\b"
+    }
+  ]
+}

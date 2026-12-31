@@ -1,0 +1,21 @@
+{
+  "id": "clean-up",
+  "type": "shell",
+  "checks": [
+    {
+      "type": "file",
+      "path": "~/archive/access.log",
+      "kind": "file"
+    },
+    {
+      "type": "file",
+      "path": "~/archive/app.log",
+      "kind": "file"
+    },
+    {
+      "type": "file",
+      "path": "~/logs",
+      "exists": false
+    }
+  ]
+}

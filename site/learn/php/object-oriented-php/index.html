@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Object-oriented PHP (PHP) | DevPath Lab</title>
+  <meta name="description" content="Model a problem with classes, interfaces and dependency injection.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/php/object-oriented-php/">
+  <meta property="og:title" content="Object-oriented PHP (PHP) | DevPath Lab">
+  <meta property="og:description" content="Model a problem with classes, interfaces and dependency injection.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/php/object-oriented-php/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../../learn/php/">PHP</a> <span>Stop 6 of
+        9</span>
+      </p>
+      <h1>Object-oriented PHP</h1>
+      <p>Model a problem with classes, interfaces and dependency injection.</p>
+      <p class="field-meta">
+        <span>Intermediate</span> <span>30 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="php/object-oriented-php" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Write a class that protects its data</li>
+            <li>Program against an interface</li>
+            <li>Pass dependencies in from outside</li>
+          </ul>
+        </section>
+        <section aria-labelledby="classes-and-objects">
+          <h2 id="classes-and-objects">Classes and objects</h2>
+          <p>
+            A class combines data with the functions that work on it. An object is one instance of that class.
+            <strong>Constructor promotion</strong> declares a property and assigns it in one step.
+          </p>
+          <p>
+            <code>private</code> hides a property from the outside, so every change goes through your methods and your
+            rules always apply. <code>readonly</code> allows a property to be set only once.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Course.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Course.php"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+final class Course
+{
+    private int $completed = 0;
+
+    public function __construct(
+        public readonly string $title,
+        private readonly int $lessons,
+    ) {
+    }
+
+    public function completeLesson(): void
+    {
+        $this-&gt;completed = min($this-&gt;completed + 1, $this-&gt;lessons);
+    }
+
+    public function progress(): int
+    {
+        return intdiv($this-&gt;completed * 100, $this-&gt;lessons);
+    }
+}
+
+$course = new Course('PHP', 4);
+$course-&gt;completeLesson();
+echo $course-&gt;title, ': ', $course-&gt;progress(), "%\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>PHP: 25%
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="interfaces">
+          <h2 id="interfaces">Interfaces</h2>
+          <p>
+            An interface lists methods without saying how they work. Code that only knows the interface accepts every
+            class that implements it, including ones that do not exist yet.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">notifier.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="notifier.php"><code class="language-php">&lt;?php
+
+interface Notifier
+{
+    public function send(string $message): string;
+}
+
+final class EmailNotifier implements Notifier
+{
+    public function send(string $message): string
+    {
+        return "Email: $message";
+    }
+}
+
+final class SmsNotifier implements Notifier
+{
+    public function send(string $message): string
+    {
+        return "SMS: $message";
+    }
+}
+
+foreach ([new EmailNotifier(), new SmsNotifier()] as $notifier) {
+    echo $notifier-&gt;send('Lesson completed'), "\n";
+}</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>Email: Lesson completed
+SMS: Lesson completed
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="dependency-injection">
+          <h2 id="dependency-injection">Dependency injection</h2>
+          <p>
+            A class should not create the objects it depends on. Ask for them in the constructor instead. The class then
+            shows openly what it needs, and a test can pass in a simple replacement.
+          </p>
+          <p>
+            This is also called composition: building larger objects from smaller ones. Prefer it to inheritance, which
+            ties two classes together much more tightly.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">enrolment.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="enrolment.php"><code class="language-php">&lt;?php
+
+interface Notifier
+{
+    public function send(string $message): void;
+}
+
+/** Collects messages, which is perfect for tests */
+final class MemoryNotifier implements Notifier
+{
+    public array $messages = [];
+
+    public function send(string $message): void
+    {
+        $this-&gt;messages[] = $message;
+    }
+}
+
+final class Enrolment
+{
+    public function __construct(private readonly Notifier $notifier)
+    {
+    }
+
+    public function enrol(string $name): void
+    {
+        $this-&gt;notifier-&gt;send("Welcome, $name!");
+    }
+}
+
+$notifier = new MemoryNotifier();
+(new Enrolment($notifier))-&gt;enrol('Ada');
+echo $notifier-&gt;messages[0], "\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>Welcome, Ada!
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="enums">
+          <h2 id="enums">Enums</h2>
+          <p>
+            An enum is a type with a fixed set of values. A misspelled string goes unnoticed, but a misspelled enum case
+            is an error. Enums can have methods as well.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">level.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="level.php"><code class="language-php">&lt;?php
+
+enum Level: string
+{
+    case Beginner = 'beginner';
+    case Advanced = 'advanced';
+
+    public function label(): string
+    {
+        return ucfirst($this-&gt;value) . ' level';
+    }
+}
+
+echo Level::from('advanced')-&gt;label(), "\n";
+var_dump(Level::tryFrom('expert'));</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>Advanced level
+NULL
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Making every property public</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">$account-&gt;balance = -500;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$account-&gt;withdraw(500); // Throws when the balance is too low</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>With a public property, any code can put the object into an impossible state.</p>
+          </section>
+          <section class="mistake">
+            <h3>Creating dependencies inside a class</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">public function __construct()
+{
+    $this-&gt;mailer = new SmtpMailer('mail.example.com');
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">public function __construct(private readonly Mailer $mailer)
+{
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>The first version cannot be tested without a mail server. The second one accepts any mailer.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Model a bank account</h2>
+          <p>Create a class whose balance can never become negative.</p>
+          <ol>
+            <li>Create a class <code>Account</code> with a private balance in cents.</li>
+            <li>Add the methods <code>deposit(int $cents)</code> and <code>withdraw(int $cents)</code>.</li>
+            <li>
+              Throw an <code>InvalidArgumentException</code> for amounts below 1 and a <code>RuntimeException</code>
+              when there is not enough money.
+            </li>
+            <li>Add <code>balance(): int</code> and test all cases.</li>
+          </ol>
+          <p><a class="button" href="../../../php-lab/">Practise in the PHP Lab</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>Check the input first, then the state, and change the balance last.</p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+final class Account
+{
+    private int $balance = 0;
+
+    public function deposit(int $cents): void
+    {
+        $this-&gt;requirePositive($cents);
+        $this-&gt;balance += $cents;
+    }
+
+    public function withdraw(int $cents): void
+    {
+        $this-&gt;requirePositive($cents);
+        if ($cents &gt; $this-&gt;balance) {
+            throw new RuntimeException('Not enough money.');
+        }
+        $this-&gt;balance -= $cents;
+    }
+
+    public function balance(): int
+    {
+        return $this-&gt;balance;
+    }
+
+    private function requirePositive(int $cents): void
+    {
+        if ($cents &lt; 1) {
+            throw new InvalidArgumentException('The amount must be positive.');
+        }
+    }
+}
+
+$account = new Account();
+$account-&gt;deposit(5000);
+$account-&gt;withdraw(1200);
+echo $account-&gt;balance(), "\n";
+
+try {
+    $account-&gt;withdraw(10000);
+} catch (RuntimeException $error) {
+    echo $error-&gt;getMessage(), "\n";
+}</code></pre>
+              <div class="code-output">
+                <span>Output</span>
+                <pre><samp>3800
+Not enough money.
+</samp></pre>
+              </div>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="php/object-oriented-php">
+            <fieldset data-question="0">
+              <legend><span class="quiz-number">Question 1 of 3</span>What does <code>private</code> achieve?</legend>
+              <label><input type="radio" name="q0" value="0"><span>The property is encrypted</span></label>
+              <label><input type="radio" name="q0" value="1"><span>The class cannot be extended</span></label>
+              <label><input type="radio" name="q0" value="2"><span>The property cannot change</span></label>
+              <label><input type="radio" name="q0" value="3" data-correct><span>Only code inside the class can use it</span></label>
+              <p class="quiz-why" hidden>Changes go through the methods of the class, which can enforce its rules.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>What is the main benefit of programming against an
+                interface?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>The code runs faster</span></label>
+              <label><input type="radio" name="q1" value="1"><span>You write fewer files</span></label>
+              <label><input type="radio" name="q1" value="2" data-correct><span>You can exchange the implementation</span></label>
+              <label><input type="radio" name="q1" value="3"><span>You do not need tests</span></label>
+              <p class="quiz-why" hidden>Any class that implements the interface can take the place of another.</p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend><span class="quiz-number">Question 3 of 3</span>What does dependency injection mean?</legend>
+              <label><input type="radio" name="q2" value="0"><span>Installing packages</span></label>
+              <label><input type="radio" name="q2" value="1" data-correct><span>Passing needed objects in from outside</span></label>
+              <label><input type="radio" name="q2" value="2"><span>Copying code into a class</span></label>
+              <label><input type="radio" name="q2" value="3"><span>Extending a parent class</span></label>
+              <p class="quiz-why" hidden>The class receives its dependencies and does not create them itself.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:php/object-oriented-php" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/php/sessions/"><small>Previous stop</small>Sessions and cookies</a>
+            <a rel="next" href="../../../learn/php/databases-with-pdo/"><small>Next stop</small>Databases with PDO</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#classes-and-objects">Classes and objects</a></li>
+          <li><a href="#interfaces">Interfaces</a></li>
+          <li><a href="#dependency-injection">Dependency injection</a></li>
+          <li><a href="#enums">Enums</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

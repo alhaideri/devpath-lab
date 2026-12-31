@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Semantic HTML (HTML) | DevPath Lab</title>
+  <meta name="description" content="Use landmarks, sections and headings so the structure of a page is clear without its design.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/html/semantic-html/">
+  <meta property="og:title" content="Semantic HTML (HTML) | DevPath Lab">
+  <meta property="og:description" content="Use landmarks, sections and headings so the structure of a page is clear without its design.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/html/semantic-html/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-html" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-html" aria-hidden="true">H</span> <a href="../../../learn/html/">HTML</a> <span>Stop 4 of
+        7</span>
+      </p>
+      <h1>Semantic HTML</h1>
+      <p>Use landmarks, sections and headings so the structure of a page is clear without its design.</p>
+      <p class="field-meta">
+        <span>Intermediate</span> <span>20 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="html/semantic-html" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Divide a page into landmarks</li>
+            <li>Build a logical heading outline</li>
+            <li>Choose between article, section and div</li>
+          </ul>
+        </section>
+        <section aria-labelledby="landmarks">
+          <h2 id="landmarks">Landmarks</h2>
+          <p>
+            Semantic elements say what a region is <strong>for</strong>. Browsers expose some of them as landmarks, and
+            screen reader users jump straight to them, much like you scan a page with your eyes.
+          </p>
+          <ul>
+            <li><code>&lt;header&gt;</code> holds introductory content, such as a logo and navigation</li>
+            <li><code>&lt;nav&gt;</code> holds an important group of links</li>
+            <li><code>&lt;main&gt;</code> holds the main content. Use it once per page</li>
+            <li><code>&lt;aside&gt;</code> holds related content that could be removed without losing the point</li>
+            <li><code>&lt;footer&gt;</code> holds information about the page, such as contact details</li>
+          </ul>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">The regions of a page</span>
+              <a href="../../../playground/?load=html/semantic-html/0">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="The regions of a page"><code class="language-html">&lt;header&gt;
+  &lt;a href="/"&gt;Harbour Library&lt;/a&gt;
+  &lt;nav aria-label="Main"&gt;
+    &lt;a href="/books"&gt;Books&lt;/a&gt;
+    &lt;a href="/events"&gt;Events&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;h1&gt;Events in March&lt;/h1&gt;
+  &lt;p&gt;All events are free for members.&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Open Monday to Saturday, 9:00 to 18:00&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="article-section-or-div">
+          <h2 id="article-section-or-div">Article, section or div?</h2>
+          <p>Ask yourself these questions in order.</p>
+          <ul>
+            <li>
+              Would the content make sense on its own, for example in a news feed? Use <code>&lt;article&gt;</code>
+            </li>
+            <li>Is it a part of the page that deserves its own heading? Use <code>&lt;section&gt;</code></li>
+            <li>Do you only need a hook for styling? Use <code>&lt;div&gt;</code></li>
+          </ul>
+          <p>A <code>&lt;div&gt;</code> is not bad. It simply has no meaning, and sometimes that is exactly right.</p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">Articles inside a section</span>
+              <a href="../../../playground/?load=html/semantic-html/1">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="Articles inside a section"><code class="language-html">&lt;section aria-labelledby="news"&gt;
+  &lt;h2 id="news"&gt;Latest news&lt;/h2&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;New reading room&lt;/h3&gt;
+    &lt;p&gt;
+      Opened on
+      &lt;time datetime="2026-03-02"&gt;2 March 2026&lt;/time&gt;.
+    &lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;Longer opening hours&lt;/h3&gt;
+    &lt;p&gt;We now open on Saturday.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="headings-form-an-outline">
+          <h2 id="headings-form-an-outline">Headings form an outline</h2>
+          <p>
+            Headings from <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> are the table of contents of your page.
+            Start with one <code>&lt;h1&gt;</code> and go down one level at a time. If you read only the headings, the
+            structure should still be clear.
+          </p>
+          <p>
+            Never choose a heading level for its size. Pick the level that fits the outline, then change the size with
+            CSS.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">A clear outline</span>
+              <a href="../../../playground/?load=html/semantic-html/2">Open in playground</a>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="A clear outline"><code class="language-html">&lt;h1&gt;Web development course&lt;/h1&gt;
+
+&lt;h2&gt;Front end&lt;/h2&gt;
+&lt;h3&gt;HTML&lt;/h3&gt;
+&lt;h3&gt;CSS&lt;/h3&gt;
+
+&lt;h2&gt;Back end&lt;/h2&gt;
+&lt;h3&gt;PHP&lt;/h3&gt;</code></pre>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Clickable divs</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;div class="button" onclick="save()"&gt;Save&lt;/div&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;button type="button"&gt;Save&lt;/button&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              A div cannot receive keyboard focus and is not announced as a button. The real element gives you both for
+              free.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Skipping heading levels</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-html">&lt;h1&gt;Recipes&lt;/h1&gt;
+&lt;h4&gt;Soups&lt;/h4&gt;</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-html">&lt;h1&gt;Recipes&lt;/h1&gt;
+&lt;h2&gt;Soups&lt;/h2&gt;</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>A jump from level 1 to level 4 suggests that content is missing.</p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Give a blog page meaning</h2>
+          <p>
+            The starter page is built from div elements only. Replace them with elements that describe their content.
+          </p>
+          <ol>
+            <li>
+              Replace the outer divs with <code>header</code>, <code>nav</code>, <code>main</code> and
+              <code>footer</code>.
+            </li>
+            <li>Turn each post into an <code>article</code>.</li>
+            <li>Use one <code>h1</code> for the page and an <code>h2</code> for each post.</li>
+            <li>Mark up the dates with <code>time</code> and a <code>datetime</code> attribute.</li>
+          </ol>
+          <p>
+            <a class="button" href="../../../playground/?load=html/semantic-html/exercise">Open the exercise in the playground</a>
+          </p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              The class names already say what each part is. Let them guide you, then delete the ones you no longer
+              need.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-html">&lt;header&gt;
+  &lt;h1&gt;Dev diary&lt;/h1&gt;
+  &lt;nav aria-label="Main"&gt;
+    &lt;a href="/"&gt;Home&lt;/a&gt;
+    &lt;a href="/about"&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Learning Grid&lt;/h2&gt;
+    &lt;p&gt;&lt;time datetime="2026-05-04"&gt;4 May 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;p&gt;Today I built my first grid layout.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+  &lt;p&gt;Written by Sam&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="html/semantic-html">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 4</span>A product review could be shown on several sites. Which
+                element fits it best?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>&lt;section&gt;</span></label>
+              <label><input type="radio" name="q0" value="1" data-correct><span>&lt;article&gt;</span></label>
+              <label><input type="radio" name="q0" value="2"><span>&lt;div&gt;</span></label>
+              <label><input type="radio" name="q0" value="3"><span>&lt;aside&gt;</span></label>
+              <p class="quiz-why" hidden>Content that makes sense on its own is an article.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 4</span>How many visible <code>main</code> elements should a
+                page have?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>One per section</span></label>
+              <label><input type="radio" name="q1" value="1" data-correct><span>One</span></label>
+              <label><input type="radio" name="q1" value="2"><span>As many as you like</span></label>
+              <label><input type="radio" name="q1" value="3"><span>None if there is a header</span></label>
+              <p class="quiz-why" hidden>
+                <code>main</code> marks the central content, so there can be only one at a time.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 4</span>An <code>h2</code> looks too large in your design. What
+                should you do?
+              </legend>
+              <label><input type="radio" name="q2" value="0"><span>Use h4 instead</span></label>
+              <label><input type="radio" name="q2" value="1"><span>Leave out the heading</span></label>
+              <label><input type="radio" name="q2" value="2"><span>Use a bold paragraph</span></label>
+              <label><input type="radio" name="q2" value="3" data-correct><span>Change its size with CSS</span></label>
+              <p class="quiz-why" hidden>The level describes the structure. The size is a matter for CSS.</p>
+            </fieldset>
+            <fieldset data-question="3">
+              <legend>
+                <span class="quiz-number">Question 4 of 4</span>You need a wrapper only to centre some content. Which
+                element is right?
+              </legend>
+              <label><input type="radio" name="q3" value="0" data-correct><span>&lt;div&gt;</span></label>
+              <label><input type="radio" name="q3" value="1"><span>&lt;main&gt;</span></label>
+              <label><input type="radio" name="q3" value="2"><span>&lt;article&gt;</span></label>
+              <label><input type="radio" name="q3" value="3"><span>&lt;section&gt;</span></label>
+              <p class="quiz-why" hidden>A div adds no meaning, so it is the honest choice for a styling hook.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:html/semantic-html" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/html/lists-and-tables/"><small>Previous stop</small>Lists and tables</a>
+            <a rel="next" href="../../../learn/html/forms/"><small>Next stop</small>Forms and validation</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#landmarks">Landmarks</a></li>
+          <li><a href="#article-section-or-div">Article, section or div?</a></li>
+          <li><a href="#headings-form-an-outline">Headings form an outline</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>

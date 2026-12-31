@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- include: partials/security.html -->
+  <title>Arrays and functions (PHP) | DevPath Lab</title>
+  <meta name="description" content="Work with lists and maps, and move logic into small functions with typed parameters.">
+  <link rel="canonical" href="https://alhaideri.github.io/devpath-lab/learn/php/arrays-and-functions/">
+  <meta property="og:title" content="Arrays and functions (PHP) | DevPath Lab">
+  <meta property="og:description" content="Work with lists and maps, and move logic into small functions with typed parameters.">
+  <meta property="og:url" content="https://alhaideri.github.io/devpath-lab/learn/php/arrays-and-functions/">
+  <!-- include: partials/head.html -->
+</head>
+<body class="app line-php" data-root="../../../">
+  <!-- include: partials/header.html -->
+  <main id="content" tabindex="-1">
+    <header class="field-head">
+      <p class="field-sign">
+        <span class="sign line-php" aria-hidden="true">P</span> <a href="../../../learn/php/">PHP</a> <span>Stop 3 of
+        9</span>
+      </p>
+      <h1>Arrays and functions</h1>
+      <p>Work with lists and maps, and move logic into small functions with typed parameters.</p>
+      <p class="field-meta">
+        <span>Beginner</span> <span>25 minutes</span>
+        <button type="button" class="bookmark" data-bookmark="php/arrays-and-functions" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#bookmark"></use></svg>
+          <span>Bookmark</span>
+        </button>
+      </p>
+    </header>
+    <div class="lesson-layout">
+      <article class="prose">
+        <section class="objectives" aria-labelledby="objectives">
+          <h2 id="objectives">In this lesson you learn to</h2>
+          <ul>
+            <li>Work with lists and maps</li>
+            <li>Write functions with types and defaults</li>
+            <li>Transform arrays without loops</li>
+          </ul>
+        </section>
+        <section aria-labelledby="lists-and-maps">
+          <h2 id="lists-and-maps">Lists and maps</h2>
+          <p>
+            An array can be a <strong>list</strong> with numbered positions that start at 0, or a <strong>map</strong>
+            with keys you choose yourself. Add to the end of a list with <code>$list[] = $value</code>.
+          </p>
+          <p>
+            You can unpack an array into variables, and the spread operator <code>...</code> copies its contents into
+            another array.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">arrays.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="arrays.php"><code class="language-php">&lt;?php
+
+$paths = ['HTML', 'CSS'];
+$paths[] = 'PHP';
+echo $paths[2], ' of ', count($paths), "\n";
+
+$learner = ['name' =&gt; 'Ada', 'level' =&gt; 3];
+$learner['city'] = 'London';
+
+['name' =&gt; $name, 'city' =&gt; $city] = $learner;
+echo "$name lives in $city\n";
+
+echo implode(', ', ['Git', ...$paths]), "\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>PHP of 3
+Ada lives in London
+Git, HTML, CSS, PHP
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="functions-with-clear-types">
+          <h2 id="functions-with-clear-types">Functions with clear types</h2>
+          <p>
+            A function gives a name to a piece of work. Types on the parameters and the return value document what it
+            expects and what you get back, and PHP enforces them.
+          </p>
+          <p>
+            A parameter with a default value is optional. With <strong>named arguments</strong> you can skip optional
+            parameters and make the call explain itself.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">price.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="price.php"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+function formatPrice(int $cents, string $currency = 'EUR', bool $symbolFirst = false): string
+{
+    $amount = number_format($cents / 100, 2);
+
+    return $symbolFirst ? "$currency $amount" : "$amount $currency";
+}
+
+echo formatPrice(1999), "\n";
+echo formatPrice(1999, 'USD'), "\n";
+echo formatPrice(1999, symbolFirst: true), "\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>19.99 EUR
+19.99 USD
+EUR 19.99
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="transforming-arrays">
+          <h2 id="transforming-arrays">Transforming arrays</h2>
+          <p>Three functions replace many loops:</p>
+          <ul>
+            <li><code>array_filter</code> keeps the elements for which a function returns true</li>
+            <li><code>array_map</code> applies a function to every element</li>
+            <li><code>array_sum</code> and <code>array_column</code> add up values and pick out one column</li>
+          </ul>
+          <p>
+            The short form <code>fn ($x) =&gt; ...</code> is called an arrow function. It returns its expression and can
+            read variables from around it.
+          </p>
+          <figure class="code">
+            <figcaption>
+              <span class="code-title">transform.php</span>
+              <button type="button" data-copy>Copy</button>
+            </figcaption>
+            <pre tabindex="0" role="region" aria-label="transform.php"><code class="language-php">&lt;?php
+
+$courses = [
+    ['title' =&gt; 'Forms', 'minutes' =&gt; 25, 'done' =&gt; true],
+    ['title' =&gt; 'Sessions', 'minutes' =&gt; 20, 'done' =&gt; false],
+    ['title' =&gt; 'Arrays', 'minutes' =&gt; 25, 'done' =&gt; true],
+];
+
+$done = array_filter($courses, fn (array $course): bool =&gt; $course['done']);
+$titles = array_map(fn (array $course): string =&gt; strtoupper($course['title']), $done);
+
+echo implode(', ', $titles), "\n";
+echo array_sum(array_column($done, 'minutes')), " minutes\n";</code></pre>
+            <div class="code-output">
+              <span>Output</span>
+              <pre><samp>FORMS, ARRAYS
+50 minutes
+</samp></pre>
+            </div>
+          </figure>
+        </section>
+        <section aria-labelledby="mistakes">
+          <h2 id="mistakes">Common mistakes</h2>
+          <section class="mistake">
+            <h3>Printing inside a function that should calculate</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">function total(array $prices): void
+{
+    echo array_sum($prices);
+}</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">function total(array $prices): int
+{
+    return array_sum($prices);
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              A returned value can be printed, stored, tested or used in another calculation. Printed text can only be
+              read.
+            </p>
+          </section>
+          <section class="mistake">
+            <h3>Expecting array_filter to renumber the keys</h3>
+            <div class="compare">
+              <div class="compare-wrong">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#close"></use></svg>Avoid
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Avoid</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Avoid"><code class="language-php">$even = array_filter([1, 2, 4], fn ($n) =&gt; $n % 2 === 0);
+echo $even[0]; // Warning: undefined key</code></pre>
+                </figure>
+              </div>
+              <div class="compare-right">
+                <h4>
+                  <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>Better
+                </h4>
+                <figure class="code">
+                  <figcaption>
+                    <span class="code-title">Better</span>
+                    <button type="button" data-copy>Copy</button>
+                  </figcaption>
+                  <pre tabindex="0" role="region" aria-label="Better"><code class="language-php">$even = array_values(array_filter([1, 2, 4], fn ($n) =&gt; $n % 2 === 0));
+echo $even[0]; // 2</code></pre>
+                </figure>
+              </div>
+            </div>
+            <p>
+              <code>array_filter</code> keeps the original keys. <code>array_values</code> starts counting from 0 again.
+            </p>
+          </section>
+        </section>
+        <section class="exercise" aria-labelledby="exercise">
+          <h2 id="exercise">Exercise: Summarise a shopping cart</h2>
+          <p>Write functions that calculate the total of a shopping cart.</p>
+          <ol>
+            <li>Create a cart with three items. Each has a name, a price in cents and a quantity.</li>
+            <li>Write <code>cartTotal(array $cart): int</code>, which returns the total in cents.</li>
+            <li>
+              Write <code>mostExpensive(array $cart): string</code>, which returns the name of the item with the highest
+              price.
+            </li>
+            <li>Print both results.</li>
+          </ol>
+          <p><a class="button" href="../../../php-lab/">Practise in the PHP Lab</a></p>
+          <details>
+            <summary>Show a hint</summary>
+            <p>
+              Use <code>array_map</code> to get the total of each line and add them with <code>array_sum</code>.
+              <code>usort</code> can put the highest price first.
+            </p>
+          </details>
+          <details>
+            <summary>Show a solution</summary>
+            <figure class="code">
+              <figcaption>
+                <span class="code-title">One possible solution</span>
+                <button type="button" data-copy>Copy</button>
+              </figcaption>
+              <pre tabindex="0" role="region" aria-label="One possible solution"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+function cartTotal(array $cart): int
+{
+    return array_sum(array_map(
+        fn (array $item): int =&gt; $item['price'] * $item['quantity'],
+        $cart,
+    ));
+}
+
+function mostExpensive(array $cart): string
+{
+    usort($cart, fn (array $a, array $b): int =&gt; $b['price'] &lt;=&gt; $a['price']);
+
+    return $cart[0]['name'];
+}
+
+$cart = [
+    ['name' =&gt; 'Pen', 'price' =&gt; 150, 'quantity' =&gt; 4],
+    ['name' =&gt; 'Notebook', 'price' =&gt; 450, 'quantity' =&gt; 2],
+    ['name' =&gt; 'Eraser', 'price' =&gt; 90, 'quantity' =&gt; 1],
+];
+
+echo cartTotal($cart), "\n";
+echo mostExpensive($cart), "\n";</code></pre>
+              <div class="code-output">
+                <span>Output</span>
+                <pre><samp>1590
+Notebook
+</samp></pre>
+              </div>
+            </figure>
+          </details>
+        </section>
+        <section aria-labelledby="quiz">
+          <h2 id="quiz">Check your knowledge</h2>
+          <form class="quiz" data-quiz="php/arrays-and-functions">
+            <fieldset data-question="0">
+              <legend>
+                <span class="quiz-number">Question 1 of 3</span>What is the last position in a list with four elements?
+              </legend>
+              <label><input type="radio" name="q0" value="0"><span>5</span></label>
+              <label><input type="radio" name="q0" value="1"><span>4</span></label>
+              <label><input type="radio" name="q0" value="2" data-correct><span>3</span></label>
+              <label><input type="radio" name="q0" value="3"><span>-1</span></label>
+              <p class="quiz-why" hidden>Positions start at 0, so four elements have the positions 0 to 3.</p>
+            </fieldset>
+            <fieldset data-question="1">
+              <legend>
+                <span class="quiz-number">Question 2 of 3</span>Which function returns a new array with every element
+                changed?
+              </legend>
+              <label><input type="radio" name="q1" value="0"><span>array_filter</span></label>
+              <label><input type="radio" name="q1" value="1" data-correct><span>array_map</span></label>
+              <label><input type="radio" name="q1" value="2"><span>array_sum</span></label>
+              <label><input type="radio" name="q1" value="3"><span>in_array</span></label>
+              <p class="quiz-why" hidden>
+                <code>array_map</code> applies a function to every element and returns the results.
+              </p>
+            </fieldset>
+            <fieldset data-question="2">
+              <legend>
+                <span class="quiz-number">Question 3 of 3</span>What does the return type <code>?string</code> mean?
+              </legend>
+              <label><input type="radio" name="q2" value="0" data-correct><span>The function may return a string or null</span></label>
+              <label><input type="radio" name="q2" value="1"><span>The function returns a string sometimes and an int otherwise</span></label>
+              <label><input type="radio" name="q2" value="2"><span>The type is unknown</span></label>
+              <label><input type="radio" name="q2" value="3"><span>The function takes an optional string</span></label>
+              <p class="quiz-why" hidden>The question mark adds <code>null</code> to the allowed values.</p>
+            </fieldset>
+            <div class="quiz-foot">
+              <button type="submit" class="button">Check answers</button>
+              <p class="quiz-result" role="status"></p>
+            </div>
+            <noscript>
+              <p>The quiz needs JavaScript to check your answers.</p>
+            </noscript>
+          </form>
+        </section>
+        <section class="finish" aria-label="Finish this lesson">
+          <button type="button" class="button button-line" data-complete="lesson:php/arrays-and-functions" aria-pressed="false" data-on="Lesson completed" data-off="Mark lesson as completed">
+            <svg class="icon" aria-hidden="true"><use href="../../../assets/img/icons.svg#check"></use></svg>
+            <span>Mark lesson as completed</span>
+          </button>
+          <nav class="pager" aria-label="Lessons">
+            <a rel="prev" href="../../../learn/php/conditions-and-loops/"><small>Previous stop</small>Conditions and loops</a>
+            <a rel="next" href="../../../learn/php/forms/"><small>Next stop</small>Handling forms</a>
+          </nav>
+        </section>
+      </article>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol>
+          <li><a href="#lists-and-maps">Lists and maps</a></li>
+          <li><a href="#functions-with-clear-types">Functions with clear types</a></li>
+          <li><a href="#transforming-arrays">Transforming arrays</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <!-- include: partials/footer.html -->
+</body>
+</html>
