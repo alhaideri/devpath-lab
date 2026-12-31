@@ -5,9 +5,11 @@ import { spawnSync } from 'node:child_process';
  * The published site never runs PHP.
  */
 const PHP = process.env.PHP_BIN ?? 'php';
+// Xdebug changes the format of errors and of var_dump.
+const env = { ...process.env, XDEBUG_MODE: 'off' };
 
 export function phpAvailable() {
-  const result = spawnSync(PHP, ['-r', 'echo extension_loaded("pdo_sqlite") ? "ok" : "no";'], { encoding: 'utf8' });
+  const result = spawnSync(PHP, ['-r', 'echo extension_loaded("pdo_sqlite") ? "ok" : "no";'], { encoding: 'utf8', env });
   return result.stdout === 'ok';
 }
 
@@ -15,7 +17,7 @@ export function runPhp(code) {
   const { stdout } = spawnSync(
     PHP,
     ['-d', 'display_errors=1', '-d', 'html_errors=0', '-d', 'log_errors=0', '-d', 'error_reporting=-1'],
-    { input: code, encoding: 'utf8', timeout: 10_000 },
+    { input: code, encoding: 'utf8', timeout: 10_000, env },
   );
   return cleanErrors(stdout.replaceAll('\r\n', '\n'));
 }
@@ -29,6 +31,6 @@ function cleanErrors(output) {
 }
 
 export function lintPhp(code) {
-  const result = spawnSync(PHP, ['-l'], { input: code, encoding: 'utf8' });
+  const result = spawnSync(PHP, ['-l'], { input: code, encoding: 'utf8', env });
   return result.status === 0 ? null : result.stdout + result.stderr;
 }
