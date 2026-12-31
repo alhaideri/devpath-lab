@@ -55,8 +55,11 @@ const types = {
     workspace.setCode(draft);
 
     document.getElementById('check').addEventListener('click', async () => {
+      // Always measure at the same width, so the result does not depend on the visitor's screen or fonts.
+      workspace.frame.style.width = '800px';
       const page = await workspace.render();
       const met = runWebChecks(challenge.checks, page, workspace.getCode());
+      workspace.frame.style.width = '';
       const count = met.filter(Boolean).length;
       showGoals(met);
       if (count === met.length) {
